@@ -1,0 +1,7 @@
+{
+  "name": "TamQuoc.Application",
+  "rootNamespace": "TamQuoc.Application",
+  "references": ["TamQuoc.Core"],
+  "autoReferenced": true,
+  "noEngineReferences": true
+}

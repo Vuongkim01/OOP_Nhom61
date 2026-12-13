@@ -1,0 +1,6 @@
+{
+  "name": "TamQuoc.Editor",
+  "references": ["TamQuoc.Core", "TamQuoc.Application", "TamQuoc.Infrastructure", "TamQuoc.Presentation"],
+  "includePlatforms": ["Editor"],
+  "autoReferenced": true
+}

@@ -1,0 +1,6 @@
+{
+  "name": "TamQuoc.Presentation",
+  "rootNamespace": "TamQuoc.Presentation",
+  "references": ["TamQuoc.Core", "TamQuoc.Application", "TamQuoc.Infrastructure"],
+  "autoReferenced": true
+}
