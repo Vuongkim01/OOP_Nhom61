@@ -1,0 +1,4 @@
+﻿PASS Existing Builds/Windows/TamQuoc.exe supports the menu and listens only on 127.0.0.1.
+PASS Menu automatically connects to the normal game and completes all command tests.
+PASS Actual menu window starts with no arguments or input and connects to the normal game.
+RESULT 3 normal-game/menu integration checks passed.

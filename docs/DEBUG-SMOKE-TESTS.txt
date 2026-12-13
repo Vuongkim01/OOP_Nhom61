@@ -1,0 +1,39 @@
+PASS Random session code required; wrong code refused
+PASS Auto-discover and authenticate running game without any entered port or code
+PASS Menu client authenticated to running Unity player
+PASS Real loaded catalog includes 4 weapons
+PASS Round 10 initializes preparation, 8 supply each, shops, full pool and alternating initiative together
+PASS Set supply 20 for side 0
+PASS Set supply 0 for side 0
+PASS Set supply 20 for side 1
+PASS Set supply 0 for side 1
+PASS Out-of-range supply rejected without mutation
+PASS Replace existing special from shared reserve for side 0
+PASS Replace existing special from shared reserve for side 1
+PASS Replacing occupied offer returns old card to reserve
+PASS Hero offer consumes one real shared-pool copy
+PASS Buy hero through real rules, pay 8 and clear shop slot
+PASS Deploy hero through real formation rules
+PASS Weapon into empty shop slot consumes shared-pool copy
+PASS Second special slot rejected atomically
+PASS Buy weapon through real rules, pay exactly 5
+PASS Invalid equip retains weapon in hand
+PASS Equip correct hero using real command for free
+PASS Roll costs 1 and preserves initiative
+PASS AI shop can receive a hero
+PASS AI buy uses same real rules
+PASS AI deploy uses same real rules
+PASS Ready side can Roll without unlocking its formation
+PASS Ready side can buy and hold a card for next round
+PASS Shop injection rejected after ready
+PASS Both ready starts real opening skills then combat
+PASS Combat Roll succeeds for one supply without changing phase
+PASS Combat purchase goes to hand immediately for next round
+PASS Combat shop injection rejected for AI
+PASS Unknown operation rejected
+PASS Player-first round initializes preparation for the player
+PASS AI waits during the player's first preparation
+PASS AI-first round initializes preparation for the AI
+PASS Real game AI prepares and confirms ready before the player on an AI-first round
+PASS Menu client detects closed connection and clears connected state
+RESULT 38 checks passed against running Unity player + menu client.

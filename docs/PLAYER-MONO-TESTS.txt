@@ -1,0 +1,131 @@
+﻿﻿PASS Catalog: 177 unique IDs and exact category counts
+PASS Catalog: only U001–U015 are skill-free Soldiers and old rarity values are stable
+PASS Catalog: all 121 unit prices and basic stat profiles match the balance by rarity
+PASS Catalog: common heroes have no skills; healers keep two healing with three health
+PASS Catalog: Soldier definitions reject non-units and skills
+PASS Catalog: legendary hero shields and tactic target semantics
+PASS Deck: all five samples have valid 30 cards and quota boundaries
+PASS Deck: reject 29/31 cards, allow exact 30
+PASS Deck: third legendary rejected across unit/tactic types
+PASS Deck: seventh epic rejected
+PASS Deck: normal card third copy rejected; two allowed
+PASS Deck: hero duplicates and CharacterId variants rejected
+PASS Catalog/deck: missing IDs, nulls and mutable source arrays isolated
+PASS Recycling: both sides return the same dead card to stock and can draw it for free
+PASS Recycling: returned Soldier can appear in Roll, be bought again and deploy with fresh health
+PASS Recycling: opening deaths settle before the next unit draws and retain next-round hand lock
+PASS Recycling: end-round burn and poison deaths return before the next free shop refresh
+PASS Recycling: recovery trap takes priority without creating a stock duplicate, and full hand returns to stock
+PASS Recycling: sanitized simulation gains the returned reserve count and tokens add no physical copies
+PASS Sales: every purchased Soldier keeps full refund through deploy, bench, swap and simulation
+PASS Initiative: preparation starts with the round's first side and alternates for both player and AI
+PASS Initiative: seeded coin flip covers both sides fairly and is repeatable
+PASS Initiative: opening and actions share first side and flip exactly once per finished round
+PASS Sales: purchased prices refund by rarity; repeated board and waiting sales discard without death
+PASS Sales: preview and payment both respect cap 20 and zero-cost units
+PASS Sales: combat allows off-turn waiting sale without consuming active actions or unlocking preparation
+PASS Waiting: full board/full waiting swap preserves exact hand slot, object state and purchase price
+PASS Waiting: invalid drops, ready lock and enemy sources leave formation unchanged
+PASS Waiting: board movement never re-enters but returning from waiting enters once at next opening
+PASS Shop anytime: both sides can buy and Roll off-turn in every live phase, including after Ready
+PASS Shop lock: both locks and purchased holes expire only when the next round begins
+PASS Rows: both sides must attack living frontline and Guard only protects its own row
+PASS Rows: empty frontline exposes rear Guard first and never exposes fortress early
+PASS Rows: killing frontline preserves all rear slots, allowing rear to act next
+PASS Rows: preparation deploys to any free slot and swaps occupied slots without shifting others
+PASS Rows: tactics and skills retain their printed targets across rows
+PASS Rows: AI deploys healers behind the front and obeys shared target validation
+PASS Round: both sides prepare, readiness locks commands and grants occur once
+PASS Round: 3 versus 4 units alternate, frozen and dead slots do not consume a side's turn
+PASS Round: opening alternates locked slots, completes effects and deaths before actions
+PASS Round: enter runs once per placement while combat_start repeats for survivors
+PASS Round: intact opening order is A1 B1 A2 B2 and reactive cleanse resolves before actions
+PASS Round: after_attack draws and combat death summons resolve before the next actor
+PASS Round: opening and death draws enter hand immediately, cap at eight and unlock next round
+PASS Round: opening summons wait until next round and moves determine locked order
+PASS Round: all AI difficulties obey the active source and sanitized simulation queue
+PASS Shop odds: all ten rows match the requested table and later rounds use row ten
+PASS Shop odds: rounds one and two never deal Common units or specials even when Soldiers run out
+PASS Shop odds: scarce Soldiers are shared across both early shops and leave holes on free refresh and Roll
+PASS Shop odds: tier opening boundaries apply equally to both sides on refresh and Roll
+PASS Shop odds: effect draw eligibility and supply grants stay independent of shop changes
+PASS Battle: playing purchased cards is free and the five-unit capacity is atomic
+PASS Battle: ordinary and rush units act in locked order once per round
+PASS Battle: guard blocks ordinary attacks, not targeted tactics
+PASS Battle: normal attacks damage only their target
+PASS Battle: either side can attack the fortress only after defeating the last defender
+PASS Battle: Loạn Tiễn damages the fortress after it clears the last defender
+PASS Battle: healer uses buffed attack, cannot self-heal or attack
+PASS Battle: ordinary shields do not stack, legendary hero shields cap at two
+PASS Battle: each positive hit consumes one shield before health
+PASS Battle: poison refreshes and coexists with two independent burn ticks
+PASS Battle: cleanse removes bad statuses while silence remains
+PASS Battle: traps and tactics pay only at purchase, honor hidden capacity and reveal delay
+PASS Battle: only oldest eligible trap resolves per root attack
+PASS Battle: Trận Kỳ cancels a unit attack and grants temporary Guard
+PASS Battle: selling free units repeatedly gives no refund and no death effect
+PASS Battle: effect draws use the shared reserve for free and discard overflow
+PASS Battle: fatigue escalates per player on every failed draw
+PASS Battle: effect draws and scout leave closed cards in stock without fatigue
+PASS Battle: a fresh match has one shared 636-copy reserve and two shop rows, with empty hands
+PASS Battle: two sides cannot buy or recycle more than the two shared copies of Quan Vũ
+PASS Battle: failed purchases are atomic and each valid purchase leaves its slot empty
+PASS Battle: paid Roll is repeatable, unlocks only the active shop, and is atomic when rejected
+PASS Battle: paid Roll can redeal a returned unit and never consumes an opposing reservation
+PASS Battle: lock preserves the current round only and expires before the next free refresh
+PASS Battle: both unlocked shops return their offers before either side is dealt
+PASS Battle: both sides share each round and carry supply through 3→4, 6→7, 9→10
+PASS Battle: free and paid shops apply five rarity weights to units and normalize specials
+PASS Battle: depleted rarities redistribute across the remaining open tiers only
+PASS Battle: closed cards stay in the reserve through refresh and Roll until their tier opens
+PASS Battle: free and paid shops roll composition once per row and spread the special slot evenly
+PASS Battle: group shortages leave empty unit slots and each group samples individual copies
+PASS Battle: missing open specials fall back to Soldiers while missing open units stay empty
+PASS Weapons: four price-five Legendary definitions map to the intended character IDs
+PASS Heroes: each side may field the same hero but cannot field two copies or character variants
+PASS Weapons: purchase pays five once, equip validates owner, phase and one-item limit
+PASS Weapons: equipment follows slots and waiting; selling or death discards item only once
+PASS Weapons: Quan Vu adds damage at four HP, cleaves exact overkill once and obeys shields
+PASS Weapons: Quan Vu spill chooses one living target across rows and cannot chain or hit fortress
+PASS Weapons: Cao Cao buffs top two other allies by current attack and slot, then removes health safely
+PASS Weapons: Zhou Yu snapshots burning targets, preserves duration and lets shields block damage
+PASS Weapons: opening equipment runs after enter and a hero killed before its opening cannot activate
+PASS Weapons: Lu Bu kill strike targets lowest health with slot tie break, across rows, once
+PASS Weapons: shops use one shared special slot with eight-percent weapon rate from round ten
+PASS Weapons: random cleave can select either row and never adds damage to fortress attacks
+PASS Weapons: a nonlethal Lu Bu hit does not trigger kill strike and reduction affects exact spill
+PASS Weapons: stock selection is per remaining copy and ignores opposing reserved weapons
+PASS Weapons: all AI levels can equip using the shared legal-action list
+PASS Battle edge: counter-tactic resolves before hidden destruction
+PASS Battle edge: combat-only attack reduction is removed immediately
+PASS Battle edge: return-dead trap recovers original card and heals fortress
+PASS Battle edge: freeze blocks owner's next turn and then expires
+PASS Battle edge: lifesteal caps healing by actual damage and respects shields
+PASS Battle edge: scout forecasts explicit effect draws without changing the shared reserve or random sequence
+PASS Battle edge: fortress protection expires at next owner turn
+PASS Battle edge: bounce returns the same unit to hand and redeployment is free
+PASS Battle edge: boss enrages once at threshold and cannot rescue lethal
+PASS Battle edge: other boss enrage effects are one-time and correctly routed
+PASS Battle edge: dispatch cannot bypass validation and effects really dispatch
+PASS C01 - 15 ordered stages with elites and bosses
+PASS C02 - elite and boss health across difficulties
+PASS C03 - defeat and draw never unlock stages
+PASS C04 - victory unlocks only next stage
+PASS C05 - each difficulty keeps separate progress
+PASS C06 - a battle result applies only once
+PASS C07 - forged locked stage cannot advance
+PASS C08 - snapshot restores progress and replay protection
+PASS C09 - malformed snapshot cannot skip prior stages
+PASS AI01 - Easy only chooses currently legal commands
+PASS AI02 - Normal only chooses currently legal commands
+PASS AI03 - Hard stays within node and depth budgets
+PASS AI04 - repeated strategy commands preserve legal progression
+PASS AI05 - hidden shop, hand, and reserve identities never affect observations
+PASS AI06 - Hard finds buff, readiness and lethal attack within three steps
+PASS AI07 - sanitized simulations preserve blind hidden removal legality
+PASS AI08 - AI observations and simulations buy from their own reserved shop
+PASS AI09 - PvE can pay for Roll and simulations conceal newly dealt offers
+PASS Integration: all 15 stages complete with legal AI turns and bounded resources
+PASS Application: locked stage is rejected and valid start needs no chosen deck
+PASS Application: observer detaches when battle controller is disposed
+130/130 passed against the compiled player DLLs on Unity Mono; 0 failed.
