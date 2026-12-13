@@ -1,0 +1,1 @@
+﻿PASS Real WinForms menu launched without arguments or user input and automatically established its connection to the running game.

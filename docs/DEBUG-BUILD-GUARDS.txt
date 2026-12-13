@@ -1,0 +1,14 @@
+PASS Core: DebugSetSupply exists only in the tool-enabled build
+PASS Core: DebugPutShopCard exists only in the tool-enabled build
+PASS Core: DebugRound10 exists only in the tool-enabled build
+PASS Application: DebugRound10 exists only in the tool-enabled build
+PASS Infrastructure: LocalDebugServer exists only in the tool-enabled build
+PASS Infrastructure: DebugRequest exists only in the tool-enabled build
+PASS Infrastructure: DebugReply exists only in the tool-enabled build
+PASS Infrastructure: DebugSessionDiscovery exists only in the tool-enabled build
+PASS Presentation: InitializeDebug exists only in the tool-enabled build
+PASS Presentation: HandleDebug exists only in the tool-enabled build
+PASS Presentation: _debugServer exists only in the tool-enabled build
+PASS Dispatcher refuses execution outside owner/main thread
+PASS Each game session gets a fresh 128-bit code
+RESULT 13 checks passed.
