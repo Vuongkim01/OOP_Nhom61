@@ -1,0 +1,3652 @@
+{
+  "catalogVersion": "3.0",
+  "source": "Tam_Quoc_Thiet_Ke_va_Phan_Cong_v3.docx",
+  "cards": [
+    {
+      "id": "B001",
+      "characterId": "",
+      "name": "Phục Binh",
+      "description": "Trước đòn đánh thành: gây 2 sát thương quân tấn công; quân chết thì hủy đòn.",
+      "faction": "Neutral",
+      "rarity": "Rare",
+      "type": "Trap",
+      "cost": 2,
+      "effects": [
+        {
+          "trigger": "trap",
+          "operation": "damage",
+          "target": "attacker",
+          "amount": 2,
+          "duration": 0
+        }
+      ],
+      "condition": "before_fortress_attack"
+    },
+    {
+      "id": "B002",
+      "characterId": "",
+      "name": "Khiên Thành",
+      "description": "Trước đòn đánh thành: giảm 3 sát thương đòn đó, thấp nhất 0.",
+      "faction": "Neutral",
+      "rarity": "Rare",
+      "type": "Trap",
+      "cost": 2,
+      "effects": [
+        {
+          "trigger": "trap",
+          "operation": "reduce_damage",
+          "target": "attack",
+          "amount": 3,
+          "duration": 0
+        }
+      ],
+      "condition": "before_fortress_attack"
+    },
+    {
+      "id": "B003",
+      "characterId": "",
+      "name": "Lưới Sắt",
+      "description": "Trước giao chiến với quân mình: giảm 2 công quân tấn công trong riêng giao chiến này; xóa khi lệnh kết thúc kể cả bị hủy.",
+      "faction": "Neutral",
+      "rarity": "Rare",
+      "type": "Trap",
+      "cost": 2,
+      "effects": [
+        {
+          "trigger": "trap",
+          "operation": "buff",
+          "target": "attacker",
+          "amount": -2,
+          "duration": 1
+        }
+      ],
+      "condition": "before_unit_attack"
+    },
+    {
+      "id": "B004",
+      "characterId": "",
+      "name": "Hỏa Trận",
+      "description": "Sau quân địch được chơi từ tay và xong Vào sân: gây 2 sát thương quân đó nếu còn sống.",
+      "faction": "Neutral",
+      "rarity": "Rare",
+      "type": "Trap",
+      "cost": 3,
+      "effects": [
+        {
+          "trigger": "trap",
+          "operation": "damage",
+          "target": "played_unit",
+          "amount": 2,
+          "duration": 0
+        }
+      ],
+      "condition": "after_unit_play"
+    },
+    {
+      "id": "B005",
+      "characterId": "",
+      "name": "Nghi Binh",
+      "description": "Hủy toàn bộ hiệu ứng mưu kế địch vừa chơi. Lá mưu kế vẫn vào chồng bỏ.",
+      "faction": "Neutral",
+      "rarity": "Epic",
+      "type": "Trap",
+      "cost": 3,
+      "effects": [
+        {
+          "trigger": "trap",
+          "operation": "cancel_tactic",
+          "target": "tactic",
+          "amount": 1,
+          "duration": 0
+        }
+      ],
+      "condition": "before_tactic"
+    },
+    {
+      "id": "B006",
+      "characterId": "",
+      "name": "Cứu Viện",
+      "description": "Trước quân mình bị đánh: cấp Khiên cho quân phòng thủ chưa có Khiên.",
+      "faction": "Neutral",
+      "rarity": "Rare",
+      "type": "Trap",
+      "cost": 2,
+      "effects": [
+        {
+          "trigger": "trap",
+          "operation": "shield",
+          "target": "defender",
+          "amount": 1,
+          "duration": 0
+        }
+      ],
+      "condition": "before_unit_attack"
+    },
+    {
+      "id": "B007",
+      "characterId": "",
+      "name": "Phản Công",
+      "description": "Sau giao chiến mà quân phòng thủ mình và quân tấn công đều còn sống: gây 2 sát thương quân tấn công.",
+      "faction": "Neutral",
+      "rarity": "Rare",
+      "type": "Trap",
+      "cost": 3,
+      "effects": [
+        {
+          "trigger": "trap",
+          "operation": "damage",
+          "target": "attacker",
+          "amount": 2,
+          "duration": 0
+        }
+      ],
+      "condition": "after_combat"
+    },
+    {
+      "id": "B008",
+      "characterId": "",
+      "name": "Băng Tiễn",
+      "description": "Trước quân mình bị đánh: Đóng băng quân tấn công và hủy riêng đòn đánh đó.",
+      "faction": "Neutral",
+      "rarity": "Epic",
+      "type": "Trap",
+      "cost": 3,
+      "effects": [
+        {
+          "trigger": "trap",
+          "operation": "freeze",
+          "target": "attacker",
+          "amount": 1,
+          "duration": 1
+        },
+        {
+          "trigger": "trap",
+          "operation": "cancel_attack",
+          "target": "attack",
+          "amount": 1,
+          "duration": 0
+        }
+      ],
+      "condition": "before_unit_attack"
+    },
+    {
+      "id": "B009",
+      "characterId": "",
+      "name": "Chông Ngầm",
+      "description": "Điều kiện: trước một quân địch đánh quân mình. Gây 1 sát thương cho quân tấn công; nếu nó chết thì hủy đòn đánh.",
+      "faction": "Neutral",
+      "rarity": "Common",
+      "type": "Trap",
+      "cost": 1,
+      "effects": [
+        {
+          "trigger": "trap",
+          "operation": "damage",
+          "target": "attacker",
+          "amount": 1,
+          "duration": 0
+        }
+      ],
+      "condition": "before_unit_attack"
+    },
+    {
+      "id": "B010",
+      "characterId": "",
+      "name": "Bao Cát",
+      "description": "Điều kiện: trước một quân địch đánh thành mình. Giảm 2 sát thương của riêng đòn đánh đó, thấp nhất 0.",
+      "faction": "Neutral",
+      "rarity": "Common",
+      "type": "Trap",
+      "cost": 1,
+      "effects": [
+        {
+          "trigger": "trap",
+          "operation": "reduce_damage",
+          "target": "attack",
+          "amount": 2,
+          "duration": 0
+        }
+      ],
+      "condition": "before_fortress_attack"
+    },
+    {
+      "id": "B011",
+      "characterId": "",
+      "name": "Kho Lương Dự Phòng",
+      "description": "Điều kiện: sau đòn đánh thường của địch gây sát thương thành mình và thành vẫn còn sống. Hồi 2 máu thành; không cứu thành đã về 0 máu.",
+      "faction": "Neutral",
+      "rarity": "Common",
+      "type": "Trap",
+      "cost": 1,
+      "effects": [
+        {
+          "trigger": "trap",
+          "operation": "heal",
+          "target": "own_fortress",
+          "amount": 2,
+          "duration": 0
+        }
+      ],
+      "condition": "after_fortress_attack"
+    },
+    {
+      "id": "B012",
+      "characterId": "",
+      "name": "Trạm Báo Động",
+      "description": "Điều kiện: đối thủ vừa chơi quân từ tay và giải quyết xong Vào sân. Rút 1 lá; vẫn tuân theo giới hạn tay và sát thương mệt mỏi.",
+      "faction": "Neutral",
+      "rarity": "Common",
+      "type": "Trap",
+      "cost": 1,
+      "effects": [
+        {
+          "trigger": "trap",
+          "operation": "draw",
+          "target": "own_deck",
+          "amount": 1,
+          "duration": 0
+        }
+      ],
+      "condition": "after_unit_play"
+    },
+    {
+      "id": "B013",
+      "characterId": "",
+      "name": "Độc Châm",
+      "description": "Điều kiện: sau giao chiến mà quân địch tấn công vẫn sống. Gắn Độc lên quân đó trong 2 lần cuối lượt chủ quân.",
+      "faction": "Neutral",
+      "rarity": "Rare",
+      "type": "Trap",
+      "cost": 2,
+      "effects": [
+        {
+          "trigger": "trap",
+          "operation": "poison",
+          "target": "attacker",
+          "amount": 1,
+          "duration": 2
+        }
+      ],
+      "condition": "after_combat"
+    },
+    {
+      "id": "B014",
+      "characterId": "",
+      "name": "Khói Lửa",
+      "description": "Điều kiện: sau giao chiến mà quân địch tấn công vẫn sống. Gắn Thiêu đốt lên quân đó trong 2 lần cuối lượt chủ quân.",
+      "faction": "Neutral",
+      "rarity": "Rare",
+      "type": "Trap",
+      "cost": 2,
+      "effects": [
+        {
+          "trigger": "trap",
+          "operation": "burn",
+          "target": "attacker",
+          "amount": 1,
+          "duration": 2
+        }
+      ],
+      "condition": "after_combat"
+    },
+    {
+      "id": "B015",
+      "characterId": "",
+      "name": "Túi Thuốc Giải",
+      "description": "Điều kiện: sau toàn bộ mưu kế hoặc lệnh chơi quân từ tay của đối thủ, ít nhất một quân mình còn sống đang có Độc, Thiêu đốt, Đóng băng hoặc giảm công tạm thời. Thanh tẩy một quân có trạng thái đó, ưu tiên máu hiện tại thấp nhất.",
+      "faction": "Neutral",
+      "rarity": "Rare",
+      "type": "Trap",
+      "cost": 2,
+      "effects": [
+        {
+          "trigger": "trap",
+          "operation": "cleanse",
+          "target": "ally_lowest_health",
+          "amount": 0,
+          "duration": 0
+        }
+      ],
+      "condition": "after_enemy_action"
+    },
+    {
+      "id": "B016",
+      "characterId": "",
+      "name": "Trận Kỳ",
+      "description": "Khi quân mình sắp bị đánh, hủy đòn đó và cấp Hộ vệ cho quân mình có máu hiện tại cao nhất đến đầu lượt tiếp theo của mình.",
+      "faction": "Neutral",
+      "rarity": "Rare",
+      "type": "Trap",
+      "cost": 3,
+      "effects": [
+        {
+          "trigger": "trap",
+          "operation": "cancel_attack",
+          "target": "attack",
+          "amount": 1,
+          "duration": 0
+        },
+        {
+          "trigger": "trap",
+          "operation": "guard",
+          "target": "ally_highest_health",
+          "amount": 1,
+          "duration": 1
+        }
+      ],
+      "condition": "before_unit_attack"
+    },
+    {
+      "id": "B017",
+      "characterId": "",
+      "name": "Lạc Thạch Trận",
+      "description": "Điều kiện: đối thủ vừa chơi quân từ tay, giải quyết xong Vào sân và còn ít nhất 3 quân trên sân. Gây 2 sát thương cho mọi quân địch.",
+      "faction": "Neutral",
+      "rarity": "Epic",
+      "type": "Trap",
+      "cost": 4,
+      "effects": [
+        {
+          "trigger": "trap",
+          "operation": "damage",
+          "target": "enemy_all",
+          "amount": 2,
+          "duration": 0
+        }
+      ],
+      "condition": "after_unit_play"
+    },
+    {
+      "id": "B018",
+      "characterId": "",
+      "name": "Cẩm Nang Hộ Mệnh",
+      "description": "Điều kiện: trước một quân địch đánh quân mình đang có từ 3 máu trở xuống. Cấp Khiên và hồi 3 máu cho quân phòng thủ; đòn đánh vẫn tiếp tục.",
+      "faction": "Neutral",
+      "rarity": "Epic",
+      "type": "Trap",
+      "cost": 4,
+      "effects": [
+        {
+          "trigger": "trap",
+          "operation": "shield",
+          "target": "defender",
+          "amount": 1,
+          "duration": 0
+        },
+        {
+          "trigger": "trap",
+          "operation": "heal",
+          "target": "defender",
+          "amount": 3,
+          "duration": 0
+        }
+      ],
+      "condition": "before_unit_attack"
+    },
+    {
+      "id": "B019",
+      "characterId": "",
+      "name": "Mai Phục Phá Kế",
+      "description": "Điều kiện: trước khi một mưu kế địch có chọn ít nhất một quân mình làm mục tiêu giải quyết. Hủy toàn bộ mưu kế đó, rồi hồi 2 máu cho quân mình được chọn có máu thấp nhất. Không kích hoạt với mưu kế diện rộng không chọn mục tiêu.",
+      "faction": "Neutral",
+      "rarity": "Epic",
+      "type": "Trap",
+      "cost": 4,
+      "effects": [
+        {
+          "trigger": "trap",
+          "operation": "cancel_tactic",
+          "target": "tactic",
+          "amount": 1,
+          "duration": 0
+        },
+        {
+          "trigger": "trap",
+          "operation": "heal",
+          "target": "targeted_ally_lowest_health",
+          "amount": 2,
+          "duration": 0
+        }
+      ],
+      "condition": "before_targeted_tactic"
+    },
+    {
+      "id": "B020",
+      "characterId": "",
+      "name": "Phản Gián",
+      "description": "Điều kiện: đối thủ vừa chơi quân từ tay, xong Vào sân và quân đó còn sống với công hiện tại từ 4 trở lên. Giảm 3 công quân đó đến hết lượt hiện tại, rồi mình rút 1 lá.",
+      "faction": "Neutral",
+      "rarity": "Epic",
+      "type": "Trap",
+      "cost": 4,
+      "effects": [
+        {
+          "trigger": "trap",
+          "operation": "buff",
+          "target": "played_unit",
+          "amount": -3,
+          "duration": 1
+        },
+        {
+          "trigger": "trap",
+          "operation": "draw",
+          "target": "own_deck",
+          "amount": 1,
+          "duration": 0
+        }
+      ],
+      "condition": "after_unit_play"
+    },
+    {
+      "id": "B021",
+      "characterId": "",
+      "name": "Thập Diện Mai Phục",
+      "description": "Điều kiện: trước một quân địch đánh thành mình, đối thủ có ít nhất 3 quân trên sân. Gây 3 sát thương cho mọi quân địch; nếu quân tấn công còn sống, Đóng băng nó đến hết lượt hiện tại. Hủy riêng đòn đánh đang diễn ra.",
+      "faction": "Neutral",
+      "rarity": "Legendary",
+      "type": "Trap",
+      "cost": 6,
+      "effects": [
+        {
+          "trigger": "trap",
+          "operation": "damage",
+          "target": "enemy_all",
+          "amount": 3,
+          "duration": 0
+        },
+        {
+          "trigger": "trap",
+          "operation": "freeze",
+          "target": "attacker",
+          "amount": 1,
+          "duration": 1
+        },
+        {
+          "trigger": "trap",
+          "operation": "cancel_attack",
+          "target": "attack",
+          "amount": 1,
+          "duration": 0
+        }
+      ],
+      "condition": "before_fortress_attack"
+    },
+    {
+      "id": "B022",
+      "characterId": "",
+      "name": "Di Hoa Tiếp Mộc",
+      "description": "Điều kiện: trước khi đối thủ giải quyết một mưu kế chỉ chọn đúng một quân mình làm mục tiêu. Hủy toàn bộ mưu kế đó; gây 4 sát thương cho quân địch có công cao nhất nếu có. Không sao chép hay chuyển hướng hiệu ứng gốc.",
+      "faction": "Neutral",
+      "rarity": "Legendary",
+      "type": "Trap",
+      "cost": 5,
+      "effects": [
+        {
+          "trigger": "trap",
+          "operation": "cancel_tactic",
+          "target": "tactic",
+          "amount": 1,
+          "duration": 0
+        },
+        {
+          "trigger": "trap",
+          "operation": "damage",
+          "target": "enemy_highest_attack",
+          "amount": 4,
+          "duration": 0
+        }
+      ],
+      "condition": "before_single_target_tactic"
+    },
+    {
+      "id": "B023",
+      "characterId": "",
+      "name": "Cửu Chuyển Hồi Sinh",
+      "description": "Điều kiện: sau một giao chiến do đối thủ chủ động mà ít nhất một quân mình chết. Chọn quân mình có giá mua cao nhất trong số quân vừa chết trong giao chiến đó, đưa lá gốc về tay trước khi trả vào kho chung, rồi hồi 3 máu thành mình. Không triệu hồi lại trên sân; nếu tay đủ 8 lá, lá quay về kho chung nhưng vẫn hồi thành. Quân triệu hồi không có lá gốc không đủ điều kiện; hiệu ứng Tử trận đã xảy ra không bị đảo ngược.",
+      "faction": "Neutral",
+      "rarity": "Legendary",
+      "type": "Trap",
+      "cost": 6,
+      "effects": [
+        {
+          "trigger": "trap",
+          "operation": "return_dead",
+          "target": "dead_ally_highest_cost",
+          "amount": 1,
+          "duration": 0
+        },
+        {
+          "trigger": "trap",
+          "operation": "heal",
+          "target": "own_fortress",
+          "amount": 3,
+          "duration": 0
+        }
+      ],
+      "condition": "after_combat_ally_died"
+    },
+    {
+      "id": "B024",
+      "characterId": "",
+      "name": "Thiên La Địa Võng",
+      "description": "Điều kiện: sau lệnh chơi quân từ tay của đối thủ, xong Vào sân và đối thủ còn ít nhất 3 quân trên sân. Gây 1 sát thương mọi quân địch, rồi Đóng băng những quân còn sống đến hết lượt hiện tại. Không ngăn Vào sân đã xảy ra.",
+      "faction": "Neutral",
+      "rarity": "Legendary",
+      "type": "Trap",
+      "cost": 6,
+      "effects": [
+        {
+          "trigger": "trap",
+          "operation": "damage",
+          "target": "enemy_all",
+          "amount": 1,
+          "duration": 0
+        },
+        {
+          "trigger": "trap",
+          "operation": "freeze",
+          "target": "enemy_all",
+          "amount": 1,
+          "duration": 1
+        }
+      ],
+      "condition": "after_unit_play"
+    },
+    {
+      "id": "H001",
+      "characterId": "H001",
+      "name": "Triệu Vân",
+      "description": "Đột kích. Vào sân: gây 2 sát thương quân địch có công cao nhất. Sau đòn chủ động hạ quân địch, nếu còn sống, hồi 2 máu bản thân.",
+      "faction": "Shu",
+      "rarity": "Legendary",
+      "type": "Unit",
+      "cost": 7,
+      "attack": 6,
+      "health": 5,
+      "role": "Combat",
+      "keywords": [
+        "rush"
+      ],
+      "effects": [
+        {
+          "trigger": "enter",
+          "operation": "damage",
+          "target": "enemy_highest_attack",
+          "amount": 2,
+          "duration": 0
+        },
+        {
+          "trigger": "kill",
+          "operation": "heal",
+          "target": "self",
+          "amount": 2,
+          "duration": 0
+        }
+      ]
+    },
+    {
+      "id": "H002",
+      "characterId": "H002",
+      "name": "Gia Cát Lượng",
+      "description": "Vào sân: cấp Khiên cho mọi quân mình, rồi Đóng băng quân địch có công cao nhất.",
+      "faction": "Shu",
+      "rarity": "Legendary",
+      "type": "Unit",
+      "cost": 7,
+      "attack": 3,
+      "health": 6,
+      "role": "Combat",
+      "keywords": [],
+      "effects": [
+        {
+          "trigger": "enter",
+          "operation": "shield",
+          "target": "ally_all",
+          "amount": 1,
+          "duration": 0
+        },
+        {
+          "trigger": "enter",
+          "operation": "freeze",
+          "target": "enemy_highest_attack",
+          "amount": 1,
+          "duration": 1
+        }
+      ]
+    },
+    {
+      "id": "H003",
+      "characterId": "H003",
+      "name": "Khương Duy",
+      "description": "Hộ vệ. Khiên.",
+      "faction": "Shu",
+      "rarity": "Epic",
+      "type": "Unit",
+      "cost": 5,
+      "attack": 2,
+      "health": 6,
+      "role": "Combat",
+      "keywords": [
+        "guard",
+        "shield"
+      ],
+      "effects": []
+    },
+    {
+      "id": "H004",
+      "characterId": "H004",
+      "name": "Lưu Bị",
+      "description": "Vào sân: hồi 3 máu mọi quân mình và 3 máu thành mình, rồi cấp Khiên cho quân mình có máu thấp nhất.",
+      "faction": "Shu",
+      "rarity": "Legendary",
+      "type": "Unit",
+      "cost": 7,
+      "attack": 3,
+      "health": 6,
+      "role": "Combat",
+      "keywords": [],
+      "effects": [
+        {
+          "trigger": "enter",
+          "operation": "heal",
+          "target": "ally_all",
+          "amount": 3,
+          "duration": 0
+        },
+        {
+          "trigger": "enter",
+          "operation": "heal",
+          "target": "own_fortress",
+          "amount": 3,
+          "duration": 0
+        },
+        {
+          "trigger": "enter",
+          "operation": "shield",
+          "target": "ally_lowest_health",
+          "amount": 1,
+          "duration": 0
+        }
+      ]
+    },
+    {
+      "id": "H005",
+      "characterId": "H005",
+      "name": "Quan Vũ",
+      "description": "Khiên. Vào sân: gây 5 sát thương cho quân địch có công cao nhất.",
+      "faction": "Shu",
+      "rarity": "Legendary",
+      "type": "Unit",
+      "cost": 8,
+      "attack": 6,
+      "health": 6,
+      "role": "Combat",
+      "keywords": [
+        "shield"
+      ],
+      "effects": [
+        {
+          "trigger": "enter",
+          "operation": "damage",
+          "target": "enemy_highest_attack",
+          "amount": 5,
+          "duration": 0
+        }
+      ]
+    },
+    {
+      "id": "H006",
+      "characterId": "H006",
+      "name": "Bàng Thống",
+      "description": "Vào sân: rút 1 lá. Tử trận: rút 1 lá.",
+      "faction": "Shu",
+      "rarity": "Epic",
+      "type": "Unit",
+      "cost": 5,
+      "attack": 2,
+      "health": 4,
+      "role": "Combat",
+      "keywords": [],
+      "effects": [
+        {
+          "trigger": "enter",
+          "operation": "draw",
+          "target": "own_deck",
+          "amount": 1,
+          "duration": 0
+        },
+        {
+          "trigger": "death",
+          "operation": "draw",
+          "target": "own_deck",
+          "amount": 1,
+          "duration": 0
+        }
+      ]
+    },
+    {
+      "id": "H007",
+      "characterId": "H007",
+      "name": "Mã Siêu",
+      "description": "Đột kích. Khiên.",
+      "faction": "Shu",
+      "rarity": "Epic",
+      "type": "Unit",
+      "cost": 6,
+      "attack": 5,
+      "health": 4,
+      "role": "Combat",
+      "keywords": [
+        "rush",
+        "shield"
+      ],
+      "effects": []
+    },
+    {
+      "id": "H008",
+      "characterId": "H008",
+      "name": "Trương Phi",
+      "description": "Hộ vệ. Vào sân: gây 1 sát thương cho mọi quân địch.",
+      "faction": "Shu",
+      "rarity": "Epic",
+      "type": "Unit",
+      "cost": 6,
+      "attack": 3,
+      "health": 6,
+      "role": "Combat",
+      "keywords": [
+        "guard"
+      ],
+      "effects": [
+        {
+          "trigger": "enter",
+          "operation": "damage",
+          "target": "enemy_all",
+          "amount": 1,
+          "duration": 0
+        }
+      ]
+    },
+    {
+      "id": "H009",
+      "characterId": "H009",
+      "name": "Phí Y",
+      "description": "Vào sân: hồi 2 máu cho quân mình có máu thấp nhất.",
+      "faction": "Shu",
+      "rarity": "Rare",
+      "type": "Unit",
+      "cost": 3,
+      "attack": 2,
+      "health": 3,
+      "role": "Combat",
+      "keywords": [],
+      "effects": [
+        {
+          "trigger": "enter",
+          "operation": "heal",
+          "target": "ally_lowest_health",
+          "amount": 2,
+          "duration": 0
+        }
+      ]
+    },
+    {
+      "id": "H010",
+      "characterId": "H010",
+      "name": "Mã Tắc",
+      "description": "Vào sân: Câm lặng quân địch có công cao nhất.",
+      "faction": "Shu",
+      "rarity": "Rare",
+      "type": "Unit",
+      "cost": 4,
+      "attack": 2,
+      "health": 4,
+      "role": "Combat",
+      "keywords": [],
+      "effects": [
+        {
+          "trigger": "enter",
+          "operation": "silence",
+          "target": "enemy_highest_attack",
+          "amount": 0,
+          "duration": 0
+        }
+      ]
+    },
+    {
+      "id": "H011",
+      "characterId": "H011",
+      "name": "Mã Lương",
+      "description": "Vào sân: hồi 2 máu cho quân mình có máu thấp nhất.",
+      "faction": "Shu",
+      "rarity": "Rare",
+      "type": "Unit",
+      "cost": 3,
+      "attack": 2,
+      "health": 3,
+      "role": "Combat",
+      "keywords": [],
+      "effects": [
+        {
+          "trigger": "enter",
+          "operation": "heal",
+          "target": "ally_lowest_health",
+          "amount": 2,
+          "duration": 0
+        }
+      ]
+    },
+    {
+      "id": "H012",
+      "characterId": "H012",
+      "name": "Chúc Dung",
+      "description": "Đột kích.",
+      "faction": "Shu",
+      "rarity": "Rare",
+      "type": "Unit",
+      "cost": 3,
+      "attack": 2,
+      "health": 3,
+      "role": "Combat",
+      "keywords": [
+        "rush"
+      ],
+      "effects": []
+    },
+    {
+      "id": "H013",
+      "characterId": "H013",
+      "name": "Mạnh Hoạch",
+      "description": "Hộ vệ.",
+      "faction": "Shu",
+      "rarity": "Rare",
+      "type": "Unit",
+      "cost": 4,
+      "attack": 2,
+      "health": 5,
+      "role": "Combat",
+      "keywords": [
+        "guard"
+      ],
+      "effects": []
+    },
+    {
+      "id": "H014",
+      "characterId": "H014",
+      "name": "Từ Thứ",
+      "description": "Vào sân: rút 1 lá.",
+      "faction": "Shu",
+      "rarity": "Rare",
+      "type": "Unit",
+      "cost": 3,
+      "attack": 2,
+      "health": 3,
+      "role": "Combat",
+      "keywords": [],
+      "effects": [
+        {
+          "trigger": "enter",
+          "operation": "draw",
+          "target": "own_deck",
+          "amount": 1,
+          "duration": 0
+        }
+      ]
+    },
+    {
+      "id": "H015",
+      "characterId": "H015",
+      "name": "Pháp Chính",
+      "description": "Vào sân: hồi 2 máu cho quân mình có máu thấp nhất.",
+      "faction": "Shu",
+      "rarity": "Rare",
+      "type": "Unit",
+      "cost": 3,
+      "attack": 2,
+      "health": 3,
+      "role": "Combat",
+      "keywords": [],
+      "effects": [
+        {
+          "trigger": "enter",
+          "operation": "heal",
+          "target": "ally_lowest_health",
+          "amount": 2,
+          "duration": 0
+        }
+      ]
+    },
+    {
+      "id": "H016",
+      "characterId": "H016",
+      "name": "Ngụy Diên",
+      "description": "Hút máu.",
+      "faction": "Shu",
+      "rarity": "Rare",
+      "type": "Unit",
+      "cost": 4,
+      "attack": 3,
+      "health": 4,
+      "role": "Combat",
+      "keywords": [
+        "lifesteal"
+      ],
+      "effects": []
+    },
+    {
+      "id": "H017",
+      "characterId": "H017",
+      "name": "Hoàng Trung",
+      "description": "Vào sân: gây 2 sát thương cho quân địch có máu thấp nhất.",
+      "faction": "Shu",
+      "rarity": "Rare",
+      "type": "Unit",
+      "cost": 3,
+      "attack": 2,
+      "health": 2,
+      "role": "Combat",
+      "keywords": [],
+      "effects": [
+        {
+          "trigger": "enter",
+          "operation": "damage",
+          "target": "enemy_lowest_health",
+          "amount": 2,
+          "duration": 0
+        }
+      ]
+    },
+    {
+      "id": "H018",
+      "characterId": "H018",
+      "name": "Hoàng Nguyệt Anh",
+      "description": "Không kỹ năng.",
+      "faction": "Shu",
+      "rarity": "Common",
+      "type": "Unit",
+      "cost": 2,
+      "attack": 2,
+      "health": 3,
+      "role": "Combat",
+      "keywords": [],
+      "effects": []
+    },
+    {
+      "id": "H019",
+      "characterId": "H019",
+      "name": "Chu Thương",
+      "description": "Không kỹ năng.",
+      "faction": "Shu",
+      "rarity": "Common",
+      "type": "Unit",
+      "cost": 3,
+      "attack": 2,
+      "health": 4,
+      "role": "Combat",
+      "keywords": [],
+      "effects": []
+    },
+    {
+      "id": "H020",
+      "characterId": "H020",
+      "name": "Liêu Hóa",
+      "description": "Không kỹ năng.",
+      "faction": "Shu",
+      "rarity": "Common",
+      "type": "Unit",
+      "cost": 3,
+      "attack": 2,
+      "health": 4,
+      "role": "Combat",
+      "keywords": [],
+      "effects": []
+    },
+    {
+      "id": "H021",
+      "characterId": "H021",
+      "name": "Quan Ngân Bình",
+      "description": "Không kỹ năng.",
+      "faction": "Shu",
+      "rarity": "Common",
+      "type": "Unit",
+      "cost": 3,
+      "attack": 3,
+      "health": 3,
+      "role": "Combat",
+      "keywords": [],
+      "effects": []
+    },
+    {
+      "id": "H022",
+      "characterId": "H022",
+      "name": "Mi Phu Nhân",
+      "description": "Không kỹ năng.",
+      "faction": "Shu",
+      "rarity": "Common",
+      "type": "Unit",
+      "cost": 2,
+      "attack": 2,
+      "health": 3,
+      "role": "Combat",
+      "keywords": [],
+      "effects": []
+    },
+    {
+      "id": "H023",
+      "characterId": "H023",
+      "name": "Quan Bình",
+      "description": "Không kỹ năng.",
+      "faction": "Shu",
+      "rarity": "Common",
+      "type": "Unit",
+      "cost": 3,
+      "attack": 2,
+      "health": 4,
+      "role": "Combat",
+      "keywords": [],
+      "effects": []
+    },
+    {
+      "id": "H024",
+      "characterId": "H024",
+      "name": "Trương Tinh Thải",
+      "description": "Không kỹ năng.",
+      "faction": "Shu",
+      "rarity": "Common",
+      "type": "Unit",
+      "cost": 3,
+      "attack": 2,
+      "health": 4,
+      "role": "Combat",
+      "keywords": [],
+      "effects": []
+    },
+    {
+      "id": "H025",
+      "characterId": "H025",
+      "name": "Quan Hưng [Tạm]",
+      "description": "Không kỹ năng.",
+      "faction": "Shu",
+      "rarity": "Common",
+      "type": "Unit",
+      "cost": 3,
+      "attack": 3,
+      "health": 3,
+      "role": "Combat",
+      "keywords": [],
+      "effects": []
+    },
+    {
+      "id": "H026",
+      "characterId": "H026",
+      "name": "Quan Sách [Tạm]",
+      "description": "Không kỹ năng.",
+      "faction": "Shu",
+      "rarity": "Common",
+      "type": "Unit",
+      "cost": 3,
+      "attack": 3,
+      "health": 3,
+      "role": "Combat",
+      "keywords": [],
+      "effects": []
+    },
+    {
+      "id": "H027",
+      "characterId": "H027",
+      "name": "Hoàng Thừa Ngạn [Tạm]",
+      "description": "Không kỹ năng.",
+      "faction": "Shu",
+      "rarity": "Common",
+      "type": "Unit",
+      "cost": 2,
+      "attack": 2,
+      "health": 3,
+      "role": "Combat",
+      "keywords": [],
+      "effects": []
+    },
+    {
+      "id": "H028",
+      "characterId": "H028",
+      "name": "Lý Nghiêm [Tạm]",
+      "description": "Không kỹ năng.",
+      "faction": "Shu",
+      "rarity": "Common",
+      "type": "Unit",
+      "cost": 3,
+      "attack": 2,
+      "health": 4,
+      "role": "Combat",
+      "keywords": [],
+      "effects": []
+    },
+    {
+      "id": "H029",
+      "characterId": "H029",
+      "name": "Tào Tháo",
+      "description": "Vào sân: gây 1 sát thương mọi quân địch; quân mình nhận +1 công đến cuối lượt hiện tại; rút 1 lá.",
+      "faction": "Wei",
+      "rarity": "Legendary",
+      "type": "Unit",
+      "cost": 7,
+      "attack": 4,
+      "health": 6,
+      "role": "Combat",
+      "keywords": [],
+      "effects": [
+        {
+          "trigger": "enter",
+          "operation": "damage",
+          "target": "enemy_all",
+          "amount": 1,
+          "duration": 0
+        },
+        {
+          "trigger": "enter",
+          "operation": "buff",
+          "target": "ally_all",
+          "amount": 1,
+          "duration": 1
+        },
+        {
+          "trigger": "enter",
+          "operation": "draw",
+          "target": "own_deck",
+          "amount": 1,
+          "duration": 0
+        }
+      ]
+    },
+    {
+      "id": "H030",
+      "characterId": "H030",
+      "name": "Hạ Hầu Đôn",
+      "description": "Hút máu. Hộ vệ.",
+      "faction": "Wei",
+      "rarity": "Epic",
+      "type": "Unit",
+      "cost": 5,
+      "attack": 3,
+      "health": 5,
+      "role": "Combat",
+      "keywords": [
+        "guard",
+        "lifesteal"
+      ],
+      "effects": []
+    },
+    {
+      "id": "H031",
+      "characterId": "H031",
+      "name": "Quách Gia",
+      "description": "Tử trận: rút 2 lá.",
+      "faction": "Wei",
+      "rarity": "Epic",
+      "type": "Unit",
+      "cost": 5,
+      "attack": 2,
+      "health": 5,
+      "role": "Combat",
+      "keywords": [],
+      "effects": [
+        {
+          "trigger": "death",
+          "operation": "draw",
+          "target": "own_deck",
+          "amount": 2,
+          "duration": 0
+        }
+      ]
+    },
+    {
+      "id": "H032",
+      "characterId": "H032",
+      "name": "Hứa Chử",
+      "description": "Hộ vệ. Khiên.",
+      "faction": "Wei",
+      "rarity": "Epic",
+      "type": "Unit",
+      "cost": 6,
+      "attack": 3,
+      "health": 7,
+      "role": "Combat",
+      "keywords": [
+        "guard",
+        "shield"
+      ],
+      "effects": []
+    },
+    {
+      "id": "H033",
+      "characterId": "H033",
+      "name": "Điển Vi",
+      "description": "Hộ vệ. Vào sân: gây 2 sát thương cho quân địch có công cao nhất.",
+      "faction": "Wei",
+      "rarity": "Epic",
+      "type": "Unit",
+      "cost": 5,
+      "attack": 3,
+      "health": 5,
+      "role": "Combat",
+      "keywords": [
+        "guard"
+      ],
+      "effects": [
+        {
+          "trigger": "enter",
+          "operation": "damage",
+          "target": "enemy_highest_attack",
+          "amount": 2,
+          "duration": 0
+        }
+      ]
+    },
+    {
+      "id": "H034",
+      "characterId": "H034",
+      "name": "Tư Mã Ý",
+      "description": "Vào sân: gây 2 sát thương mọi quân địch, rồi Câm lặng quân địch có công cao nhất còn sống.",
+      "faction": "Wei",
+      "rarity": "Legendary",
+      "type": "Unit",
+      "cost": 7,
+      "attack": 4,
+      "health": 6,
+      "role": "Combat",
+      "keywords": [],
+      "effects": [
+        {
+          "trigger": "enter",
+          "operation": "damage",
+          "target": "enemy_all",
+          "amount": 2,
+          "duration": 0
+        },
+        {
+          "trigger": "enter",
+          "operation": "silence",
+          "target": "enemy_highest_attack",
+          "amount": 0,
+          "duration": 0
+        }
+      ]
+    },
+    {
+      "id": "H035",
+      "characterId": "H035",
+      "name": "Tuân Úc",
+      "description": "Vào sân: rút 1 lá, rồi cấp Khiên cho quân mình có máu thấp nhất.",
+      "faction": "Wei",
+      "rarity": "Epic",
+      "type": "Unit",
+      "cost": 5,
+      "attack": 2,
+      "health": 4,
+      "role": "Combat",
+      "keywords": [],
+      "effects": [
+        {
+          "trigger": "enter",
+          "operation": "draw",
+          "target": "own_deck",
+          "amount": 1,
+          "duration": 0
+        },
+        {
+          "trigger": "enter",
+          "operation": "shield",
+          "target": "ally_lowest_health",
+          "amount": 1,
+          "duration": 0
+        }
+      ]
+    },
+    {
+      "id": "H036",
+      "characterId": "H036",
+      "name": "Trương Liêu",
+      "description": "Đột kích. Hút máu. Vào sân: gây 1 sát thương cho quân địch có công cao nhất.",
+      "faction": "Wei",
+      "rarity": "Legendary",
+      "type": "Unit",
+      "cost": 7,
+      "attack": 5,
+      "health": 6,
+      "role": "Combat",
+      "keywords": [
+        "rush",
+        "lifesteal"
+      ],
+      "effects": [
+        {
+          "trigger": "enter",
+          "operation": "damage",
+          "target": "enemy_highest_attack",
+          "amount": 1,
+          "duration": 0
+        }
+      ]
+    },
+    {
+      "id": "H037",
+      "characterId": "H037",
+      "name": "Trương Cáp",
+      "description": "Đột kích.",
+      "faction": "Wei",
+      "rarity": "Rare",
+      "type": "Unit",
+      "cost": 3,
+      "attack": 2,
+      "health": 3,
+      "role": "Combat",
+      "keywords": [
+        "rush"
+      ],
+      "effects": []
+    },
+    {
+      "id": "H038",
+      "characterId": "H038",
+      "name": "Thái Văn Cơ",
+      "description": "Vào sân: hồi 2 máu cho quân mình có máu thấp nhất.",
+      "faction": "Wei",
+      "rarity": "Rare",
+      "type": "Unit",
+      "cost": 3,
+      "attack": 2,
+      "health": 3,
+      "role": "Combat",
+      "keywords": [],
+      "effects": [
+        {
+          "trigger": "enter",
+          "operation": "heal",
+          "target": "ally_lowest_health",
+          "amount": 2,
+          "duration": 0
+        }
+      ]
+    },
+    {
+      "id": "H039",
+      "characterId": "H039",
+      "name": "Chân Cơ",
+      "description": "Vào sân: gây 2 sát thương cho quân địch có máu thấp nhất.",
+      "faction": "Wei",
+      "rarity": "Rare",
+      "type": "Unit",
+      "cost": 3,
+      "attack": 2,
+      "health": 2,
+      "role": "Combat",
+      "keywords": [],
+      "effects": [
+        {
+          "trigger": "enter",
+          "operation": "damage",
+          "target": "enemy_lowest_health",
+          "amount": 2,
+          "duration": 0
+        }
+      ]
+    },
+    {
+      "id": "H040",
+      "characterId": "H040",
+      "name": "Vu Cấm",
+      "description": "Hộ vệ.",
+      "faction": "Wei",
+      "rarity": "Rare",
+      "type": "Unit",
+      "cost": 4,
+      "attack": 2,
+      "health": 5,
+      "role": "Combat",
+      "keywords": [
+        "guard"
+      ],
+      "effects": []
+    },
+    {
+      "id": "H041",
+      "characterId": "H041",
+      "name": "Lạc Tiến",
+      "description": "Đột kích.",
+      "faction": "Wei",
+      "rarity": "Rare",
+      "type": "Unit",
+      "cost": 3,
+      "attack": 2,
+      "health": 3,
+      "role": "Combat",
+      "keywords": [
+        "rush"
+      ],
+      "effects": []
+    },
+    {
+      "id": "H042",
+      "characterId": "H042",
+      "name": "Tuân Du",
+      "description": "Vào sân: rút 1 lá.",
+      "faction": "Wei",
+      "rarity": "Rare",
+      "type": "Unit",
+      "cost": 3,
+      "attack": 2,
+      "health": 3,
+      "role": "Combat",
+      "keywords": [],
+      "effects": [
+        {
+          "trigger": "enter",
+          "operation": "draw",
+          "target": "own_deck",
+          "amount": 1,
+          "duration": 0
+        }
+      ]
+    },
+    {
+      "id": "H043",
+      "characterId": "H043",
+      "name": "Hạ Hầu Uyên",
+      "description": "Đột kích.",
+      "faction": "Wei",
+      "rarity": "Rare",
+      "type": "Unit",
+      "cost": 3,
+      "attack": 2,
+      "health": 3,
+      "role": "Combat",
+      "keywords": [
+        "rush"
+      ],
+      "effects": []
+    },
+    {
+      "id": "H044",
+      "characterId": "H044",
+      "name": "Từ Hoảng",
+      "description": "Hộ vệ.",
+      "faction": "Wei",
+      "rarity": "Rare",
+      "type": "Unit",
+      "cost": 4,
+      "attack": 2,
+      "health": 5,
+      "role": "Combat",
+      "keywords": [
+        "guard"
+      ],
+      "effects": []
+    },
+    {
+      "id": "H045",
+      "characterId": "H045",
+      "name": "Tào Nhân",
+      "description": "Khiên.",
+      "faction": "Wei",
+      "rarity": "Rare",
+      "type": "Unit",
+      "cost": 3,
+      "attack": 2,
+      "health": 3,
+      "role": "Combat",
+      "keywords": [
+        "shield"
+      ],
+      "effects": []
+    },
+    {
+      "id": "H046",
+      "characterId": "H046",
+      "name": "Trương Xuân Hoa",
+      "description": "Không kỹ năng.",
+      "faction": "Wei",
+      "rarity": "Common",
+      "type": "Unit",
+      "cost": 3,
+      "attack": 3,
+      "health": 3,
+      "role": "Combat",
+      "keywords": [],
+      "effects": []
+    },
+    {
+      "id": "H047",
+      "characterId": "H047",
+      "name": "Văn Sính",
+      "description": "Không kỹ năng.",
+      "faction": "Wei",
+      "rarity": "Common",
+      "type": "Unit",
+      "cost": 3,
+      "attack": 2,
+      "health": 4,
+      "role": "Combat",
+      "keywords": [],
+      "effects": []
+    },
+    {
+      "id": "H048",
+      "characterId": "H048",
+      "name": "Tư Mã Chiêu",
+      "description": "Không kỹ năng.",
+      "faction": "Wei",
+      "rarity": "Common",
+      "type": "Unit",
+      "cost": 3,
+      "attack": 3,
+      "health": 3,
+      "role": "Combat",
+      "keywords": [],
+      "effects": []
+    },
+    {
+      "id": "H049",
+      "characterId": "H049",
+      "name": "Dương Tu",
+      "description": "Không kỹ năng.",
+      "faction": "Wei",
+      "rarity": "Common",
+      "type": "Unit",
+      "cost": 2,
+      "attack": 2,
+      "health": 3,
+      "role": "Combat",
+      "keywords": [],
+      "effects": []
+    },
+    {
+      "id": "H050",
+      "characterId": "H050",
+      "name": "Biện Ngọc Nhi",
+      "description": "Không kỹ năng.",
+      "faction": "Wei",
+      "rarity": "Common",
+      "type": "Unit",
+      "cost": 2,
+      "attack": 2,
+      "health": 3,
+      "role": "Combat",
+      "keywords": [],
+      "effects": []
+    },
+    {
+      "id": "H051",
+      "characterId": "H051",
+      "name": "Tào Thực",
+      "description": "Không kỹ năng.",
+      "faction": "Wei",
+      "rarity": "Common",
+      "type": "Unit",
+      "cost": 2,
+      "attack": 2,
+      "health": 3,
+      "role": "Combat",
+      "keywords": [],
+      "effects": []
+    },
+    {
+      "id": "H052",
+      "characterId": "H052",
+      "name": "Bàng Đức",
+      "description": "Hộ vệ. Khiên. Tử trận: gây 3 sát thương cho quân địch có công cao nhất.",
+      "faction": "Wei",
+      "rarity": "Legendary",
+      "type": "Unit",
+      "cost": 7,
+      "attack": 4,
+      "health": 7,
+      "role": "Combat",
+      "keywords": [
+        "guard",
+        "shield"
+      ],
+      "effects": [
+        {
+          "trigger": "death",
+          "operation": "damage",
+          "target": "enemy_highest_attack",
+          "amount": 3,
+          "duration": 0
+        }
+      ]
+    },
+    {
+      "id": "H053",
+      "characterId": "H053",
+      "name": "Chu Du",
+      "description": "Vào sân: gây 2 sát thương mọi quân địch, rồi Thiêu đốt các quân còn sống trong hai lần cuối lượt chủ.",
+      "faction": "Wu",
+      "rarity": "Legendary",
+      "type": "Unit",
+      "cost": 8,
+      "attack": 4,
+      "health": 5,
+      "role": "Combat",
+      "keywords": [],
+      "effects": [
+        {
+          "trigger": "enter",
+          "operation": "damage",
+          "target": "enemy_all",
+          "amount": 2,
+          "duration": 0
+        },
+        {
+          "trigger": "enter",
+          "operation": "burn",
+          "target": "enemy_all",
+          "amount": 1,
+          "duration": 2
+        }
+      ]
+    },
+    {
+      "id": "H054",
+      "characterId": "H054",
+      "name": "Tôn Sách",
+      "description": "Đột kích. Khiên. Vào sân: gây 2 sát thương cho quân địch có công cao nhất.",
+      "faction": "Wu",
+      "rarity": "Legendary",
+      "type": "Unit",
+      "cost": 7,
+      "attack": 5,
+      "health": 5,
+      "role": "Combat",
+      "keywords": [
+        "rush",
+        "shield"
+      ],
+      "effects": [
+        {
+          "trigger": "enter",
+          "operation": "damage",
+          "target": "enemy_highest_attack",
+          "amount": 2,
+          "duration": 0
+        }
+      ]
+    },
+    {
+      "id": "H055",
+      "characterId": "H055",
+      "name": "Văn Ương",
+      "description": "Đột kích. Vào sân: gây 2 sát thương cho quân địch có máu thấp nhất.",
+      "faction": "Wu",
+      "rarity": "Epic",
+      "type": "Unit",
+      "cost": 5,
+      "attack": 3,
+      "health": 4,
+      "role": "Combat",
+      "keywords": [
+        "rush"
+      ],
+      "effects": [
+        {
+          "trigger": "enter",
+          "operation": "damage",
+          "target": "enemy_lowest_health",
+          "amount": 2,
+          "duration": 0
+        }
+      ]
+    },
+    {
+      "id": "H056",
+      "characterId": "H056",
+      "name": "Lục Tốn",
+      "description": "Vào sân: Thiêu đốt mọi quân địch trong hai lần cuối lượt chủ, rồi Câm lặng quân địch có công cao nhất.",
+      "faction": "Wu",
+      "rarity": "Legendary",
+      "type": "Unit",
+      "cost": 7,
+      "attack": 3,
+      "health": 6,
+      "role": "Combat",
+      "keywords": [],
+      "effects": [
+        {
+          "trigger": "enter",
+          "operation": "burn",
+          "target": "enemy_all",
+          "amount": 1,
+          "duration": 2
+        },
+        {
+          "trigger": "enter",
+          "operation": "silence",
+          "target": "enemy_highest_attack",
+          "amount": 0,
+          "duration": 0
+        }
+      ]
+    },
+    {
+      "id": "H057",
+      "characterId": "H057",
+      "name": "Thái Sử Từ",
+      "description": "Đột kích. Vào sân: gây 2 sát thương cho quân địch có máu thấp nhất.",
+      "faction": "Wu",
+      "rarity": "Epic",
+      "type": "Unit",
+      "cost": 5,
+      "attack": 3,
+      "health": 4,
+      "role": "Combat",
+      "keywords": [
+        "rush"
+      ],
+      "effects": [
+        {
+          "trigger": "enter",
+          "operation": "damage",
+          "target": "enemy_lowest_health",
+          "amount": 2,
+          "duration": 0
+        }
+      ]
+    },
+    {
+      "id": "H058",
+      "characterId": "H058",
+      "name": "Cam Ninh",
+      "description": "Đột kích. Vào sân: lật và phá lá úp địch được đặt sớm nhất.",
+      "faction": "Wu",
+      "rarity": "Epic",
+      "type": "Unit",
+      "cost": 5,
+      "attack": 4,
+      "health": 4,
+      "role": "Combat",
+      "keywords": [
+        "rush"
+      ],
+      "effects": [
+        {
+          "trigger": "enter",
+          "operation": "destroy_hidden",
+          "target": "enemy_hidden",
+          "amount": 1,
+          "duration": 0
+        }
+      ]
+    },
+    {
+      "id": "H059",
+      "characterId": "H059",
+      "name": "Lữ Mông",
+      "description": "Vào sân: Câm lặng quân địch có công cao nhất, rồi gây 2 sát thương cho quân địch có công cao nhất lúc giải quyết sát thương.",
+      "faction": "Wu",
+      "rarity": "Epic",
+      "type": "Unit",
+      "cost": 5,
+      "attack": 3,
+      "health": 4,
+      "role": "Combat",
+      "keywords": [],
+      "effects": [
+        {
+          "trigger": "enter",
+          "operation": "silence",
+          "target": "enemy_highest_attack",
+          "amount": 0,
+          "duration": 0
+        },
+        {
+          "trigger": "enter",
+          "operation": "damage",
+          "target": "enemy_highest_attack",
+          "amount": 2,
+          "duration": 0
+        }
+      ]
+    },
+    {
+      "id": "H060",
+      "characterId": "H060",
+      "name": "Tôn Quyền",
+      "description": "Vào sân: mọi quân mình nhận +1 công đến cuối lượt hiện tại; cấp Khiên cho quân mình có máu thấp nhất.",
+      "faction": "Wu",
+      "rarity": "Legendary",
+      "type": "Unit",
+      "cost": 7,
+      "attack": 5,
+      "health": 6,
+      "role": "Combat",
+      "keywords": [],
+      "effects": [
+        {
+          "trigger": "enter",
+          "operation": "buff",
+          "target": "ally_all",
+          "amount": 1,
+          "duration": 1
+        },
+        {
+          "trigger": "enter",
+          "operation": "shield",
+          "target": "ally_lowest_health",
+          "amount": 1,
+          "duration": 0
+        }
+      ]
+    },
+    {
+      "id": "H061",
+      "characterId": "H061",
+      "name": "Cố Ung",
+      "description": "Vào sân: rút 1 lá.",
+      "faction": "Wu",
+      "rarity": "Rare",
+      "type": "Unit",
+      "cost": 3,
+      "attack": 2,
+      "health": 3,
+      "role": "Combat",
+      "keywords": [],
+      "effects": [
+        {
+          "trigger": "enter",
+          "operation": "draw",
+          "target": "own_deck",
+          "amount": 1,
+          "duration": 0
+        }
+      ]
+    },
+    {
+      "id": "H062",
+      "characterId": "H062",
+      "name": "Tôn Thượng Hương",
+      "description": "Đột kích.",
+      "faction": "Wu",
+      "rarity": "Rare",
+      "type": "Unit",
+      "cost": 3,
+      "attack": 2,
+      "health": 3,
+      "role": "Combat",
+      "keywords": [
+        "rush"
+      ],
+      "effects": []
+    },
+    {
+      "id": "H063",
+      "characterId": "H063",
+      "name": "Đại Kiều",
+      "description": "Trị liệu: thay đánh thường, mỗi lượt chữa một đồng minh khác bằng Công hiện tại.",
+      "faction": "Wu",
+      "rarity": "Rare",
+      "type": "Unit",
+      "cost": 3,
+      "attack": 2,
+      "health": 3,
+      "role": "Healer",
+      "keywords": [],
+      "effects": []
+    },
+    {
+      "id": "H064",
+      "characterId": "H064",
+      "name": "Tiểu Kiều",
+      "description": "Vào sân: hồi 2 máu cho quân mình có máu thấp nhất.",
+      "faction": "Wu",
+      "rarity": "Rare",
+      "type": "Unit",
+      "cost": 3,
+      "attack": 2,
+      "health": 3,
+      "role": "Combat",
+      "keywords": [],
+      "effects": [
+        {
+          "trigger": "enter",
+          "operation": "heal",
+          "target": "ally_lowest_health",
+          "amount": 2,
+          "duration": 0
+        }
+      ]
+    },
+    {
+      "id": "H065",
+      "characterId": "H065",
+      "name": "Tôn Kiên",
+      "description": "Đột kích.",
+      "faction": "Wu",
+      "rarity": "Rare",
+      "type": "Unit",
+      "cost": 3,
+      "attack": 2,
+      "health": 3,
+      "role": "Combat",
+      "keywords": [
+        "rush"
+      ],
+      "effects": []
+    },
+    {
+      "id": "H066",
+      "characterId": "H066",
+      "name": "Lỗ Túc",
+      "description": "Vào sân: rút 1 lá.",
+      "faction": "Wu",
+      "rarity": "Rare",
+      "type": "Unit",
+      "cost": 3,
+      "attack": 2,
+      "health": 3,
+      "role": "Combat",
+      "keywords": [],
+      "effects": [
+        {
+          "trigger": "enter",
+          "operation": "draw",
+          "target": "own_deck",
+          "amount": 1,
+          "duration": 0
+        }
+      ]
+    },
+    {
+      "id": "H067",
+      "characterId": "H067",
+      "name": "Hoàng Cái",
+      "description": "Hộ vệ.",
+      "faction": "Wu",
+      "rarity": "Rare",
+      "type": "Unit",
+      "cost": 4,
+      "attack": 2,
+      "health": 5,
+      "role": "Combat",
+      "keywords": [
+        "guard"
+      ],
+      "effects": []
+    },
+    {
+      "id": "H068",
+      "characterId": "H068",
+      "name": "Chu Thái",
+      "description": "Hộ vệ.",
+      "faction": "Wu",
+      "rarity": "Rare",
+      "type": "Unit",
+      "cost": 4,
+      "attack": 2,
+      "health": 5,
+      "role": "Combat",
+      "keywords": [
+        "guard"
+      ],
+      "effects": []
+    },
+    {
+      "id": "H069",
+      "characterId": "H069",
+      "name": "Từ Thịnh",
+      "description": "Hộ vệ.",
+      "faction": "Wu",
+      "rarity": "Rare",
+      "type": "Unit",
+      "cost": 4,
+      "attack": 2,
+      "health": 5,
+      "role": "Combat",
+      "keywords": [
+        "guard"
+      ],
+      "effects": []
+    },
+    {
+      "id": "H070",
+      "characterId": "H070",
+      "name": "Phan Chương",
+      "description": "Không kỹ năng.",
+      "faction": "Wu",
+      "rarity": "Common",
+      "type": "Unit",
+      "cost": 3,
+      "attack": 3,
+      "health": 3,
+      "role": "Combat",
+      "keywords": [],
+      "effects": []
+    },
+    {
+      "id": "H071",
+      "characterId": "H071",
+      "name": "Gia Cát Khác",
+      "description": "Không kỹ năng.",
+      "faction": "Wu",
+      "rarity": "Common",
+      "type": "Unit",
+      "cost": 2,
+      "attack": 2,
+      "health": 3,
+      "role": "Combat",
+      "keywords": [],
+      "effects": []
+    },
+    {
+      "id": "H072",
+      "characterId": "H072",
+      "name": "Lăng Thống",
+      "description": "Không kỹ năng.",
+      "faction": "Wu",
+      "rarity": "Common",
+      "type": "Unit",
+      "cost": 3,
+      "attack": 3,
+      "health": 3,
+      "role": "Combat",
+      "keywords": [],
+      "effects": []
+    },
+    {
+      "id": "H073",
+      "characterId": "H073",
+      "name": "Gia Cát Cẩn",
+      "description": "Không kỹ năng.",
+      "faction": "Wu",
+      "rarity": "Common",
+      "type": "Unit",
+      "cost": 2,
+      "attack": 2,
+      "health": 3,
+      "role": "Combat",
+      "keywords": [],
+      "effects": []
+    },
+    {
+      "id": "H074",
+      "characterId": "H074",
+      "name": "Bộ Luyện Sư",
+      "description": "Không kỹ năng.",
+      "faction": "Wu",
+      "rarity": "Common",
+      "type": "Unit",
+      "cost": 2,
+      "attack": 2,
+      "health": 3,
+      "role": "Combat",
+      "keywords": [],
+      "effects": []
+    },
+    {
+      "id": "H075",
+      "characterId": "H075",
+      "name": "Đinh Phụng",
+      "description": "Không kỹ năng.",
+      "faction": "Wu",
+      "rarity": "Common",
+      "type": "Unit",
+      "cost": 3,
+      "attack": 3,
+      "health": 3,
+      "role": "Combat",
+      "keywords": [],
+      "effects": []
+    },
+    {
+      "id": "H076",
+      "characterId": "H076",
+      "name": "Chu Hoàn",
+      "description": "Không kỹ năng.",
+      "faction": "Wu",
+      "rarity": "Common",
+      "type": "Unit",
+      "cost": 3,
+      "attack": 2,
+      "health": 4,
+      "role": "Combat",
+      "keywords": [],
+      "effects": []
+    },
+    {
+      "id": "H077",
+      "characterId": "H077",
+      "name": "Lữ Bố",
+      "description": "Vào sân: gây 2 sát thương mọi quân địch, rồi Đóng băng quân địch có công cao nhất còn sống.",
+      "faction": "Neutral",
+      "rarity": "Legendary",
+      "type": "Unit",
+      "cost": 8,
+      "attack": 6,
+      "health": 7,
+      "role": "Combat",
+      "keywords": [],
+      "effects": [
+        {
+          "trigger": "enter",
+          "operation": "damage",
+          "target": "enemy_all",
+          "amount": 2,
+          "duration": 0
+        },
+        {
+          "trigger": "enter",
+          "operation": "freeze",
+          "target": "enemy_highest_attack",
+          "amount": 1,
+          "duration": 1
+        }
+      ]
+    },
+    {
+      "id": "H078",
+      "characterId": "H078",
+      "name": "Tả Từ",
+      "description": "Vào sân: Trúng độc mọi quân địch trong hai lần cuối lượt chủ; hồi 2 máu cho mọi quân mình.",
+      "faction": "Neutral",
+      "rarity": "Legendary",
+      "type": "Unit",
+      "cost": 7,
+      "attack": 3,
+      "health": 6,
+      "role": "Combat",
+      "keywords": [],
+      "effects": [
+        {
+          "trigger": "enter",
+          "operation": "poison",
+          "target": "enemy_all",
+          "amount": 1,
+          "duration": 2
+        },
+        {
+          "trigger": "enter",
+          "operation": "heal",
+          "target": "ally_all",
+          "amount": 2,
+          "duration": 0
+        }
+      ]
+    },
+    {
+      "id": "H079",
+      "characterId": "H079",
+      "name": "Lô Trực",
+      "description": "Vào sân: mọi quân mình nhận +1 công đến cuối lượt hiện tại; rút 1 lá.",
+      "faction": "Neutral",
+      "rarity": "Epic",
+      "type": "Unit",
+      "cost": 5,
+      "attack": 2,
+      "health": 5,
+      "role": "Combat",
+      "keywords": [],
+      "effects": [
+        {
+          "trigger": "enter",
+          "operation": "buff",
+          "target": "ally_all",
+          "amount": 1,
+          "duration": 1
+        },
+        {
+          "trigger": "enter",
+          "operation": "draw",
+          "target": "own_deck",
+          "amount": 1,
+          "duration": 0
+        }
+      ]
+    },
+    {
+      "id": "H080",
+      "characterId": "H080",
+      "name": "Đổng Trác",
+      "description": "Hút máu. Hộ vệ.",
+      "faction": "Neutral",
+      "rarity": "Epic",
+      "type": "Unit",
+      "cost": 5,
+      "attack": 3,
+      "health": 5,
+      "role": "Combat",
+      "keywords": [
+        "guard",
+        "lifesteal"
+      ],
+      "effects": []
+    },
+    {
+      "id": "H081",
+      "characterId": "H081",
+      "name": "Giả Hủ",
+      "description": "Vào sân: Trúng độc mọi quân địch (1 sát thương ở hai lần cuối lượt chủ).",
+      "faction": "Neutral",
+      "rarity": "Epic",
+      "type": "Unit",
+      "cost": 6,
+      "attack": 2,
+      "health": 6,
+      "role": "Combat",
+      "keywords": [],
+      "effects": [
+        {
+          "trigger": "enter",
+          "operation": "poison",
+          "target": "enemy_all",
+          "amount": 1,
+          "duration": 2
+        }
+      ]
+    },
+    {
+      "id": "H082",
+      "characterId": "H082",
+      "name": "Điêu Thuyền",
+      "description": "Vào sân: Đóng băng quân địch có công cao nhất, rồi rút 1 lá.",
+      "faction": "Neutral",
+      "rarity": "Epic",
+      "type": "Unit",
+      "cost": 5,
+      "attack": 2,
+      "health": 4,
+      "role": "Combat",
+      "keywords": [],
+      "effects": [
+        {
+          "trigger": "enter",
+          "operation": "freeze",
+          "target": "enemy_highest_attack",
+          "amount": 1,
+          "duration": 1
+        },
+        {
+          "trigger": "enter",
+          "operation": "draw",
+          "target": "own_deck",
+          "amount": 1,
+          "duration": 0
+        }
+      ]
+    },
+    {
+      "id": "H083",
+      "characterId": "H083",
+      "name": "Nam Hoa",
+      "description": "Vào sân: Trúng độc mọi quân địch (1 sát thương ở hai lần cuối lượt chủ).",
+      "faction": "Neutral",
+      "rarity": "Epic",
+      "type": "Unit",
+      "cost": 6,
+      "attack": 2,
+      "health": 6,
+      "role": "Combat",
+      "keywords": [],
+      "effects": [
+        {
+          "trigger": "enter",
+          "operation": "poison",
+          "target": "enemy_all",
+          "amount": 1,
+          "duration": 2
+        }
+      ]
+    },
+    {
+      "id": "H084",
+      "characterId": "H084",
+      "name": "Vu Cát",
+      "description": "Vào sân: Đóng băng quân địch có công cao nhất, rồi rút 1 lá.",
+      "faction": "Neutral",
+      "rarity": "Epic",
+      "type": "Unit",
+      "cost": 5,
+      "attack": 2,
+      "health": 4,
+      "role": "Combat",
+      "keywords": [],
+      "effects": [
+        {
+          "trigger": "enter",
+          "operation": "freeze",
+          "target": "enemy_highest_attack",
+          "amount": 1,
+          "duration": 1
+        },
+        {
+          "trigger": "enter",
+          "operation": "draw",
+          "target": "own_deck",
+          "amount": 1,
+          "duration": 0
+        }
+      ]
+    },
+    {
+      "id": "H085",
+      "characterId": "H085",
+      "name": "Công Tôn Toản",
+      "description": "Đột kích.",
+      "faction": "Neutral",
+      "rarity": "Rare",
+      "type": "Unit",
+      "cost": 3,
+      "attack": 2,
+      "health": 3,
+      "role": "Combat",
+      "keywords": [
+        "rush"
+      ],
+      "effects": []
+    },
+    {
+      "id": "H086",
+      "characterId": "H086",
+      "name": "Cao Thuận",
+      "description": "Hộ vệ.",
+      "faction": "Neutral",
+      "rarity": "Rare",
+      "type": "Unit",
+      "cost": 4,
+      "attack": 2,
+      "health": 5,
+      "role": "Combat",
+      "keywords": [
+        "guard"
+      ],
+      "effects": []
+    },
+    {
+      "id": "H087",
+      "characterId": "H087",
+      "name": "Viên Thiệu",
+      "description": "Vào sân: gây 2 sát thương cho quân địch có máu thấp nhất.",
+      "faction": "Neutral",
+      "rarity": "Rare",
+      "type": "Unit",
+      "cost": 3,
+      "attack": 2,
+      "health": 2,
+      "role": "Combat",
+      "keywords": [],
+      "effects": [
+        {
+          "trigger": "enter",
+          "operation": "damage",
+          "target": "enemy_lowest_health",
+          "amount": 2,
+          "duration": 0
+        }
+      ]
+    },
+    {
+      "id": "H088",
+      "characterId": "H088",
+      "name": "Trương Giác",
+      "description": "Tử trận: gây 2 sát thương cho quân địch có máu thấp nhất.",
+      "faction": "Neutral",
+      "rarity": "Rare",
+      "type": "Unit",
+      "cost": 3,
+      "attack": 2,
+      "health": 3,
+      "role": "Combat",
+      "keywords": [],
+      "effects": [
+        {
+          "trigger": "death",
+          "operation": "damage",
+          "target": "enemy_lowest_health",
+          "amount": 2,
+          "duration": 0
+        }
+      ]
+    },
+    {
+      "id": "H089",
+      "characterId": "H089",
+      "name": "Trần Đăng",
+      "description": "Vào sân: rút 1 lá.",
+      "faction": "Neutral",
+      "rarity": "Rare",
+      "type": "Unit",
+      "cost": 3,
+      "attack": 2,
+      "health": 3,
+      "role": "Combat",
+      "keywords": [],
+      "effects": [
+        {
+          "trigger": "enter",
+          "operation": "draw",
+          "target": "own_deck",
+          "amount": 1,
+          "duration": 0
+        }
+      ]
+    },
+    {
+      "id": "H090",
+      "characterId": "H090",
+      "name": "Trần Cung",
+      "description": "Vào sân: rút 1 lá.",
+      "faction": "Neutral",
+      "rarity": "Rare",
+      "type": "Unit",
+      "cost": 3,
+      "attack": 2,
+      "health": 3,
+      "role": "Combat",
+      "keywords": [],
+      "effects": [
+        {
+          "trigger": "enter",
+          "operation": "draw",
+          "target": "own_deck",
+          "amount": 1,
+          "duration": 0
+        }
+      ]
+    },
+    {
+      "id": "H091",
+      "characterId": "H091",
+      "name": "Nhan Lương",
+      "description": "Đột kích.",
+      "faction": "Neutral",
+      "rarity": "Rare",
+      "type": "Unit",
+      "cost": 3,
+      "attack": 2,
+      "health": 3,
+      "role": "Combat",
+      "keywords": [
+        "rush"
+      ],
+      "effects": []
+    },
+    {
+      "id": "H092",
+      "characterId": "H092",
+      "name": "Văn Xú",
+      "description": "Đột kích.",
+      "faction": "Neutral",
+      "rarity": "Rare",
+      "type": "Unit",
+      "cost": 3,
+      "attack": 2,
+      "health": 3,
+      "role": "Combat",
+      "keywords": [
+        "rush"
+      ],
+      "effects": []
+    },
+    {
+      "id": "H093",
+      "characterId": "H093",
+      "name": "Hoa Đà",
+      "description": "Trị liệu: thay đánh thường, mỗi lượt chữa một đồng minh khác bằng Công hiện tại.",
+      "faction": "Neutral",
+      "rarity": "Rare",
+      "type": "Unit",
+      "cost": 3,
+      "attack": 2,
+      "health": 3,
+      "role": "Healer",
+      "keywords": [],
+      "effects": []
+    },
+    {
+      "id": "H094",
+      "characterId": "H094",
+      "name": "Hoa Hùng",
+      "description": "Không kỹ năng.",
+      "faction": "Neutral",
+      "rarity": "Common",
+      "type": "Unit",
+      "cost": 3,
+      "attack": 3,
+      "health": 3,
+      "role": "Combat",
+      "keywords": [],
+      "effects": []
+    },
+    {
+      "id": "H095",
+      "characterId": "H095",
+      "name": "Trương Bảo",
+      "description": "Không kỹ năng.",
+      "faction": "Neutral",
+      "rarity": "Common",
+      "type": "Unit",
+      "cost": 3,
+      "attack": 3,
+      "health": 3,
+      "role": "Combat",
+      "keywords": [],
+      "effects": []
+    },
+    {
+      "id": "H096",
+      "characterId": "H096",
+      "name": "Trương Tú",
+      "description": "Không kỹ năng.",
+      "faction": "Neutral",
+      "rarity": "Common",
+      "type": "Unit",
+      "cost": 3,
+      "attack": 3,
+      "health": 3,
+      "role": "Combat",
+      "keywords": [],
+      "effects": []
+    },
+    {
+      "id": "H097",
+      "characterId": "H097",
+      "name": "Lý Nho",
+      "description": "Không kỹ năng.",
+      "faction": "Neutral",
+      "rarity": "Common",
+      "type": "Unit",
+      "cost": 2,
+      "attack": 2,
+      "health": 3,
+      "role": "Combat",
+      "keywords": [],
+      "effects": []
+    },
+    {
+      "id": "H098",
+      "characterId": "H098",
+      "name": "Viên Thuật",
+      "description": "Không kỹ năng.",
+      "faction": "Neutral",
+      "rarity": "Common",
+      "type": "Unit",
+      "cost": 3,
+      "attack": 3,
+      "health": 3,
+      "role": "Combat",
+      "keywords": [],
+      "effects": []
+    },
+    {
+      "id": "H099",
+      "characterId": "H099",
+      "name": "Lưu Biểu",
+      "description": "Không kỹ năng.",
+      "faction": "Neutral",
+      "rarity": "Common",
+      "type": "Unit",
+      "cost": 3,
+      "attack": 2,
+      "health": 4,
+      "role": "Combat",
+      "keywords": [],
+      "effects": []
+    },
+    {
+      "id": "H100",
+      "characterId": "H100",
+      "name": "Tân Hiến Anh",
+      "description": "Không kỹ năng.",
+      "faction": "Neutral",
+      "rarity": "Common",
+      "type": "Unit",
+      "cost": 2,
+      "attack": 2,
+      "health": 3,
+      "role": "Combat",
+      "keywords": [],
+      "effects": []
+    },
+    {
+      "id": "H101",
+      "characterId": "H101",
+      "name": "Thủy Kính",
+      "description": "Vào sân: rút 2 lá rồi cấp Khiên cho mọi quân mình.",
+      "faction": "Neutral",
+      "rarity": "Legendary",
+      "type": "Unit",
+      "cost": 8,
+      "attack": 2,
+      "health": 6,
+      "role": "Combat",
+      "keywords": [],
+      "effects": [
+        {
+          "trigger": "enter",
+          "operation": "draw",
+          "target": "own_deck",
+          "amount": 2,
+          "duration": 0
+        },
+        {
+          "trigger": "enter",
+          "operation": "shield",
+          "target": "ally_all",
+          "amount": 1,
+          "duration": 0
+        }
+      ]
+    },
+    {
+      "id": "H102",
+      "characterId": "H102",
+      "name": "Lữ Linh Khởi",
+      "description": "Đột kích. Hút máu. Vào sân: gây 2 sát thương cho quân địch có công cao nhất.",
+      "faction": "Neutral",
+      "rarity": "Legendary",
+      "type": "Unit",
+      "cost": 8,
+      "attack": 6,
+      "health": 6,
+      "role": "Combat",
+      "keywords": [
+        "rush",
+        "lifesteal"
+      ],
+      "effects": [
+        {
+          "trigger": "enter",
+          "operation": "damage",
+          "target": "enemy_highest_attack",
+          "amount": 2,
+          "duration": 0
+        }
+      ]
+    },
+    {
+      "id": "H103",
+      "characterId": "H103",
+      "name": "Trương Trọng Cảnh [Tạm]",
+      "description": "Không kỹ năng.",
+      "faction": "Neutral",
+      "rarity": "Common",
+      "type": "Unit",
+      "cost": 2,
+      "attack": 2,
+      "health": 3,
+      "role": "Combat",
+      "keywords": [],
+      "effects": []
+    },
+    {
+      "id": "H104",
+      "characterId": "H104",
+      "name": "Kỷ Linh [Tạm]",
+      "description": "Không kỹ năng.",
+      "faction": "Neutral",
+      "rarity": "Common",
+      "type": "Unit",
+      "cost": 3,
+      "attack": 2,
+      "health": 4,
+      "role": "Combat",
+      "keywords": [],
+      "effects": []
+    },
+    {
+      "id": "H105",
+      "characterId": "H105",
+      "name": "Điền Phong [Tạm]",
+      "description": "Không kỹ năng.",
+      "faction": "Neutral",
+      "rarity": "Common",
+      "type": "Unit",
+      "cost": 2,
+      "attack": 2,
+      "health": 3,
+      "role": "Combat",
+      "keywords": [],
+      "effects": []
+    },
+    {
+      "id": "H106",
+      "characterId": "H106",
+      "name": "Chung Tiến [Tạm]",
+      "description": "Không kỹ năng.",
+      "faction": "Neutral",
+      "rarity": "Common",
+      "type": "Unit",
+      "cost": 3,
+      "attack": 2,
+      "health": 4,
+      "role": "Combat",
+      "keywords": [],
+      "effects": []
+    },
+    {
+      "id": "M001",
+      "characterId": "",
+      "name": "Hỏa Công",
+      "description": "Gây 3 sát thương cho một quân địch.",
+      "faction": "Neutral",
+      "rarity": "Common",
+      "type": "Tactic",
+      "cost": 2,
+      "effects": [
+        {
+          "trigger": "cast",
+          "operation": "damage",
+          "target": "chosen",
+          "amount": 3,
+          "duration": 0
+        }
+      ],
+      "targetRule": "enemy"
+    },
+    {
+      "id": "M002",
+      "characterId": "",
+      "name": "Quân Y",
+      "description": "Hồi 4 máu cho quân hoặc thành mình đang thiếu máu.",
+      "faction": "Neutral",
+      "rarity": "Common",
+      "type": "Tactic",
+      "cost": 2,
+      "effects": [
+        {
+          "trigger": "cast",
+          "operation": "heal",
+          "target": "chosen",
+          "amount": 4,
+          "duration": 0
+        }
+      ],
+      "targetRule": "ally_or_fortress"
+    },
+    {
+      "id": "M003",
+      "characterId": "",
+      "name": "Cổ Vũ",
+      "description": "Thêm 2 công cho một quân mình đến cuối lượt hiện tại.",
+      "faction": "Neutral",
+      "rarity": "Common",
+      "type": "Tactic",
+      "cost": 1,
+      "effects": [
+        {
+          "trigger": "cast",
+          "operation": "buff",
+          "target": "chosen",
+          "amount": 2,
+          "duration": 1
+        }
+      ],
+      "targetRule": "ally"
+    },
+    {
+      "id": "M004",
+      "characterId": "",
+      "name": "Tiếp Vận",
+      "description": "Rút lần lượt 2 lá.",
+      "faction": "Neutral",
+      "rarity": "Rare",
+      "type": "Tactic",
+      "cost": 2,
+      "effects": [
+        {
+          "trigger": "cast",
+          "operation": "draw",
+          "target": "own_deck",
+          "amount": 2,
+          "duration": 0
+        }
+      ],
+      "targetRule": "none"
+    },
+    {
+      "id": "M005",
+      "characterId": "",
+      "name": "Liên Hoàn Hỏa Kế",
+      "description": "Gây 2 sát thương mọi quân địch, rồi Thiêu đốt các quân còn sống.",
+      "faction": "Neutral",
+      "rarity": "Epic",
+      "type": "Tactic",
+      "cost": 6,
+      "effects": [
+        {
+          "trigger": "cast",
+          "operation": "damage",
+          "target": "enemy_all",
+          "amount": 2,
+          "duration": 0
+        },
+        {
+          "trigger": "cast",
+          "operation": "burn",
+          "target": "enemy_all",
+          "amount": 1,
+          "duration": 2
+        }
+      ],
+      "targetRule": "none"
+    },
+    {
+      "id": "M006",
+      "characterId": "",
+      "name": "Băng Phong",
+      "description": "Đóng băng một quân địch đến hết lượt gần nhất của chủ quân đó.",
+      "faction": "Neutral",
+      "rarity": "Rare",
+      "type": "Tactic",
+      "cost": 2,
+      "effects": [
+        {
+          "trigger": "cast",
+          "operation": "freeze",
+          "target": "chosen",
+          "amount": 1,
+          "duration": 1
+        }
+      ],
+      "targetRule": "enemy"
+    },
+    {
+      "id": "M007",
+      "characterId": "",
+      "name": "Phá Kế",
+      "description": "Câm lặng một quân địch.",
+      "faction": "Neutral",
+      "rarity": "Rare",
+      "type": "Tactic",
+      "cost": 3,
+      "effects": [
+        {
+          "trigger": "cast",
+          "operation": "silence",
+          "target": "chosen",
+          "amount": 0,
+          "duration": 0
+        }
+      ],
+      "targetRule": "enemy"
+    },
+    {
+      "id": "M008",
+      "characterId": "",
+      "name": "Kim Thiền",
+      "description": "Cấp một lớp Khiên cho quân mình chưa có Khiên; nếu đã có Khiên thì không tăng lớp.",
+      "faction": "Neutral",
+      "rarity": "Rare",
+      "type": "Tactic",
+      "cost": 3,
+      "effects": [
+        {
+          "trigger": "cast",
+          "operation": "shield",
+          "target": "chosen",
+          "amount": 1,
+          "duration": 0
+        }
+      ],
+      "targetRule": "ally"
+    },
+    {
+      "id": "M009",
+      "characterId": "",
+      "name": "Triệu Binh",
+      "description": "Triệu hồi tối đa 2 Dân Binh 1/1 vào chỗ trống; cần ít nhất 1 ô trống.",
+      "faction": "Neutral",
+      "rarity": "Rare",
+      "type": "Tactic",
+      "cost": 3,
+      "effects": [
+        {
+          "trigger": "cast",
+          "operation": "summon",
+          "target": "ally_all",
+          "amount": 2,
+          "duration": 0
+        }
+      ],
+      "targetRule": "none"
+    },
+    {
+      "id": "M010",
+      "characterId": "",
+      "name": "Tháo Trừ",
+      "description": "Lật và phá lá trong ô bài úp địch được đặt sớm nhất, kể cả bẫy hoặc mưu kế. Không xem trước để chọn.",
+      "faction": "Neutral",
+      "rarity": "Rare",
+      "type": "Tactic",
+      "cost": 2,
+      "effects": [
+        {
+          "trigger": "cast",
+          "operation": "destroy_hidden",
+          "target": "enemy_hidden",
+          "amount": 1,
+          "duration": 0
+        }
+      ],
+      "targetRule": "none"
+    },
+    {
+      "id": "M011",
+      "characterId": "",
+      "name": "Toàn Quân Hồi Phục",
+      "description": "Hồi 3 máu mọi quân mình và thành mình.",
+      "faction": "Neutral",
+      "rarity": "Epic",
+      "type": "Tactic",
+      "cost": 4,
+      "effects": [
+        {
+          "trigger": "cast",
+          "operation": "heal",
+          "target": "ally_all",
+          "amount": 3,
+          "duration": 0
+        },
+        {
+          "trigger": "cast",
+          "operation": "heal",
+          "target": "own_fortress",
+          "amount": 3,
+          "duration": 0
+        }
+      ],
+      "targetRule": "none"
+    },
+    {
+      "id": "M012",
+      "characterId": "",
+      "name": "Huyết Chiến",
+      "description": "Cấp Hút máu cho một quân mình đến cuối lượt hiện tại.",
+      "faction": "Neutral",
+      "rarity": "Rare",
+      "type": "Tactic",
+      "cost": 2,
+      "effects": [
+        {
+          "trigger": "cast",
+          "operation": "lifesteal",
+          "target": "chosen",
+          "amount": 1,
+          "duration": 1
+        }
+      ],
+      "targetRule": "ally"
+    },
+    {
+      "id": "M013",
+      "characterId": "",
+      "name": "Loạn Tiễn",
+      "description": "Gây 2 sát thương cho một quân địch. Nếu sau đó sân địch trống, gây thêm 1 sát thương cho thành địch.",
+      "faction": "Neutral",
+      "rarity": "Common",
+      "type": "Tactic",
+      "cost": 2,
+      "effects": [
+        {
+          "trigger": "cast",
+          "operation": "damage",
+          "target": "chosen",
+          "amount": 2,
+          "duration": 0
+        },
+        {
+          "trigger": "cast",
+          "operation": "damage",
+          "target": "enemy_fortress",
+          "amount": 1,
+          "duration": 0
+        }
+      ],
+      "targetRule": "enemy"
+    },
+    {
+      "id": "M014",
+      "characterId": "",
+      "name": "Kiên Thủ",
+      "description": "Chọn một quân mình: tăng vĩnh viễn 2 máu tối đa và 2 máu hiện tại.",
+      "faction": "Neutral",
+      "rarity": "Common",
+      "type": "Tactic",
+      "cost": 1,
+      "effects": [
+        {
+          "trigger": "cast",
+          "operation": "health_buff",
+          "target": "chosen",
+          "amount": 2,
+          "duration": 0
+        }
+      ],
+      "targetRule": "ally"
+    },
+    {
+      "id": "M015",
+      "characterId": "",
+      "name": "Chỉnh Đốn",
+      "description": "Chọn một quân mình đang có ít nhất một hiệu ứng có thể xóa: Thanh tẩy quân đó.",
+      "faction": "Neutral",
+      "rarity": "Common",
+      "type": "Tactic",
+      "cost": 1,
+      "effects": [
+        {
+          "trigger": "cast",
+          "operation": "cleanse",
+          "target": "chosen",
+          "amount": 0,
+          "duration": 0
+        }
+      ],
+      "targetRule": "ally"
+    },
+    {
+      "id": "M016",
+      "characterId": "",
+      "name": "Trinh Sát",
+      "description": "Xem trước tối đa 3 lá có thể rút miễn phí từ kho chung trong vòng này nếu kho bài không thay đổi. Không lấy lá khỏi kho.",
+      "faction": "Neutral",
+      "rarity": "Common",
+      "type": "Tactic",
+      "cost": 1,
+      "effects": [
+        {
+          "trigger": "cast",
+          "operation": "scout",
+          "target": "own_deck",
+          "amount": 3,
+          "duration": 0
+        }
+      ],
+      "targetRule": "none"
+    },
+    {
+      "id": "M017",
+      "characterId": "",
+      "name": "Giải Ách",
+      "description": "Chọn một quân mình: Thanh tẩy, rồi hồi 2 máu. Có thể chọn quân không có hiệu ứng bất lợi.",
+      "faction": "Neutral",
+      "rarity": "Rare",
+      "type": "Tactic",
+      "cost": 2,
+      "effects": [
+        {
+          "trigger": "cast",
+          "operation": "cleanse",
+          "target": "chosen",
+          "amount": 0,
+          "duration": 0
+        },
+        {
+          "trigger": "cast",
+          "operation": "heal",
+          "target": "chosen",
+          "amount": 2,
+          "duration": 0
+        }
+      ],
+      "targetRule": "ally"
+    },
+    {
+      "id": "M018",
+      "characterId": "",
+      "name": "Độc Tiễn",
+      "description": "Chọn một quân địch: gây 2 sát thương, nếu còn sống thì gắn Độc trong 2 lần cuối lượt chủ quân.",
+      "faction": "Neutral",
+      "rarity": "Rare",
+      "type": "Tactic",
+      "cost": 3,
+      "effects": [
+        {
+          "trigger": "cast",
+          "operation": "damage",
+          "target": "chosen",
+          "amount": 2,
+          "duration": 0
+        },
+        {
+          "trigger": "cast",
+          "operation": "poison",
+          "target": "chosen",
+          "amount": 1,
+          "duration": 2
+        }
+      ],
+      "targetRule": "enemy"
+    },
+    {
+      "id": "M019",
+      "characterId": "",
+      "name": "Đoạn Lương",
+      "description": "Chọn một quân địch: giảm 2 công đến hết lượt gần nhất tiếp theo của đối thủ. Không làm mất tài nguyên của đối thủ.",
+      "faction": "Neutral",
+      "rarity": "Rare",
+      "type": "Tactic",
+      "cost": 2,
+      "effects": [
+        {
+          "trigger": "cast",
+          "operation": "buff",
+          "target": "chosen",
+          "amount": -2,
+          "duration": 2
+        }
+      ],
+      "targetRule": "enemy"
+    },
+    {
+      "id": "M020",
+      "characterId": "",
+      "name": "Dương Đông Kích Tây",
+      "description": "Chọn một quân địch: gây 2 sát thương; rồi chọn một quân mình khi chơi lá này, cấp Đột kích đến cuối lượt hiện tại. Đột kích không thêm lượt đánh và không cho quân vừa vào sân đánh thành.",
+      "faction": "Neutral",
+      "rarity": "Rare",
+      "type": "Tactic",
+      "cost": 3,
+      "effects": [
+        {
+          "trigger": "cast",
+          "operation": "damage",
+          "target": "chosen",
+          "amount": 2,
+          "duration": 0
+        },
+        {
+          "trigger": "cast",
+          "operation": "rush",
+          "target": "chosen2",
+          "amount": 1,
+          "duration": 1
+        }
+      ],
+      "targetRule": "enemy_then_ally"
+    },
+    {
+      "id": "M021",
+      "characterId": "",
+      "name": "Thanh Phong Giải Nạn",
+      "description": "Thanh tẩy mọi quân mình, rồi hồi mỗi quân 2 máu. Cần ít nhất một quân mình có trạng thái xóa được hoặc đang thiếu máu.",
+      "faction": "Neutral",
+      "rarity": "Epic",
+      "type": "Tactic",
+      "cost": 5,
+      "effects": [
+        {
+          "trigger": "cast",
+          "operation": "cleanse",
+          "target": "ally_all",
+          "amount": 0,
+          "duration": 0
+        },
+        {
+          "trigger": "cast",
+          "operation": "heal",
+          "target": "ally_all",
+          "amount": 2,
+          "duration": 0
+        }
+      ],
+      "targetRule": "none"
+    },
+    {
+      "id": "M022",
+      "characterId": "",
+      "name": "Phá Trận",
+      "description": "Phá toàn bộ lá đang úp của đối thủ, rồi gây 1 sát thương cho mọi quân địch. Có thể chơi nếu có ít nhất một lá úp hoặc một quân địch; bẫy phản mưu kế vẫn có thể hủy lá này trước khi hiệu ứng phá bẫy diễn ra.",
+      "faction": "Neutral",
+      "rarity": "Epic",
+      "type": "Tactic",
+      "cost": 5,
+      "effects": [
+        {
+          "trigger": "cast",
+          "operation": "destroy_hidden",
+          "target": "enemy_hidden",
+          "amount": 2,
+          "duration": 0
+        },
+        {
+          "trigger": "cast",
+          "operation": "damage",
+          "target": "enemy_all",
+          "amount": 1,
+          "duration": 0
+        }
+      ],
+      "targetRule": "none"
+    },
+    {
+      "id": "M023",
+      "characterId": "",
+      "name": "Khích Tướng",
+      "description": "Chọn một quân mình: tăng 2 công đến cuối lượt hiện tại và cấp Khiên. Cấp Khiên khi đã có Khiên không tạo lớp thứ hai.",
+      "faction": "Neutral",
+      "rarity": "Epic",
+      "type": "Tactic",
+      "cost": 4,
+      "effects": [
+        {
+          "trigger": "cast",
+          "operation": "buff",
+          "target": "chosen",
+          "amount": 2,
+          "duration": 1
+        },
+        {
+          "trigger": "cast",
+          "operation": "shield",
+          "target": "chosen",
+          "amount": 1,
+          "duration": 0
+        }
+      ],
+      "targetRule": "ally"
+    },
+    {
+      "id": "M024",
+      "characterId": "",
+      "name": "Tá Đao Sát Nhân",
+      "description": "Chọn hai quân địch khác nhau: quân thứ nhất gây sát thương bằng công hiện tại của nó lên quân thứ hai. Đây là sát thương kỹ năng, không phải đòn đánh: không nhận phản sát thương, không Hút máu, không kích hoạt Sau đòn kết liễu.",
+      "faction": "Neutral",
+      "rarity": "Epic",
+      "type": "Tactic",
+      "cost": 5,
+      "effects": [
+        {
+          "trigger": "cast",
+          "operation": "borrow_attack",
+          "target": "chosen2",
+          "amount": 0,
+          "duration": 0
+        }
+      ],
+      "targetRule": "two_enemies"
+    },
+    {
+      "id": "M025",
+      "characterId": "",
+      "name": "Hỏa Thiêu Xích Bích",
+      "description": "Gây 3 sát thương cho mọi quân địch, rồi gắn Thiêu đốt lên các quân còn sống trong 2 lần cuối lượt chủ quân. Cần ít nhất một quân địch.",
+      "faction": "Neutral",
+      "rarity": "Legendary",
+      "type": "Tactic",
+      "cost": 8,
+      "effects": [
+        {
+          "trigger": "cast",
+          "operation": "damage",
+          "target": "enemy_all",
+          "amount": 3,
+          "duration": 0
+        },
+        {
+          "trigger": "cast",
+          "operation": "burn",
+          "target": "enemy_all",
+          "amount": 1,
+          "duration": 2
+        }
+      ],
+      "targetRule": "none"
+    },
+    {
+      "id": "M026",
+      "characterId": "",
+      "name": "Không Thành Kế",
+      "description": "Đến đầu lượt tiếp theo của mình, thành mình không thể là mục tiêu đánh thường. Sau đó rút lần lượt 2 lá. Không ngăn sát thương từ kỹ năng hoặc mưu kế.",
+      "faction": "Neutral",
+      "rarity": "Legendary",
+      "type": "Tactic",
+      "cost": 6,
+      "effects": [
+        {
+          "trigger": "cast",
+          "operation": "protect_fortress",
+          "target": "own_fortress",
+          "amount": 1,
+          "duration": 1
+        },
+        {
+          "trigger": "cast",
+          "operation": "draw",
+          "target": "own_deck",
+          "amount": 2,
+          "duration": 0
+        }
+      ],
+      "targetRule": "none"
+    },
+    {
+      "id": "M027",
+      "characterId": "",
+      "name": "Thất Cầm Thất Thả",
+      "description": "Trả một quân địch về tay chủ sở hữu, rồi rút miễn phí 1 lá từ kho chung. Nếu tay chủ sở hữu đã đủ 8 lá, quân đó vào chồng bỏ và không tính là tử trận.",
+      "faction": "Neutral",
+      "rarity": "Legendary",
+      "type": "Tactic",
+      "cost": 7,
+      "effects": [
+        {
+          "trigger": "cast",
+          "operation": "bounce",
+          "target": "chosen",
+          "amount": 0,
+          "duration": 0
+        },
+        {
+          "trigger": "cast",
+          "operation": "draw",
+          "target": "own_deck",
+          "amount": 1,
+          "duration": 0
+        }
+      ],
+      "targetRule": "enemy"
+    },
+    {
+      "id": "M028",
+      "characterId": "",
+      "name": "Bát Trận Đồ",
+      "description": "Đóng băng mọi quân địch đến hết lượt gần nhất tiếp theo của chủ quân; sau đó cấp Khiên cho mọi quân mình. Cần có ít nhất một quân địch hoặc một quân mình chưa có Khiên.",
+      "faction": "Neutral",
+      "rarity": "Legendary",
+      "type": "Tactic",
+      "cost": 8,
+      "effects": [
+        {
+          "trigger": "cast",
+          "operation": "freeze",
+          "target": "enemy_all",
+          "amount": 1,
+          "duration": 1
+        },
+        {
+          "trigger": "cast",
+          "operation": "shield",
+          "target": "ally_all",
+          "amount": 1,
+          "duration": 0
+        }
+      ],
+      "targetRule": "none"
+    },
+    {
+      "id": "U001",
+      "characterId": "",
+      "name": "Nghĩa Binh Thục",
+      "description": "Không kỹ năng.",
+      "faction": "Shu",
+      "rarity": "Soldier",
+      "type": "Unit",
+      "cost": 1,
+      "attack": 1,
+      "health": 2,
+      "role": "Combat",
+      "keywords": [],
+      "effects": []
+    },
+    {
+      "id": "U002",
+      "characterId": "",
+      "name": "Cung Thủ Thục",
+      "description": "Không kỹ năng.",
+      "faction": "Shu",
+      "rarity": "Soldier",
+      "type": "Unit",
+      "cost": 2,
+      "attack": 2,
+      "health": 2,
+      "role": "Combat",
+      "keywords": [],
+      "effects": []
+    },
+    {
+      "id": "U003",
+      "characterId": "",
+      "name": "Cận Vệ Thục",
+      "description": "Không kỹ năng.",
+      "faction": "Shu",
+      "rarity": "Soldier",
+      "type": "Unit",
+      "cost": 2,
+      "attack": 1,
+      "health": 3,
+      "role": "Combat",
+      "keywords": [],
+      "effects": []
+    },
+    {
+      "id": "U004",
+      "characterId": "",
+      "name": "Bộ Binh Ngụy",
+      "description": "Không kỹ năng.",
+      "faction": "Wei",
+      "rarity": "Soldier",
+      "type": "Unit",
+      "cost": 1,
+      "attack": 1,
+      "health": 2,
+      "role": "Combat",
+      "keywords": [],
+      "effects": []
+    },
+    {
+      "id": "U005",
+      "characterId": "",
+      "name": "Thiết Vệ Ngụy",
+      "description": "Không kỹ năng.",
+      "faction": "Wei",
+      "rarity": "Soldier",
+      "type": "Unit",
+      "cost": 2,
+      "attack": 1,
+      "health": 3,
+      "role": "Combat",
+      "keywords": [],
+      "effects": []
+    },
+    {
+      "id": "U006",
+      "characterId": "",
+      "name": "Tinh Binh Ngụy",
+      "description": "Không kỹ năng.",
+      "faction": "Wei",
+      "rarity": "Soldier",
+      "type": "Unit",
+      "cost": 2,
+      "attack": 2,
+      "health": 2,
+      "role": "Combat",
+      "keywords": [],
+      "effects": []
+    },
+    {
+      "id": "U007",
+      "characterId": "",
+      "name": "Đao Binh Ngô",
+      "description": "Không kỹ năng.",
+      "faction": "Wu",
+      "rarity": "Soldier",
+      "type": "Unit",
+      "cost": 1,
+      "attack": 1,
+      "health": 2,
+      "role": "Combat",
+      "keywords": [],
+      "effects": []
+    },
+    {
+      "id": "U008",
+      "characterId": "",
+      "name": "Cung Thủ Ngô",
+      "description": "Không kỹ năng.",
+      "faction": "Wu",
+      "rarity": "Soldier",
+      "type": "Unit",
+      "cost": 2,
+      "attack": 2,
+      "health": 2,
+      "role": "Combat",
+      "keywords": [],
+      "effects": []
+    },
+    {
+      "id": "U009",
+      "characterId": "",
+      "name": "Thủy Quân Ngô",
+      "description": "Không kỹ năng.",
+      "faction": "Wu",
+      "rarity": "Soldier",
+      "type": "Unit",
+      "cost": 2,
+      "attack": 2,
+      "health": 2,
+      "role": "Combat",
+      "keywords": [],
+      "effects": []
+    },
+    {
+      "id": "U010",
+      "characterId": "",
+      "name": "Dân Binh",
+      "description": "Không kỹ năng.",
+      "faction": "Neutral",
+      "rarity": "Soldier",
+      "type": "Unit",
+      "cost": 1,
+      "attack": 1,
+      "health": 2,
+      "role": "Combat",
+      "keywords": [],
+      "effects": []
+    },
+    {
+      "id": "U011",
+      "characterId": "",
+      "name": "Khiên Binh",
+      "description": "Không kỹ năng.",
+      "faction": "Neutral",
+      "rarity": "Soldier",
+      "type": "Unit",
+      "cost": 2,
+      "attack": 1,
+      "health": 3,
+      "role": "Combat",
+      "keywords": [],
+      "effects": []
+    },
+    {
+      "id": "U012",
+      "characterId": "",
+      "name": "Thương Binh",
+      "description": "Không kỹ năng.",
+      "faction": "Neutral",
+      "rarity": "Soldier",
+      "type": "Unit",
+      "cost": 2,
+      "attack": 2,
+      "health": 2,
+      "role": "Combat",
+      "keywords": [],
+      "effects": []
+    },
+    {
+      "id": "U013",
+      "characterId": "",
+      "name": "Kỵ Binh",
+      "description": "Không kỹ năng.",
+      "faction": "Neutral",
+      "rarity": "Soldier",
+      "type": "Unit",
+      "cost": 2,
+      "attack": 2,
+      "health": 2,
+      "role": "Combat",
+      "keywords": [],
+      "effects": []
+    },
+    {
+      "id": "U014",
+      "characterId": "",
+      "name": "Nỏ Thủ",
+      "description": "Không kỹ năng.",
+      "faction": "Neutral",
+      "rarity": "Soldier",
+      "type": "Unit",
+      "cost": 2,
+      "attack": 2,
+      "health": 2,
+      "role": "Combat",
+      "keywords": [],
+      "effects": []
+    },
+    {
+      "id": "U015",
+      "characterId": "",
+      "name": "Cận Vệ Trung Lập",
+      "description": "Không kỹ năng.",
+      "faction": "Neutral",
+      "rarity": "Soldier",
+      "type": "Unit",
+      "cost": 2,
+      "attack": 1,
+      "health": 3,
+      "role": "Combat",
+      "keywords": [],
+      "effects": []
+    },
+    {
+      "id": "W001",
+      "characterId": "",
+      "name": "Thanh Long Yển Nguyệt Đao",
+      "description": "Chỉ Quan Vũ. Đánh thường quân có ít nhất 4 Máu trước đòn: thêm 3 sát thương. Khi kết liễu, lan phần sát thương dư sau Khiên/giảm sát thương sang một quân địch khác ngẫu nhiên, ở bất kỳ hàng nào. Chỉ lan một lần.",
+      "faction": "Shu",
+      "rarity": "Legendary",
+      "type": "Weapon",
+      "cost": 5,
+      "requiredCharacterId": "H005",
+      "weaponAbility": "Cleave",
+      "effects": []
+    },
+    {
+      "id": "W002",
+      "characterId": "",
+      "name": "Ỷ Thiên Kiếm",
+      "description": "Chỉ Tào Tháo. Mở màn mỗi vòng sau Vào sân: tối đa 2 đồng minh khác có Công cao nhất nhận +2 Công, +2 Máu tối đa và +2 Máu hiện tại đến hết vòng. Bằng Công ưu tiên thứ tự ô. Hết buff giới hạn Máu hiện tại theo Máu tối đa đã giảm.",
+      "faction": "Wei",
+      "rarity": "Legendary",
+      "type": "Weapon",
+      "cost": 5,
+      "requiredCharacterId": "H029",
+      "weaponAbility": "Rally",
+      "effects": []
+    },
+    {
+      "id": "W003",
+      "characterId": "",
+      "name": "Xích Bích Hỏa Phiến",
+      "description": "Chỉ Chu Du. Mở màn mỗi vòng sau Vào sân: quân địch chưa cháy bị Thiêu đốt trong 2 lần cuối vòng; quân đã cháy trước khi quạt kích hoạt nhận ngay 2 sát thương, giữ nguyên thời hạn cháy. Khiên chặn sát thương này.",
+      "faction": "Wu",
+      "rarity": "Legendary",
+      "type": "Weapon",
+      "cost": 5,
+      "requiredCharacterId": "H053",
+      "weaponAbility": "FireFan",
+      "effects": []
+    },
+    {
+      "id": "W004",
+      "characterId": "",
+      "name": "Phương Thiên Họa Kích",
+      "description": "Chỉ Lữ Bố. Khi đòn đánh thường hạ một quân địch: gây 3 sát thương kỹ năng lên một quân địch khác còn sống có Máu thấp nhất, kể cả hậu tuyến. Bằng Máu ưu tiên thứ tự ô.",
+      "faction": "Neutral",
+      "rarity": "Legendary",
+      "type": "Weapon",
+      "cost": 5,
+      "requiredCharacterId": "H077",
+      "weaponAbility": "KillStrike",
+      "effects": []
+    }
+  ]
+}

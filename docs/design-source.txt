@@ -1,0 +1,1469 @@
+TAM QUỐC THẺ BÀI
+Luật game, thiết kế hướng đối tượng và phân công hai thành viên
+Phiên bản 3.0, ngày 02/12/2026
+Mục tiêu: xây dựng game chiến thuật thẻ bài PvE bằng C# và Unity. Tài liệu hợp nhất các quyết định mới nhất, danh sách 173 thẻ thiết kế và kế hoạch đáp ứng checklist BTL LTHĐT của giảng viên.
+Thành viên được ký hiệu A và B vì chưa có họ tên. Đây là đặc tả và kế hoạch, không phải báo cáo xác nhận đã có game, test hay commit. Chỉ đánh dấu hoàn thành khi có minh chứng thực tế.
+Phần
+Nội dung
+1–3
+Phạm vi; luật trận đấu; từ khóa và tương tác.
+4–5
+Chiến dịch, Boss và AI ba độ khó.
+6–7
+Kiến trúc OOP, UML, use case và bốn sơ đồ tuần tự.
+8–10
+Phân công, tiến độ, kiểm thử và đối chiếu đủ 20 mục checklist.
+Phụ lục A–C
+106 danh tướng, 15 quân thường, 28 mưu kế và 24 bẫy; nguồn và các quyết định còn mở.
+Nguồn yêu cầu bắt buộc: Checklist_BTL_LTHDT_v2.pdf, một trang, do người dùng cung cấp. Nội dung checklist được tách khỏi luật game do nhóm tự thiết kế. Không suy diễn giới hạn tiến độ hay số trang mà giảng viên chưa quy định.
+1. Phạm vi sản phẩm và trạng thái quyết định
+Bốn phe trong danh sách: Thục, Ngụy, Ngô, Quần; được trộn phe trong một bộ bài. Có đủ ba phe chính Tam Quốc.
+Danh mục thiết kế: 106 danh tướng, 15 quân thường, 28 mưu kế và 24 bẫy, tổng 173 thẻ; biến thể nâng cấp của cùng nhân vật không tính là tướng mới.
+Sản phẩm chính: xem bộ sưu tập, xây bộ bài, đấu PvE, chọn ba độ khó, bản đồ chiến dịch, Boss, lưu tiến độ và bản Windows chạy được trên máy khác.
+Triển khai theo lát cắt: trận đấu với bộ thẻ đại diện trước, rồi nhập đủ danh mục; không viết 106 lớp con cho 106 tướng. Thẻ dùng dữ liệu và hiệu ứng dùng chung.
+Trang bị chưa được chốt, không đưa vào phạm vi bắt buộc. Không làm PvP trực tuyến, mở gói thu phí hay tài khoản máy chủ trong bản này.
+Trạng thái
+Nội dung
+Đã thống nhất
+Bộ 30 lá; giới hạn bậc; mỗi quân một hành động; thu hồi; úp mưu kế và bẫy; tướng trị liệu dùng Công; Khiên từ tướng Huyền thoại có thể cộng dồn.
+Thông số thiết kế dùng để triển khai
+Bài đầu 4 lá, đổi tối đa 2; người đi trước bỏ rút đầu; Khiên tối đa 2 lớp; ba map và số liệu Boss. Đây là đề xuất trước đó của trợ lý, cần chơi thử và có thể chỉnh trong cấu hình.
+Đề xuất mở rộng
+Duyên phận, trang bị. Duyên phận có thiết kế tham khảo ở phụ lục C; không buộc chạy đầy đủ trước khi các chức năng checklist ổn định.
+2. Luật trận đấu
+2.1. Bộ bài và bắt đầu trận
+Mỗi bộ đúng 30 lá; tối đa 2 lá Huyền thoại và 6 lá Sử thi, tính chung tướng, quân, mưu kế và bẫy; không bắt buộc dùng đủ. Thường và Hiếm không có hạn ngạch riêng.
+Mỗi danh tướng tối đa một bản theo CharacterId; mỗi thẻ Huyền thoại tối đa một bản; thẻ khác tối đa hai bản theo CardId. Không thêm nhiều phiên bản cùng nhân vật để vượt giới hạn.
+Cơ cấu tham khảo: 12 Thường, 10 Hiếm, 6 Sử thi, 2 Huyền thoại. Tỷ lệ lá đầu là 40%; 33,33%; 20%; 6,67%, chỉ đúng với cơ cấu này. Mỗi lá còn trong bộ có cơ hội rút ngang nhau.
+Xáo khi bắt đầu trận. Chia mỗi bên 4 lá; cho đổi tối đa 2 lá một lần: tạm giữ lá đổi ngoài bộ, rút thay thế rồi trả lá đổi và xáo. Không xáo lại mỗi lượt.
+Đầu lượt rút một lá; người đi trước bỏ rút ở lượt đầu. Tay tối đa 8 lá: lá rút vượt giới hạn vào chồng bỏ, không tính Tử trận.
+Rút hụt khi bộ trống gây mệt mỏi 1, 2, 3… sát thương lên thành theo từng người chơi.
+2.2. Tài nguyên, sân và thắng thua
+Thành người chơi 30 máu; sân tối đa 5 quân và 2 ô bài úp dùng chung cho bẫy/mưu kế. Mưu kế dùng trực tiếp không chiếm ô.
+Đầu lượt mình tăng giới hạn quân lương một điểm, tối đa 10, rồi hồi đầy theo giới hạn. Trả quân lương khi chơi thẻ theo thời điểm quy định.
+Thành về 0 máu thì thua. Nếu hai thành cùng về 0 trong cùng nhóm xử lý sát thương thì hòa; ải chưa được tính thắng. Kết thúc nhóm sát thương rồi kiểm tra kết quả trước khi tiếp tục hiệu ứng.
+Đánh thành được ngay cả khi địch còn quân, trừ khi địch có Hộ vệ hoặc thành đang được hiệu ứng ngăn đánh thường bảo vệ. Thành không tự phản sát thương.
+2.3. Hành động trong lượt
+Mỗi quân chiến đấu đánh thường tối đa một lần/lượt mình. Tối đa 5 quân đủ điều kiện đều có thể đánh lần lượt, không phải cả đội chỉ một đòn.
+Được chơi quân, dùng mưu kế, úp bài và đánh xen kẽ. Mỗi hành động hoàn tất toàn bộ hiệu ứng, bẫy và xử lý chết trước hành động tiếp theo.
+Quân mới vào sân chưa đánh được; Đột kích cho đánh quân địch ngay trong lượt vào sân nhưng chưa đánh thành. Đóng băng ngăn hành động.
+Hai quân giao chiến gây sát thương đồng thời bằng Công hiện tại. Quân phòng thủ đáp trả không dùng hành động của lượt mình; đáp trả không được tính là đòn chủ động kết liễu.
+Máu không tự hồi cuối lượt. Chỉ số Công là sát thương, không phải số lần đánh. Khi Công bị giảm, không xuống dưới 0.
+Thu hồi tối đa một lần/lượt mình, kể cả sân chưa đầy: đưa một quân mình vào chồng bỏ, không tốn/hoàn quân lương, không tính chết và không kích hoạt Tử trận.
+Sân đủ 5 quân thì không chơi thêm quân. Phải có quân chết, thu hồi hoặc rời sân trước. Quân triệu hồi bằng hiệu ứng chỉ vào số ô còn trống.
+2.4. Tướng trị liệu thay cho đánh thường
+Tướng trị liệu chuyên biệt dùng một hành động mỗi lượt để chữa một quân đồng minh khác, lượng hồi bằng Công hiện tại; không đánh quân địch hoặc thành.
+Không tự chữa, không chữa thành, không hồi sinh; hồi không vượt máu tối đa. Không có sát thương đáp trả khi chữa. Chỉ chọn mục tiêu đang thiếu máu.
+Vừa vào sân chờ lượt sau; Đóng băng ngăn trị liệu. Câm lặng vô hiệu Trị liệu, không biến tướng chữa thành quân được đánh.
+Buff Công tăng lượng hồi. Hai tướng chuyển đầu tiên là Hoa Đà và Đại Kiều, cùng thông số thiết kế 3 quân lương, 2 Công, 4 Máu; hành động Trị liệu thay hồi máu Vào sân cũ.
+Triệu Vân và tướng chiến đấu hồi phục phụ không đổi vai trò. Các tướng còn lại có hiệu ứng hồi vẫn giữ kỹ năng riêng trong phụ lục, không tự chuyển tất cả sang trị liệu.
+Thanh tẩy riêng của Hoa Đà sau chuyển đổi chưa chốt; bản này không gắn thêm Thanh tẩy miễn phí vào mỗi lần chữa. Người chơi dùng mưu kế/bẫy Thanh tẩy.
+2.5. Úp bẫy và mưu kế
+Loại
+Khi đặt
+Khi dùng
+Bẫy
+Bắt buộc úp, trả phí ngay; chiếm một ô bài úp.
+Sẵn sàng sau hết lượt chủ; tự lật khi có điều kiện trong lượt đối thủ, không trả thêm.
+Mưu kế úp
+Úp miễn phí; chiếm một ô bài úp.
+Từ lượt mình tiếp theo mới được lật, trả đủ phí lúc dùng, chọn mục tiêu rồi giải quyết.
+Mưu kế trực tiếp
+Chơi từ tay trong lượt mình.
+Trả phí và giải quyết ngay; không chiếm ô bài úp.
+Đối thủ thấy vị trí và số lá úp, không thấy tên/loại; vẫn có thể suy đoán qua quân lương đã tiêu. Không quảng bá là giấu kín tuyệt đối.
+Mỗi hành động gốc đối thủ chỉ cho tối đa một bẫy bên mình kích hoạt; chọn bẫy úp sớm nhất có điều kiện hợp lệ. Hiệu ứng sinh ra không mở chuỗi bẫy khác.
+Không úp đồng thời hai bẫy cùng CardId. Lá úp chưa gặp điều kiện tiếp tục nằm trên sân. Bẫy kích hoạt hoặc lá úp bị phá đi vào chồng bỏ.
+Tháo Trừ, Phá Trận và các hiệu ứng phá bẫy úp được sửa thành phá lá trong ô bài úp, áp dụng cả mưu kế nghi binh. Không được xem trước nội dung để chọn nếu thẻ không cho phép.
+Phản mưu kế được xét trước hiệu ứng mưu kế, kể cả mưu kế lật từ ô úp. Phá Trận có thể bị hủy trước khi phá bài úp. Người dùng vẫn mất thẻ và phí.
+Bẫy sau chơi quân chạy sau toàn bộ Vào sân và xử lý quân chết, không đảo ngược kết quả Vào sân.
+3. Từ khóa, Khiên và cách khắc chế
+Cơ chế
+Quy tắc
+Vào sân
+Chạy một lần khi chơi từ tay; không lặp đầu lượt, không mất lần hành động. Triệu hồi bằng hiệu ứng không tự tính là chơi từ tay.
+Tử trận
+Chạy khi quân chết; không chạy khi thu hồi, trả về tay hay bỏ lá từ tay.
+Hộ vệ
+Đối thủ phải đánh quân Hộ vệ trước. Có nhiều Hộ vệ thì chọn một trong số đó. Không chặn mưu kế/kỹ năng.
+Đột kích
+Bỏ hạn chế chờ với đánh quân trong lượt vào sân; không thêm lần đánh, không cho đánh thành ngay.
+Hút máu
+Chỉ sát thương đánh thường: hồi thành chủ theo lượng sát thương thực gây, không vượt phần máu mục tiêu có trước đòn; không áp dụng sát thương kỹ năng hay DoT. Đây là chuẩn hóa điểm chưa rõ trong các bản cũ.
+Độc / Thiêu đốt
+Mỗi loại 1 sát thương cuối lượt chủ quân, hai lần. Cùng loại chỉ làm mới; khác loại cùng tồn tại. Thiêu đốt trước rồi Độc, loại quân chết giữa hai nhóm.
+Đóng băng
+Không hành động đến hết thời hạn ghi trên thẻ. Thanh tẩy bỏ trạng thái nhưng không cấp thêm lần hành động.
+Thanh tẩy
+Xóa Độc, Thiêu đốt, Đóng băng và giảm Công tạm thời. Không hồi máu đã mất, không khôi phục kỹ năng bị Câm lặng.
+Câm lặng
+Vô hiệu kỹ năng/từ khóa, xóa toàn bộ lớp Khiên theo quyết định mới nhất; không xóa Độc/Thiêu đốt hoặc buff Công bên ngoài.
+Sau kết liễu
+Chỉ đòn chủ động giết quân và nguồn còn sống; không tính đáp trả, sát thương kỹ năng, bẫy hay DoT.
+3.1. Khiên cộng dồn từ tướng Huyền thoại
+Mỗi quân tối đa 2 lớp Khiên. Mỗi lớp chặn hoàn toàn một lần sát thương dương rồi mất.
+Kỹ năng cấp Khiên của tướng Huyền thoại thêm 1 lớp cho mục tiêu, tối đa 2. Quân có 1 lớp nhận thêm từ Gia Cát Lượng sẽ có 2 lớp.
+Nguồn khác như mưu kế, bẫy hoặc tướng bậc thấp chỉ cấp khi quân chưa có Khiên; đang có 1 hoặc 2 lớp thì không thêm.
+Khiên in sẵn trên bản thân không tự cho 2 lớp. Mưu kế Huyền thoại cấp Khiên cũng chỉ là nguồn thường: người dùng yêu cầu cộng dồn cho buff từ tướng Huyền thoại.
+Độc và Thiêu đốt là hai lần sát thương riêng, có thể tiêu thụ hai lớp trong một cuối lượt. Sát thương 0 không tiêu thụ Khiên.
+Không chặn Câm lặng, Đóng băng, trả về tay hoặc hiệu ứng tiêu diệt không gây sát thương.
+3.2. Khắc chế chiến thuật
+Đối phương dùng
+Cách xử lý
+Đánh thẳng thành
+Hộ vệ, bẫy bảo vệ, Không Thành Kế.
+Hộ vệ / Khiên
+Câm lặng; sát thương nhỏ phá Khiên trước đòn mạnh.
+Độc, Thiêu đốt, khống chế
+Thanh tẩy; hồi phục chỉ bù máu, không xóa trạng thái.
+Đội hình đông quân
+Sát thương diện rộng, đổi quân hợp lý.
+Tướng trị liệu
+Tập trung hạ, Đóng băng hoặc Câm lặng.
+Bài úp / mưu kế
+Tháo Trừ, Phá Trận; bẫy phản mưu kế.
+Nhiều phe
+Không có vòng khắc phe tự cộng phần trăm sát thương.
+4. Chiến dịch, bản đồ và Boss
+Người dùng yêu cầu bản đồ có Boss cuối map và Boss mạnh hơn quân thường. Cấu hình dưới đây là phương án triển khai ban đầu, không phải số liệu đã cân bằng. Bối cảnh là chiến dịch giả tưởng, không mô tả đúng toàn bộ lịch sử.
+Map
+Bốn ải trước Boss
+Boss
+Hổ Lao Quan
+Dẹp loạn; Tiền đồn; Phục binh; Hoa Hùng tinh anh.
+Lữ Bố
+Quan Độ
+Trinh sát; Đoạn lương; Phá doanh; Trương Liêu tinh anh.
+Tào Tháo
+Xích Bích
+Bến sông; Thủy trại; Hỏa trận; Lục Tốn tinh anh.
+Chu Du
+15 trận theo tuyến tính. Thắng mở ải sau, thắng Boss mở map sau; có thể đánh lại ải đã thắng.
+Mỗi trận khởi tạo lại thành, bộ bài và quân lương. Được sửa bộ giữa các trận. Thua không mất thẻ hay tiến độ.
+Lưu tiến độ theo độ khó; hòa/thua không mở ải. Quay menu hoặc tải lại không tự cấp chiến thắng.
+Ải thường thành 30 máu, tinh anh 35; Boss Dễ 40, Thường 45, Khó 50. Người chơi vẫn 30. Cùng giới hạn 5 quân, 2 ô úp, 10 quân lương.
+Boss là chỉ huy bên máy có kỹ năng riêng, không phải lá tướng miễn phí chiếm ô. Bộ bài Boss 30 lá vẫn tuân thủ giới hạn bậc để giữ khả năng dự đoán.
+Boss có bộ bài theo chủ đề và cuồng nộ một lần khi thành lần đầu còn 20 máu trở xuống, không kích hoạt lại khi hồi rồi giảm máu. Không cứu Boss đã về 0.
+Hiển thị kỹ năng, ngưỡng cuồng nộ và các ưu thế Boss trước trận. Đây là ngoại lệ công khai của PvE, không phải AI đọc bài bí mật.
+Boss
+Kỹ năng cơ bản
+Cuồng nộ đề xuất
+Lữ Bố
+Đầu lượt Boss: quân Boss Công cao nhất +1 Công trong lượt.
+Cấp Khiên thường cho toàn quân hiện có một lần; buff đầu lượt từ đó +2 Công.
+Tào Tháo
+Cuối lượt thứ 3, 6, 9… của Boss: hồi 2 máu mọi quân Boss.
+Một lần rút 1 lá; từ đó mỗi lần kỹ năng hồi 3 thay 2.
+Chu Du
+Cuối lượt thứ 3, 6, 9…: Thiêu đốt quân người chơi Công cao nhất.
+Một lần gây 1 sát thương toàn quân người chơi; các lần kỹ năng sau chọn tối đa 2 quân Công cao nhất khác nhau.
+Tào Tháo/Chu Du cuồng nộ là đề xuất bổ sung để hoàn thiện cấu hình ba Boss; không kế thừa đồng thời các phiên bản kỹ năng khác nhau trong hội thoại. Kỹ năng chỉ huy không phải mưu kế nên bẫy phản mưu kế không hủy; Khiên/Thanh tẩy vẫn xử lý đúng loại hiệu ứng.
+5. AI PvE ba độ khó
+Mức
+Chọn hành động
+Giới hạn
+Dễ
+Ngẫu nhiên có trọng số trong hành động hợp lệ; ưu tiên có hành động thay vì bỏ lượt tùy tiện.
+Không tìm combo; không cố tình tạo hành động bất hợp lệ.
+Thường
+Chấm điểm một hành động: thắng ngay, đổi quân, hồi máu hữu ích, bảo vệ quân mạnh.
+Không nhìn trước toàn chuỗi; biết dùng Thanh tẩy và Hộ vệ.
+Khó
+Tìm chuỗi sâu 2–3 bước bằng bản sao trạng thái, giữ một số nhánh tốt nhất.
+Giới hạn thời gian/nút mở rộng; có phương án dự phòng nếu hết thời gian.
+AI dùng GameRules và Command giống người chơi. Sau mỗi hành động, lấy trạng thái mới để đánh giá tiếp vì bẫy có thể làm kế hoạch thay đổi.
+AIObservation chỉ chứa sân ngửa, thông tin công khai, tay riêng của máy và số lượng lá úp/tay đối thủ; không chứa danh tính tay, bài úp hay thứ tự bộ đối thủ.
+Máy có thể biết lượng tài nguyên đối thủ đã trả để suy đoán; không đọc dữ liệu ẩn. Simulator không được truy cập trạng thái thật đầy đủ của đối thủ.
+Tướng chữa chọn đồng minh khác bị thương; không chấm điểm máu hồi dư. Không sử dụng hành động tấn công cho tướng trị liệu.
+Chấm điểm dựa trên giá trị mất/giữ quân, sát thương thành, hiệu ứng hữu ích và cơ hội thắng; không chỉ nhìn độ hiếm.
+Tìm kiếm chạy theo bước hoặc tác vụ tính toán không gọi Unity API từ luồng phụ; hoạt ảnh và thay đổi Scene trên luồng chính. Bộ đếm hành động tránh vòng lặp, kết thúc lượt khi không còn lựa chọn hữu ích.
+6. Kiến trúc và mô hình hướng đối tượng
+6.1. Ba tầng và chiều phụ thuộc
+Tầng / thư mục
+Trách nhiệm
+Phụ trách
+Presentation
+Unity Scene, CardView, BattleView, DeckView, MapView; chỉ hiển thị và gửi lệnh.
+A: battle UI. B: menu, bộ bài, map.
+Application
+BattleController, DeckController, CampaignController, AIController, xử lý use case; điều phối Domain và cổng lưu.
+A: chiến đấu. B: bộ bài, chiến dịch, AI.
+Domain
+C# thuần: state, luật, command, hiệu ứng, AI evaluation; không gọi UnityEngine/UI/File.
+A: luật, hiệu ứng. B: deck, campaign, AI.
+Infrastructure
+ScriptableObject adapter, JSON repository, cấu hình, save, event adapter và bootstrap.
+B chủ trì, A kiểm tra tích hợp.
+Presentation gọi Application; Application dùng Domain và interface cổng lưu; Infrastructure thực thi cổng và được tiêm khi khởi tạo. Domain không tham chiếu UI, MonoBehaviour hay đường dẫn ổ đĩa. Bốn tầng ở đây vượt mức tối thiểu ba tầng của checklist.
+6.2. Ít nhất 15 lớp thực thể dùng chung
+Lớp
+Thuộc tính cốt lõi
+Ý nghĩa
+CardDefinition
+id, name, rarity, cost, faction
+Định danh và thông số bất biến của một loại thẻ.
+UnitDefinition
+attack, health, role, effects
+Mẫu quân, kế thừa CardDefinition; role phân biệt chiến đấu/trị liệu.
+TacticDefinition
+targetRule, effects
+Mẫu mưu kế; hỗ trợ dùng tay hoặc lật ô úp.
+TrapDefinition
+condition, effects
+Mẫu bẫy và điều kiện kích hoạt.
+CardInstance
+instanceId, definitionId, nextPlayCost
+Một bản thẻ trong trận, tách khỏi mẫu dùng chung.
+UnitInstance
+currentHealth, attackUsed, shieldStacks
+Quân sống trên sân; truy vấn Công hiệu dụng từ buff.
+PlayerState
+fortress, supply, deck, hand, board
+Trạng thái một bên, không trực tiếp công khai danh sách có thể sửa.
+BattleState
+players, turn, phase, result, rngState
+Toàn trận; chụp bản sao phục vụ kiểm thử/simulation.
+DeckState
+orderedCards, fatigueCounter
+Thứ tự rút và mệt mỏi trong trận.
+HandState
+cards, capacity
+Tay hiện tại, giới hạn 8.
+BattlefieldState
+unitSlots, hiddenSlots
+Năm ô quân và hai ô bài úp.
+HiddenCardState
+card, placedTurn, sequence, armed
+Lá úp có loại thật ở trạng thái nội bộ, bị che khi tạo observation.
+StatusInstance
+type, remainingTicks, sourceId
+Độc, Thiêu đốt, Đóng băng và thời hạn.
+StatModifier
+amount, stat, expiry, sourceId
+Tăng/giảm Công hoặc máu có nguồn và thời hạn.
+DeckDefinition
+id, name, cardIds
+Bộ 30 lá lưu ngoài trận; được DeckValidator kiểm tra.
+CampaignProgress
+difficulty, clearedStageIds
+Tiến độ độc lập theo độ khó.
+MapDefinition
+id, stages, nextMapId
+Một map với năm ải tuyến tính.
+StageDefinition
+id, enemyDeckId, bossId, unlock
+Cấu hình trận và điều kiện mở.
+BossDefinition
+healthByDifficulty, abilityId, threshold
+Ưu thế và kỹ năng Boss.
+BossState
+enraged, turnCounter, ownerId
+Trạng thái Boss trong trận, không ghi đè mẫu.
+Các thuộc tính lưu private, cung cấp getter hoặc IReadOnlyList; thay đổi qua phương thức hợp lệ như TakeDamage(), TryAdd(), SpendSupply(), ResolveHeal(). Dictionary/list nội bộ không trả ra cho UI sửa trực tiếp. ScriptableObject chỉ là nguồn nhập, không giữ máu hiện tại của quân.
+6.3. Quan hệ lớp và design pattern
+Quan hệ
+Áp dụng cụ thể
+Kế thừa
+UnitDefinition, TacticDefinition, TrapDefinition kế thừa CardDefinition; DamageEffect/HealEffect kế thừa CardEffect và override Resolve().
+Thực thi
+EasyAI/NormalAI/HardAI thực thi IAIStrategy; AttackCommand/PlayCardCommand/HealCommand thực thi IGameCommand.
+Hợp thành
+BattleState sở hữu PlayerState; PlayerState sở hữu HandState/DeckState/BattlefieldState; vòng đời gắn với trận.
+Kết tập
+DeckDefinition chứa tham chiếu ID đến CardDefinition trong catalog; xóa bộ không xóa thẻ mẫu.
+Phụ thuộc
+BattleController dùng IGameCommand; CampaignController dùng IBattleService, IProgressRepository, không điều khiển trực tiếp quân.
+Pattern
+Vai trò lớp và phối hợp
+Người phụ trách
+Command
+IGameCommand; AttackCommand, HealCommand, PlayCardCommand, SetHiddenCardCommand, RecallCommand, EndTurnCommand. CommandDispatcher kiểm tra và thực thi theo cùng GameRules; người và AI đi chung đường.
+A
+Observer
+BattleEventBus phát DamageResolved, CardPlayed, UnitDied, BattleEnded. BattleView/CombatLogView đăng ký; bỏ đăng ký khi đóng. UI không sửa Domain trong callback.
+A
+Strategy
+IAIStrategy với ChooseAction(AIObservation); EasyAI/NormalAI/HardAI thay thế được nhau, AIController chọn strategy qua cấu hình độ khó.
+B
+Repository, hỗ trợ
+IProgressRepository/IDeckRepository do JsonSaveRepository thực thi; tách lưu JSON khỏi use case. Không tính thêm để bù ba pattern bắt buộc trên.
+B
+Thực hành mở rộng khi bảo vệ: A thêm một Command hoặc một CardEffect mới, B thêm một AIStrategy mới; cả hai giải thích tác động và chạy lại test liên quan. Không coi enum hoặc switch phân loại thẻ đơn thuần là bằng chứng đa hình.
+6.4. Sơ đồ lớp thực thể tổng thể
+Phương thức chính: CardDefinition.Validate(); CardInstance.ResetOnZoneChange(); UnitInstance.TakeDamage()/Heal()/CanAct(); PlayerState.SpendSupply(); DeckState.Draw(); HandState.TryAdd(); BattlefieldState.TryPlace(); CampaignProgress.MarkCleared(); BossState.TryEnrage(). Sơ đồ dùng để đối chiếu thiết kế, không khẳng định các lớp đã được cài đặt.
+7. Use case và bốn sơ đồ tuần tự
+Tác nhân ngoài hệ thống: Người chơi. AI là thành phần bên trong, không vẽ như người dùng bên ngoài. Cả hai thành viên có bốn use case chính, mỗi use case nối đến hàm điều khiển và tiêu chí nghiệm thu.
+Mã / chủ trì
+Chức năng
+Hàm điều khiển
+Hậu điều kiện
+UC01 / A
+Chơi quân và xử lý Vào sân
+BattleController.PlayCard()
+Đủ phí/ô/mục tiêu; hợp lệ mới trừ phí, xong Vào sân mới xét bẫy.
+UC02 / A
+Tấn công hoặc trị liệu
+BattleController.ActUnit()
+Kiểm tra role, Hộ vệ, Đóng băng, số lần; xử lý sát thương/hồi đúng.
+UC03 / A
+Úp/lật mưu kế, úp bẫy
+BattleController.SetHidden()/RevealTactic()
+Đúng phí, hai ô chung, thời điểm lật và thông tin ẩn.
+UC04 / A
+Thu hồi và kết thúc lượt
+BattleController.Recall()/EndTurn()
+Thu hồi 1 lần không Tử trận; xử lý DoT, hết buff và đổi lượt.
+UC05 / B
+Xem thẻ và xây bộ bài
+DeckController.SaveDeck()
+Xem catalog, thêm/bớt, từ chối bộ sai 30/bậc/bản sao.
+UC06 / B
+Chọn map và vào ải
+CampaignController.StartStage()
+Chỉ mở ải hợp lệ, nạp bộ bài/độ khó/Boss đúng.
+UC07 / B
+Chọn độ khó và đấu với máy
+AIController.RunTurn()
+Khởi tạo strategy, chọn lệnh hợp lệ từ observation, không đọc bài ẩn.
+UC08 / B
+Lưu/tải và xem kết quả chiến dịch
+CampaignController.ApplyResult(); SaveController.Load()
+Chỉ thắng mở ải; lưu/tải đúng, lỗi file có phục hồi.
+Luồng lỗi dùng chung: yêu cầu không hợp lệ trả ValidationResult cho UI, trạng thái không đổi; lỗi tệp trả SaveResult và thông báo, không dừng ứng dụng. Mỗi use case phải có đặc tả tiền điều kiện, luồng chính, luồng thay thế và hậu điều kiện trong báo cáo cuối.
+SD01 — Chơi quân và bẫy phản ứng, A
+Luồng được lặp theo hành động thực tế; tên hàm phải được cập nhật theo mã nguồn cuối cùng. Các nhánh lỗi kiểm tra trước thay đổi trạng thái.
+SD02 — Đánh thường, A
+Luồng được lặp theo hành động thực tế; tên hàm phải được cập nhật theo mã nguồn cuối cùng. Các nhánh lỗi kiểm tra trước thay đổi trạng thái.
+SD03 — Chọn ải và lưu chiến thắng, B
+Luồng được lặp theo hành động thực tế; tên hàm phải được cập nhật theo mã nguồn cuối cùng. Các nhánh lỗi kiểm tra trước thay đổi trạng thái.
+SD04 — Lượt máy, B
+Luồng được lặp theo hành động thực tế; tên hàm phải được cập nhật theo mã nguồn cuối cùng. Các nhánh lỗi kiểm tra trước thay đổi trạng thái.
+8. Phân chia công việc hai người
+A phụ trách hệ thống chiến đấu và hiệu ứng; B phụ trách bộ bài, chiến dịch, AI và lưu dữ liệu. Cùng thống nhất hợp đồng dữ liệu trước khi chia nhánh. Không chia theo kiểu một người code, một người chỉ làm báo cáo.
+Gói
+Chủ trì
+Công việc
+Đầu ra / nghiệm thu
+A1
+A
+UC01–UC04; BattleState, UnitInstance, GameRules, TurnService.
+Một trận người thao tác được; mọi lệnh sai không đổi state.
+A2
+A
+Command và Observer; effect pipeline, hàng đợi Tử trận, sát thương đồng thời.
+Người/AI dùng chung lệnh; UI cập nhật qua event, không tự trừ máu.
+A3
+A
+Trị liệu theo Công, Hộ vệ, Khiên 2 lớp, Độc/Thiêu đốt, Câm lặng/Thanh tẩy.
+Kiểm thử nguồn Khiên và thời điểm từng trạng thái.
+A4
+A
+Hai ô úp chung, bẫy, lật mưu kế, thu hồi; battle UI và log.
+Ẩn đúng loại lá; bẫy không kích hoạt trước hết lượt úp; log đủ hành động.
+A5
+A
+Nhập hiệu ứng 106 tướng + 15 quân từ catalog qua handler dùng chung.
+Không tạo 106 class; Common không kỹ năng; Hoa Đà/Đại Kiều chữa theo Công.
+A6
+A
+Hai sơ đồ SD01–02; 10 test T01–T10; tối thiểu 10 commit có ý nghĩa.
+Đối chiếu tên hàm với code; trình bày được Command/Observer.
+B1
+B
+UC05–UC08; catalog loader, DeckValidator, DeckController, bộ bài mẫu.
+Ít nhất 5 bộ mẫu đúng 30 lá; cảnh báo sai bậc/bản sao rõ ràng.
+B2
+B
+Strategy AI ba mức; AIObservation, LegalActionGenerator, evaluator, simulator.
+AI không đọc tay/bài úp đối thủ; tìm kiếm có ngân sách, không treo UI.
+B3
+B
+MapController, 15 ải, BossDefinition/BossState, kỹ năng và cuồng nộ.
+Mỗi map có Boss; chỉ thắng mở ải; cuồng nộ không lặp.
+B4
+B
+Repository JSON, cấu hình ngoài code, menu/map/deck UI; build Windows.
+Save lỗi có fallback; đường dẫn tương đối và persistentDataPath.
+B5
+B
+Nhập 28 mưu kế + 24 bẫy; cấu hình nguồn Khiên, phá mọi lá úp.
+173 mã thẻ duy nhất; đổi text cũ theo luật mới; test dữ liệu liên thông với A.
+B6
+B
+Hai sơ đồ SD03–04; 10 test T11–T20; tối thiểu 10 commit có ý nghĩa.
+Đối chiếu code; trình bày được Strategy và cổng lưu.
+CHUNG
+A+B
+UML tổng thể, quy tắc code, tích hợp, báo cáo, README, demo và hỏi chéo.
+Cả hai chạy được build, giải thích lớp người kia và thêm một mở rộng nhỏ.
+8.1. Hợp đồng tích hợp phải thống nhất trước
+IBattleService.StartBattle(BattleSetup), GetObservation(playerId), GetLegalActions(playerId), Execute(IGameCommand). Kết quả chứa thành công/lỗi và danh sách event.
+IAIStrategy.ChooseAction(AIObservation) trả command hợp lệ hoặc EndTurnCommand; chỉ dùng ID ổn định, không truyền CardView hay GameObject.
+CardDefinition immutable; CatalogVersion, CardId, CharacterId và enum rarity/type dùng chung. BattleSetup tham chiếu DeckDefinition đã được validate.
+BattleEndedEvent mang battleId, stageId, difficulty, result. CampaignController chỉ áp dụng một lần theo battleId để không nhân đôi mở ải/phần thưởng.
+IProgressRepository.Load()/Save() trả kết quả lỗi có kiểu; lưu vào Application.persistentDataPath, dữ liệu mẫu ở StreamingAssets bằng đường dẫn tương đối.
+A sở hữu Runtime/Battle và Effects; B sở hữu Runtime/Campaign, AI, Decks, Persistence. Thay interface chung phải báo trước và cập nhật nơi gọi trong cùng pull request.
+8.2. Kế hoạch sáu mốc, không giả định hạn nộp
+Mốc
+A
+B
+Điều kiện chuyển mốc
+M1: nền
+State, luật và command skeleton.
+Catalog, DeckValidator, save contract.
+Thống nhất ID/interface; UML bản đầu, 8 use case.
+M2: trận cơ bản
+Chơi quân, đánh, chữa, lượt, thắng/thua.
+Deck UI, AI Dễ và observation.
+Một trận kết thúc được, chạy test cốt lõi.
+M3: hiệu ứng
+Khiên, DoT, Thanh tẩy, bài úp, thu hồi.
+AI Thường, import catalog, map một.
+Một map đến Boss chạy đủ; dữ liệu đúng luật.
+M4: mở rộng
+Hoàn thiện handler và battle UI/log.
+AI Khó, đủ ba map, cuồng nộ, save.
+173 thẻ được tải; 15 cấu hình ải hợp lệ.
+M5: tích hợp
+Sửa lỗi chiến đấu, 10 test, sơ đồ A.
+10 test, sơ đồ B, Windows build.
+Đủ 20 test pass, 20 commit thật chia đều, chạy máy khác.
+M6: nộp
+Chốt luật/Command/Observer, demo A.
+Chốt Strategy/map/save, demo B.
+UML/report khớp code; README và kịch bản demo đủ.
+Nếu thiếu thời gian, hoàn thiện lát cắt một map trước và dùng lại hệ thống để nhập map còn lại; không giảm các mức tối thiểu trong checklist. Duyên phận và trang bị làm sau, không chen vào mốc M2–M4 khi luật lõi chưa ổn.
+9. Quy tắc nghiệp vụ và kiểm thử
+Mã
+Phương thức dự kiến
+Quy tắc
+Chủ trì
+BR01
+DeckValidator.Validate()
+Đúng 30 lá, tối đa 2 Legendary, 6 Epic, đúng giới hạn bản sao.
+B
+BR02
+BattleRules.TryPlayUnit()
+Không âm quân lương, không vượt 5 ô, trả phí một lần.
+A
+BR03
+UnitInstance.CanAct()
+Role, chờ lượt, Đột kích, Đóng băng và hành động đã dùng.
+A
+BR04
+TargetRules.ValidateAttack()
+Hộ vệ bắt buộc trước; không có Hộ vệ được đánh thành dù còn quân.
+A
+BR05
+HiddenZoneRules.Set()/Reveal()
+Hai ô chung; bẫy trả lúc úp, mưu kế lúc lật; không lật mưu kế cùng lượt úp.
+A
+BR06
+TrapResolver.ResolveWindow()
+Bẫy đã arm; tối đa một bẫy/hành động, thứ tự úp, không đệ quy.
+A
+BR07
+ShieldResolver.Grant()/Absorb()
+Buff từ tướng Legendary mới cộng lớp đến 2; nguồn khác không cộng.
+A
+BR08
+StatusResolver.EndTurn()
+Độc/Thiêu đốt refresh, không stack; hai tick; Thanh tẩy đúng loại.
+A
+BR09
+RecallCommand.Validate()/Execute()
+Một lần/lượt, không hoàn phí, không Tử trận.
+A
+BR10
+HealingRules.Resolve()
+Hồi theo Công, khác bản thân, không chữa thành/quá máu, dùng hành động.
+A
+BR11
+CampaignProgress.ApplyResult()
+Chỉ thắng mở ải, theo độ khó, không áp dụng cùng battleId hai lần.
+B
+BR12
+BossState.TryEnrage()
+Ngưỡng 20, đúng một lần, không chạy khi Boss đã chết.
+B
+BR13
+ObservationFactory.Create()
+Không lộ thông tin tay/bài úp/thứ tự bộ đối thủ.
+B
+BR14
+SaveService.Load()/Save()
+Schema version, validate dữ liệu, dự phòng lỗi file, không ghi đè save tốt bằng dữ liệu hỏng.
+B
+Mã
+Chủ trì
+Tình huống
+Kỳ vọng
+T01
+A
+Chơi quân đủ/thiếu phí và sân đầy.
+Chỉ trường hợp hợp lệ thay state/trừ phí, ô tối đa 5.
+T02
+A
+Quân vừa vào sân, Đột kích và đã đánh.
+Chờ đúng; Đột kích chỉ đánh quân; không đánh lần hai.
+T03
+A
+Có/không có Hộ vệ, thành đang được bảo vệ.
+Mục tiêu hợp lệ đúng; kỹ năng không bị Hộ vệ chặn.
+T04
+A
+Hai quân gây sát thương đồng thời và cùng chết.
+Không cho bên đánh sống giả do xử lý tuần tự; Tử trận đúng thứ tự.
+T05
+A
+Hoa Đà chữa đồng minh, buff Công, đầy máu/tự chữa.
+Hồi theo Công, không vượt máu; từ chối tự chữa/đánh địch, dùng một hành động.
+T06
+A
+Khiên từ Legendary/nguồn khác và Câm lặng.
+1→2 chỉ nguồn đúng; không quá 2; chặn từng hit; silence về 0 lớp.
+T07
+A
+Độc hai nguồn, Thiêu đốt cùng tồn tại, Thanh tẩy.
+Không nhân sát thương cùng loại; đúng hai tick; cleanse xóa đúng trạng thái.
+T08
+A
+Úp bẫy và mưu kế, hết hai ô, lật cùng lượt.
+Đúng phí/timing; từ chối ô thứ ba và lật mưu kế quá sớm.
+T09
+A
+Hai bẫy phù hợp cùng lệnh và phá lá úp.
+Chỉ bẫy cũ nhất chạy; không chuỗi; phá được mưu kế úp.
+T10
+A
+Thu hồi hai lần, quân có Tử trận, rút tràn/mệt mỏi.
+Thu hồi thứ hai bị chặn; không Tử trận/hoàn phí; tràn tay và fatigue đúng.
+T11
+B
+Bộ 29/30/31 lá và giới hạn bậc/bản sao.
+Chỉ bộ đúng hợp lệ; kiểm tra biên 2/3 Legendary, 6/7 Epic và cùng CharacterId.
+T12
+B
+Tải catalog 173 thẻ và năm bộ mẫu 30 lá.
+ID duy nhất, tham chiếu tồn tại, Common unit không skill; tất cả bộ mẫu hợp lệ.
+T13
+B
+Chạy AI Dễ nhiều seed trên trạng thái mẫu.
+Chỉ chọn lệnh hợp lệ hoặc kết thúc; có thể tái hiện seed lỗi.
+T14
+B
+AI Thường có nước thắng ngay và nước chữa dư.
+Ưu tiên thắng, chấm đúng hồi thực tế, không chọn mục tiêu sai.
+T15
+B
+AI Khó với combo hai bước và giới hạn nút.
+Tìm được chuỗi chuẩn; dừng trong ngân sách; fallback hợp lệ.
+T16
+B
+Đổi nội dung tay/bài úp đối thủ, giữ thông tin công khai như nhau.
+AIObservation giống nhau; chiến thuật với cùng seed không dùng danh tính ẩn.
+T17
+B
+Thắng/thua/hòa, replay cùng result, đổi độ khó.
+Chỉ thắng mở đúng ải đúng độ khó; result trùng không áp dụng hai lần.
+T18
+B
+Boss qua ngưỡng 20, hồi lại rồi xuống, đòn kết liễu.
+Cuồng nộ đúng một lần; không cứu Boss 0 máu; thông số theo độ khó.
+T19
+B
+Save chưa có, JSON hỏng, schema cũ, đường dẫn có dấu.
+Khởi tạo/migration có kiểm soát; báo lỗi, giữ bản dự phòng, không crash.
+T20
+B
+Build sạch trên máy khác và chuỗi deck→map→battle→save→load.
+Không đường dẫn tuyệt đối máy dev; tiến độ và bộ bài còn đúng sau mở lại.
+T01–T19 chủ yếu dùng Unity Test Framework EditMode với dữ liệu kiểm soát, một mã có thể có nhiều TestCase; T20 là kiểm thử tích hợp/PlayMode và thao tác trên máy khác. Bổ sung test lỗi phát hiện thực tế. Bảng trên là ca kiểm thử dự kiến, chưa có kết quả chạy.
+10. Đối chiếu checklist giảng viên
+Nguồn: Checklist_BTL_LTHDT_v2.pdf, trang 1, 20 yêu cầu. Các số dưới đây là mức tối thiểu trong tài liệu giảng viên; cột minh chứng chỉ là vị trí cần tạo khi triển khai, chưa phải minh chứng đã có.
+STT
+Yêu cầu giảng viên
+Đầu ra phải có
+Chủ trì
+1
+Ít nhất 8 use case chia đều, khớp hàm điều khiển.
+Mục 7: A UC01–04, B UC05–08; đặc tả và controller.
+A+B
+2
+Ít nhất 15 lớp thực thể và hiểu từng thuộc tính.
+Mục 6.2: 20 lớp, code Domain và bảng thuộc tính cập nhật.
+A+B
+3
+Ít nhất 8 quy tắc cài ở hai phân hệ.
+Mục 9: BR01–14, có phương thức A/B và test.
+A+B
+4
+Tách giao diện khỏi nghiệp vụ, đúng ranh giới tác nhân.
+Mục 6.1: View gửi lệnh, Domain không phụ thuộc Unity/UI.
+A+B
+5
+UML tổng thể ít nhất 16 lớp, khớp code.
+Mục 6.4 có 20 lớp thực thể; cập nhật thuộc tính/hàm/quan hệ theo code cuối.
+A+B
+6
+Đúng kế thừa, thực thi, kết tập, hợp thành, phụ thuộc.
+Mục 6.3 và interface tích hợp hai phân hệ mục 8.1.
+A+B
+7
+Ít nhất 4 sơ đồ tuần tự/hoạt động, mỗi người 2.
+Mục 7: A SD01–02, B SD03–04; đối chiếu stack gọi thật.
+A+B
+8
+Ít nhất 3 tầng, module và chiều gọi khớp package.
+Mục 6.1: Presentation, Application, Domain, Infrastructure.
+A+B
+9
+Ít nhất 3 pattern, mỗi người 1–2.
+A Command + Observer; B Strategy; lý do và vai trò mục 6.3.
+A+B
+10
+Vai trò từng lớp pattern được cả hai hiểu.
+Sơ đồ pattern và bảng interface/class, hỏi chéo khi demo.
+A+B
+11
+Pattern phối hợp bằng đa hình, ủy quyền, khởi tạo.
+Dispatcher thực thi command; observer đăng ký/hủy; AI thay strategy.
+A+B
+12
+Đánh giá pattern, mỗi người mở rộng ngay trên code.
+A thêm Command/Effect; B thêm Strategy; chạy test và giải thích giới hạn.
+A+B
+13
+Đóng gói, trừu tượng; private và kiểm tra dữ liệu.
+Field private, collection chỉ đọc; Validate trước mutation, test input sai.
+A+B
+14
+Kế thừa/đa hình, override, thay thế lớp cha.
+CardDefinition/CardEffect; IAIStrategy và IGameCommand dùng qua kiểu cơ sở.
+A+B
+15
+Một nhiệm vụ mỗi lớp, interface gọn, convention chung.
+Không GameManager ôm toàn bộ; quy tắc code mục 10.1.
+A+B
+16
+Ghép hai người qua interface, dễ đổi cài đặt.
+Mục 8.1; fake repository/service cho kiểm thử, không tham chiếu chéo View.
+A+B
+17
+Một bản thực thi hoàn chỉnh, đường dẫn tương đối.
+Windows build gồm exe và thư mục dữ liệu đi kèm, nén gói; chạy máy khác T20.
+B+A
+18
+Dữ liệu liên thông và ít nhất 20 test chia đều.
+Mục 9: A T01–10, B T11–20; test report, 173 thẻ và 5 deck mẫu mới.
+A+B
+19
+Try-catch thống nhất, config riêng, Git ít nhất 20 commit chia đều.
+B xử lý save/config, A lỗi command; mỗi người ít nhất 10 commit thực chất.
+A+B
+20
+Báo cáo, README, demo, cả hai hiểu thiết kế/code nhau.
+Mục 10.2; file báo cáo, hướng dẫn build/chạy, video nếu cần và demo trực tiếp.
+A+B
+10.1. Git, cấu hình và ngoại lệ
+C# PascalCase cho class/method/property; camelCase cho tham số; _camelCase cho private field; tên class/file đồng nhất. Không public field trạng thái chỉ để UI sửa dễ.
+Git: nhánh main ổn định, feature/battle-*, feature/campaign-*; review chéo trước merge. Mỗi người ít nhất 10 commit có nội dung thật, không tạo commit rỗng để đủ số.
+Mười nhóm commit A: state; command; turn; attack; healer; effects; hidden cards; UI/events; tests; fixes/report. B: catalog/deck; save; menus; map; AI easy; AI normal; AI hard; bosses; tests; build/docs.
+Commit ProjectSettings, Packages, Assets và .meta; bỏ Library, Temp, Obj, Logs, build output. Không đổi scene lớn cùng lúc; prefab/UI chia theo phân hệ.
+Đặt GameBalanceConfig, CampaignConfig, CatalogVersion ngoài logic. Không hardcode đường dẫn C:\Users hoặc Resources.Load rải rác.
+Lệnh sai luật trả ValidationResult, không dùng exception cho thao tác thường. Try-catch tại biên I/O và khởi tạo dữ liệu: JsonException, IOException, lỗi version. Ghi log kỹ thuật, thông báo dễ hiểu, không catch rỗng.
+Save có schemaVersion, validate ID và bản dự phòng; ghi file tạm rồi thay file đích. Không ghi save bằng dữ liệu hỏng sau lỗi đọc.
+10.2. Hồ sơ nộp và kịch bản demo
+Báo cáo: bài toán/tác nhân, 8 use case, 20 lớp thực thể, UML khớp code, 4 sơ đồ luồng, 3 pattern, quy tắc và test, đánh giá/giới hạn.
+README: Unity version thực dùng, cách mở project, chạy scene bắt đầu, build Windows, vị trí save, reset dữ liệu và điều khiển.
+Gói nộp: mã nguồn + .meta/Packages/ProjectSettings, dữ liệu/cấu hình, bản build exe và thư mục đi kèm, báo cáo và bảng phân công/test/commit.
+Demo A: chơi quân, Khiên 2 lớp, phá Khiên, trị liệu theo Công, úp bẫy/mưu kế, thu hồi và một tình huống input sai.
+Demo B: bộ bài hợp lệ/không hợp lệ, chọn ba AI, mở ải, gặp Boss và cuồng nộ, lưu/tải tiến độ.
+Cả hai: chỉ ra ba pattern trong code, hỏi chéo một lớp người kia; mỗi người thêm một mở rộng nhỏ và chạy lại test liên quan.
+Phụ lục A. Danh tướng và quân thường
+Rarity là quy đổi của dự án dựa trên tư chất OMG và điều chỉnh người dùng, không phải tên bậc gốc. Kỹ năng là chuyển thể theo lượt; chỉ số là bản thử nghiệm. Không khẳng định xác minh toàn bộ kỹ năng gốc của 106 tướng. Tám tên chỉ có nguồn cộng đồng và bậc tạm được đánh dấu trong dữ liệu nền.
+Chốt mới: Hoa Đà/Đại Kiều dùng Trị liệu theo Công; Khiên cấp từ tướng Huyền thoại cộng lớp tối đa 2, mọi nguồn khác không cộng. Các thay đổi này thay văn bản tương ứng trong bản cũ.
+Huyền thoại — 16 danh tướng
+Mã và tướng
+Phe
+Lương / Công / Máu
+Kỹ năng
+H001 Triệu Vân
+Thục
+6 / 5 / 5
+Đột kích. Vào sân: gây 2 sát thương quân địch có công cao nhất. Sau đòn chủ động hạ quân địch, nếu còn sống, hồi 2 máu bản thân.
+H002 Gia Cát Lượng
+Thục
+7 / 3 / 6
+Vào sân: cấp Khiên cho mọi quân mình, rồi Đóng băng quân địch có công cao nhất.
+H004 Lưu Bị
+Thục
+7 / 3 / 6
+Vào sân: hồi 3 máu mọi quân mình và 3 máu thành mình, rồi cấp Khiên cho quân mình có máu thấp nhất.
+H005 Quan Vũ
+Thục
+7 / 6 / 6
+Khiên. Vào sân: gây 5 sát thương cho quân địch có công cao nhất.
+H029 Tào Tháo
+Ngụy
+7 / 4 / 6
+Vào sân: gây 1 sát thương mọi quân địch; quân mình nhận +1 công đến cuối lượt hiện tại; rút 1 lá.
+H034 Tư Mã Ý
+Ngụy
+7 / 4 / 6
+Vào sân: gây 2 sát thương mọi quân địch, rồi Câm lặng quân địch có công cao nhất còn sống.
+H036 Trương Liêu
+Ngụy
+6 / 5 / 5
+Đột kích. Hút máu. Vào sân: gây 1 sát thương cho quân địch có công cao nhất.
+H052 Bàng Đức
+Ngụy
+7 / 5 / 6
+Hộ vệ. Khiên. Tử trận: gây 3 sát thương cho quân địch có công cao nhất.
+H053 Chu Du
+Ngô
+7 / 4 / 5
+Vào sân: gây 2 sát thương mọi quân địch, rồi Thiêu đốt các quân còn sống trong hai lần cuối lượt chủ.
+H054 Tôn Sách
+Ngô
+7 / 6 / 5
+Đột kích. Khiên. Vào sân: gây 2 sát thương cho quân địch có công cao nhất.
+H056 Lục Tốn
+Ngô
+7 / 3 / 6
+Vào sân: Thiêu đốt mọi quân địch trong hai lần cuối lượt chủ, rồi Câm lặng quân địch có công cao nhất.
+H060 Tôn Quyền
+Ngô
+6 / 4 / 6
+Vào sân: mọi quân mình nhận +1 công đến cuối lượt hiện tại; cấp Khiên cho quân mình có máu thấp nhất.
+H077 Lữ Bố
+Quần
+8 / 7 / 7
+Vào sân: gây 2 sát thương mọi quân địch, rồi Đóng băng quân địch có công cao nhất còn sống.
+H078 Tả Từ
+Quần
+7 / 3 / 6
+Vào sân: Trúng độc mọi quân địch trong hai lần cuối lượt chủ; hồi 2 máu cho mọi quân mình.
+H101 Thủy Kính
+Quần
+8 / 2 / 6
+Vào sân: rút 2 lá rồi cấp Khiên cho mọi quân mình.
+H102 Lữ Linh Khởi
+Quần
+7 / 5 / 6
+Đột kích. Hút máu. Vào sân: gây 2 sát thương cho quân địch có công cao nhất.
+Sử thi — 19 danh tướng
+Mã và tướng
+Phe
+Lương / Công / Máu
+Kỹ năng
+H003 Khương Duy
+Thục
+5 / 3 / 6
+Hộ vệ. Khiên.
+H006 Bàng Thống
+Thục
+4 / 2 / 4
+Vào sân: rút 1 lá. Tử trận: rút 1 lá.
+H007 Mã Siêu
+Thục
+5 / 5 / 4
+Đột kích. Khiên.
+H008 Trương Phi
+Thục
+5 / 3 / 6
+Hộ vệ. Vào sân: gây 1 sát thương cho mọi quân địch.
+H030 Hạ Hầu Đôn
+Ngụy
+5 / 4 / 5
+Hút máu. Hộ vệ.
+H031 Quách Gia
+Ngụy
+4 / 2 / 4
+Tử trận: rút 2 lá.
+H032 Hứa Chử
+Ngụy
+6 / 4 / 8
+Hộ vệ. Khiên.
+H033 Điển Vi
+Ngụy
+5 / 3 / 6
+Hộ vệ. Vào sân: gây 2 sát thương cho quân địch có công cao nhất.
+H035 Tuân Úc
+Ngụy
+4 / 2 / 4
+Vào sân: rút 1 lá, rồi cấp Khiên cho quân mình có máu thấp nhất.
+H055 Văn Ương
+Ngô
+5 / 4 / 4
+Đột kích. Vào sân: gây 2 sát thương cho quân địch có máu thấp nhất.
+H057 Thái Sử Từ
+Ngô
+5 / 4 / 4
+Đột kích. Vào sân: gây 2 sát thương cho quân địch có máu thấp nhất.
+H058 Cam Ninh
+Ngô
+5 / 5 / 4
+Đột kích. Vào sân: lật và phá bẫy địch được úp sớm nhất.
+H059 Lữ Mông
+Ngô
+5 / 3 / 4
+Vào sân: Câm lặng quân địch có công cao nhất, rồi gây 2 sát thương cho quân địch có công cao nhất lúc giải quyết sát thương.
+H079 Lô Trực
+Quần
+5 / 2 / 5
+Vào sân: mọi quân mình nhận +1 công đến cuối lượt hiện tại; rút 1 lá.
+H080 Đổng Trác
+Quần
+5 / 4 / 5
+Hút máu. Hộ vệ.
+H081 Giả Hủ
+Quần
+6 / 2 / 5
+Vào sân: Trúng độc mọi quân địch (1 sát thương ở hai lần cuối lượt chủ).
+H082 Điêu Thuyền
+Quần
+5 / 2 / 4
+Vào sân: Đóng băng quân địch có công cao nhất, rồi rút 1 lá.
+H083 Nam Hoa
+Quần
+6 / 2 / 5
+Vào sân: Trúng độc mọi quân địch (1 sát thương ở hai lần cuối lượt chủ).
+H084 Vu Cát
+Quần
+5 / 2 / 4
+Vào sân: Đóng băng quân địch có công cao nhất, rồi rút 1 lá.
+Hiếm — 36 danh tướng
+Mã và tướng
+Phe
+Lương / Công / Máu
+Kỹ năng
+H009 Phí Y
+Thục
+3 / 2 / 3
+Vào sân: hồi 2 máu cho quân mình có máu thấp nhất.
+H010 Mã Tắc
+Thục
+4 / 2 / 3
+Vào sân: Câm lặng quân địch có công cao nhất.
+H011 Mã Lương
+Thục
+3 / 2 / 3
+Vào sân: hồi 2 máu cho quân mình có máu thấp nhất.
+H012 Chúc Dung
+Thục
+3 / 3 / 3
+Đột kích.
+H013 Mạnh Hoạch
+Thục
+3 / 2 / 5
+Hộ vệ.
+H014 Từ Thứ
+Thục
+3 / 2 / 3
+Vào sân: rút 1 lá.
+H015 Pháp Chính
+Thục
+3 / 2 / 3
+Vào sân: hồi 2 máu cho quân mình có máu thấp nhất.
+H016 Ngụy Diên
+Thục
+4 / 3 / 4
+Hút máu.
+H017 Hoàng Trung
+Thục
+3 / 3 / 2
+Vào sân: gây 2 sát thương cho quân địch có máu thấp nhất.
+H037 Trương Cáp
+Ngụy
+3 / 3 / 3
+Đột kích.
+H038 Thái Văn Cơ
+Ngụy
+3 / 2 / 3
+Vào sân: hồi 2 máu cho quân mình có máu thấp nhất.
+H039 Chân Cơ
+Ngụy
+3 / 3 / 2
+Vào sân: gây 2 sát thương cho quân địch có máu thấp nhất.
+H040 Vu Cấm
+Ngụy
+3 / 2 / 5
+Hộ vệ.
+H041 Lạc Tiến
+Ngụy
+3 / 3 / 3
+Đột kích.
+H042 Tuân Du
+Ngụy
+3 / 2 / 3
+Vào sân: rút 1 lá.
+H043 Hạ Hầu Uyên
+Ngụy
+3 / 3 / 3
+Đột kích.
+H044 Từ Hoảng
+Ngụy
+3 / 2 / 5
+Hộ vệ.
+H045 Tào Nhân
+Ngụy
+3 / 2 / 4
+Khiên.
+H061 Cố Ung
+Ngô
+3 / 2 / 3
+Vào sân: rút 1 lá.
+H062 Tôn Thượng Hương
+Ngô
+3 / 3 / 3
+Đột kích.
+H063 Đại Kiều
+Ngô
+3 / 2 / 4
+Trị liệu: thay đánh thường, mỗi lượt chữa đồng minh khác bằng Công hiện tại. Thay hồi Vào sân cũ.
+H064 Tiểu Kiều
+Ngô
+3 / 2 / 3
+Vào sân: hồi 2 máu cho quân mình có máu thấp nhất.
+H065 Tôn Kiên
+Ngô
+3 / 3 / 3
+Đột kích.
+H066 Lỗ Túc
+Ngô
+3 / 2 / 3
+Vào sân: rút 1 lá.
+H067 Hoàng Cái
+Ngô
+3 / 2 / 5
+Hộ vệ.
+H068 Chu Thái
+Ngô
+3 / 2 / 5
+Hộ vệ.
+H069 Từ Thịnh
+Ngô
+3 / 2 / 5
+Hộ vệ.
+H085 Công Tôn Toản
+Quần
+3 / 3 / 3
+Đột kích.
+H086 Cao Thuận
+Quần
+3 / 2 / 5
+Hộ vệ.
+H087 Viên Thiệu
+Quần
+3 / 3 / 2
+Vào sân: gây 2 sát thương cho quân địch có máu thấp nhất.
+H088 Trương Giác
+Quần
+3 / 2 / 3
+Tử trận: gây 2 sát thương cho quân địch có máu thấp nhất.
+H089 Trần Đăng
+Quần
+3 / 2 / 3
+Vào sân: rút 1 lá.
+H090 Trần Cung
+Quần
+3 / 2 / 3
+Vào sân: rút 1 lá.
+H091 Nhan Lương
+Quần
+3 / 3 / 3
+Đột kích.
+H092 Văn Xú
+Quần
+3 / 3 / 3
+Đột kích.
+H093 Hoa Đà
+Quần
+3 / 2 / 4
+Trị liệu: thay đánh thường, mỗi lượt chữa đồng minh khác bằng Công hiện tại. Thay hồi Vào sân cũ.
+Thường — 35 danh tướng
+Mã và tướng
+Phe
+Lương / Công / Máu
+Kỹ năng
+H018 Hoàng Nguyệt Anh
+Thục
+3 / 3 / 4
+Không kỹ năng.
+H019 Chu Thương
+Thục
+4 / 3 / 6
+Không kỹ năng.
+H020 Liêu Hóa
+Thục
+4 / 3 / 6
+Không kỹ năng.
+H021 Quan Ngân Bình
+Thục
+4 / 5 / 4
+Không kỹ năng.
+H022 Mi Phu Nhân
+Thục
+3 / 3 / 4
+Không kỹ năng.
+H023 Quan Bình
+Thục
+4 / 3 / 6
+Không kỹ năng.
+H024 Trương Tinh Thải
+Thục
+4 / 3 / 6
+Không kỹ năng.
+H025 Quan Hưng [Tạm]
+Thục
+4 / 5 / 4
+Không kỹ năng.
+H026 Quan Sách [Tạm]
+Thục
+4 / 5 / 4
+Không kỹ năng.
+H027 Hoàng Thừa Ngạn [Tạm]
+Thục
+3 / 3 / 4
+Không kỹ năng.
+H028 Lý Nghiêm [Tạm]
+Thục
+4 / 3 / 6
+Không kỹ năng.
+H046 Trương Xuân Hoa
+Ngụy
+4 / 4 / 5
+Không kỹ năng.
+H047 Văn Sính
+Ngụy
+4 / 3 / 6
+Không kỹ năng.
+H048 Tư Mã Chiêu
+Ngụy
+3 / 3 / 4
+Không kỹ năng.
+H049 Dương Tu
+Ngụy
+3 / 3 / 4
+Không kỹ năng.
+H050 Biện Ngọc Nhi
+Ngụy
+3 / 3 / 4
+Không kỹ năng.
+H051 Tào Thực
+Ngụy
+3 / 3 / 4
+Không kỹ năng.
+H070 Phan Chương
+Ngô
+3 / 3 / 4
+Không kỹ năng.
+H071 Gia Cát Khác
+Ngô
+4 / 4 / 5
+Không kỹ năng.
+H072 Lăng Thống
+Ngô
+4 / 5 / 4
+Không kỹ năng.
+H073 Gia Cát Cẩn
+Ngô
+3 / 3 / 4
+Không kỹ năng.
+H074 Bộ Luyện Sư
+Ngô
+3 / 3 / 4
+Không kỹ năng.
+H075 Đinh Phụng
+Ngô
+4 / 5 / 4
+Không kỹ năng.
+H076 Chu Hoàn
+Ngô
+4 / 3 / 6
+Không kỹ năng.
+H094 Hoa Hùng
+Quần
+4 / 4 / 5
+Không kỹ năng.
+H095 Trương Bảo
+Quần
+4 / 4 / 5
+Không kỹ năng.
+H096 Trương Tú
+Quần
+4 / 4 / 5
+Không kỹ năng.
+H097 Lý Nho
+Quần
+4 / 4 / 5
+Không kỹ năng.
+H098 Viên Thuật
+Quần
+4 / 4 / 5
+Không kỹ năng.
+H099 Lưu Biểu
+Quần
+3 / 3 / 4
+Không kỹ năng.
+H100 Tân Hiến Anh
+Quần
+3 / 3 / 4
+Không kỹ năng.
+H103 Trương Trọng Cảnh [Tạm]
+Quần
+3 / 3 / 4
+Không kỹ năng.
+H104 Kỷ Linh [Tạm]
+Quần
+4 / 3 / 6
+Không kỹ năng.
+H105 Điền Phong [Tạm]
+Quần
+3 / 3 / 4
+Không kỹ năng.
+H106 Chung Tiến [Tạm]
+Quần
+4 / 3 / 6
+Không kỹ năng.
+15 quân thường — không kỹ năng
+Mã và tên
+Phe
+Lương
+Công
+Máu
+U001 Nghĩa Binh Thục
+Thục
+1
+1
+2
+U002 Cung Thủ Thục
+Thục
+2
+2
+3
+U003 Cận Vệ Thục
+Thục
+3
+2
+5
+U004 Bộ Binh Ngụy
+Ngụy
+1
+1
+2
+U005 Thiết Vệ Ngụy
+Ngụy
+2
+1
+4
+U006 Tinh Binh Ngụy
+Ngụy
+3
+4
+3
+U007 Đao Binh Ngô
+Ngô
+1
+2
+1
+U008 Cung Thủ Ngô
+Ngô
+2
+2
+3
+U009 Thủy Quân Ngô
+Ngô
+3
+3
+4
+U010 Dân Binh
+Chung
+1
+1
+2
+U011 Khiên Binh
+Chung
+2
+1
+4
+U012 Thương Binh
+Chung
+2
+3
+2
+U013 Kỵ Binh
+Chung
+4
+5
+4
+U014 Nỏ Thủ
+Chung
+3
+4
+3
+U015 Cận Vệ Trung Lập
+Chung
+4
+3
+6
+Phụ lục B. Toàn bộ mưu kế và bẫy
+Có 28 mưu kế và 24 bẫy. Thẻ mới dùng chung giới hạn bộ bài. Các tên và hiệu ứng là thiết kế của dự án; không khẳng định sao chép OMG 3Q. Mọi câu “phá bẫy đang úp” được hiểu là phá lá trong ô úp, kể cả mưu kế; không cần biết trước nội dung.
+28 mưu kế
+Thường
+Mã và tên
+Lương
+Hiệu ứng / điều kiện
+M001 Hỏa Công
+2
+Gây 3 sát thương cho một quân địch.
+M002 Quân Y
+2
+Hồi 4 máu cho quân hoặc thành mình đang thiếu máu.
+M003 Cổ Vũ
+1
+Thêm 2 công cho một quân mình đến cuối lượt hiện tại.
+M013 Loạn Tiễn
+2
+Chọn một quân địch: gây 2 sát thương, rồi gây 1 sát thương cho thành địch.
+M014 Kiên Thủ
+1
+Chọn một quân mình: tăng vĩnh viễn 2 máu tối đa và 2 máu hiện tại.
+M015 Chỉnh Đốn
+1
+Chọn một quân mình đang có ít nhất một hiệu ứng có thể xóa: Thanh tẩy quân đó.
+M016 Trinh Sát
+1
+Xem 3 lá trên cùng bộ bài mình và sắp lại thứ tự; có ít hơn 3 thì xem toàn bộ số còn lại. Không rút bài; không chơi được khi bộ bài trống.
+Hiếm
+Mã và tên
+Lương
+Hiệu ứng / điều kiện
+M004 Tiếp Vận
+2
+Rút lần lượt 2 lá.
+M006 Băng Phong
+2
+Đóng băng một quân địch đến hết lượt gần nhất của chủ quân đó.
+M007 Phá Kế
+3
+Câm lặng một quân địch.
+M008 Kim Thiền
+3
+Cấp một lớp Khiên cho quân mình chưa có Khiên; nếu đã có Khiên thì không tăng lớp.
+M009 Triệu Binh
+3
+Triệu hồi tối đa 2 Dân Binh 1/1 vào chỗ trống; cần ít nhất 1 ô trống.
+M010 Tháo Trừ
+2
+Lật và phá lá trong ô bài úp địch được đặt sớm nhất, kể cả bẫy hoặc mưu kế. Không xem trước để chọn.
+M012 Huyết Chiến
+2
+Cấp Hút máu cho một quân mình đến cuối lượt hiện tại.
+M017 Giải Ách
+2
+Chọn một quân mình: Thanh tẩy, rồi hồi 2 máu. Có thể chọn quân không có hiệu ứng bất lợi.
+M018 Độc Tiễn
+3
+Chọn một quân địch: gây 2 sát thương, nếu còn sống thì gắn Độc trong 2 lần cuối lượt chủ quân.
+M019 Đoạn Lương
+2
+Chọn một quân địch: giảm 2 công đến hết lượt gần nhất tiếp theo của đối thủ. Không làm mất tài nguyên của đối thủ.
+M020 Dương Đông Kích Tây
+3
+Chọn một quân địch: gây 2 sát thương; rồi chọn một quân mình khi chơi lá này, cấp Đột kích đến cuối lượt hiện tại. Đột kích không thêm lượt đánh và không cho quân vừa vào sân đánh thành.
+Sử thi
+Mã và tên
+Lương
+Hiệu ứng / điều kiện
+M005 Liên Hoàn Hỏa Kế
+6
+Gây 2 sát thương mọi quân địch, rồi Thiêu đốt các quân còn sống.
+M011 Toàn Quân Hồi Phục
+4
+Hồi 3 máu mọi quân mình và thành mình.
+M021 Thanh Phong Giải Nạn
+5
+Thanh tẩy mọi quân mình, rồi hồi mỗi quân 2 máu. Cần ít nhất một quân mình có trạng thái xóa được hoặc đang thiếu máu.
+M022 Phá Trận
+5
+Phá toàn bộ lá đang úp của đối thủ, rồi gây 1 sát thương cho mọi quân địch. Có thể chơi nếu có ít nhất một lá úp hoặc một quân địch; bẫy phản mưu kế vẫn có thể hủy lá này trước khi hiệu ứng phá bẫy diễn ra.
+M023 Khích Tướng
+4
+Chọn một quân mình: tăng 2 công đến cuối lượt hiện tại và cấp Khiên. Cấp Khiên khi đã có Khiên không tạo lớp thứ hai.
+M024 Tá Đao Sát Nhân
+5
+Chọn hai quân địch khác nhau: quân thứ nhất gây sát thương bằng công hiện tại của nó lên quân thứ hai. Đây là sát thương kỹ năng, không phải đòn đánh: không nhận phản sát thương, không Hút máu, không kích hoạt Sau đòn kết liễu.
+Huyền thoại
+Mã và tên
+Lương
+Hiệu ứng / điều kiện
+M025 Hỏa Thiêu Xích Bích
+8
+Gây 3 sát thương cho mọi quân địch, rồi gắn Thiêu đốt lên các quân còn sống trong 2 lần cuối lượt chủ quân. Cần ít nhất một quân địch.
+M026 Không Thành Kế
+6
+Đến đầu lượt tiếp theo của mình, thành mình không thể là mục tiêu đánh thường. Sau đó rút lần lượt 2 lá. Không ngăn sát thương từ kỹ năng hoặc mưu kế.
+M027 Thất Cầm Thất Thả
+7
+Chọn một quân địch: trả về tay chủ sở hữu; lá đó tăng 2 quân lương cho lần chơi tiếp theo, tối đa 10. Sau đó mình rút 1 lá. Nếu tay đối thủ đủ 8 lá, quân bị trả chuyển vào chồng bài bỏ, không tính chết; không áp dụng tăng chi phí.
+M028 Bát Trận Đồ
+8
+Đóng băng mọi quân địch đến hết lượt gần nhất tiếp theo của chủ quân; sau đó cấp Khiên cho mọi quân mình. Cần có ít nhất một quân địch hoặc một quân mình chưa có Khiên.
+24 bẫy
+Thường
+Mã và tên
+Lương
+Hiệu ứng / điều kiện
+B009 Chông Ngầm
+1
+Điều kiện: trước một quân địch đánh quân mình. Gây 1 sát thương cho quân tấn công; nếu nó chết thì hủy đòn đánh.
+B010 Bao Cát
+1
+Điều kiện: trước một quân địch đánh thành mình. Giảm 2 sát thương của riêng đòn đánh đó, thấp nhất 0.
+B011 Kho Lương Dự Phòng
+1
+Điều kiện: sau đòn đánh thường của địch gây sát thương thành mình và thành vẫn còn sống. Hồi 2 máu thành; không cứu thành đã về 0 máu.
+B012 Trạm Báo Động
+1
+Điều kiện: đối thủ vừa chơi quân từ tay và giải quyết xong Vào sân. Rút 1 lá; vẫn tuân theo giới hạn tay và sát thương mệt mỏi.
+Hiếm
+Mã và tên
+Lương
+Hiệu ứng / điều kiện
+B001 Phục Binh
+2
+Trước đòn đánh thành: gây 2 sát thương quân tấn công; quân chết thì hủy đòn.
+B002 Khiên Thành
+2
+Trước đòn đánh thành: giảm 3 sát thương đòn đó, thấp nhất 0.
+B003 Lưới Sắt
+2
+Trước giao chiến với quân mình: giảm 2 công quân tấn công trong riêng giao chiến này; xóa khi lệnh kết thúc kể cả bị hủy.
+B004 Hỏa Trận
+3
+Sau quân địch được chơi từ tay và xong Vào sân: gây 2 sát thương quân đó nếu còn sống.
+B006 Cứu Viện
+2
+Trước quân mình bị đánh: cấp Khiên cho quân phòng thủ chưa có Khiên.
+B007 Phản Công
+3
+Sau giao chiến mà quân phòng thủ mình và quân tấn công đều còn sống: gây 2 sát thương quân tấn công.
+B013 Độc Châm
+2
+Điều kiện: sau giao chiến mà quân địch tấn công vẫn sống. Gắn Độc lên quân đó trong 2 lần cuối lượt chủ quân.
+B014 Khói Lửa
+2
+Điều kiện: sau giao chiến mà quân địch tấn công vẫn sống. Gắn Thiêu đốt lên quân đó trong 2 lần cuối lượt chủ quân.
+B015 Túi Thuốc Giải
+2
+Điều kiện: sau toàn bộ mưu kế hoặc lệnh chơi quân từ tay của đối thủ, ít nhất một quân mình còn sống đang có Độc, Thiêu đốt, Đóng băng hoặc giảm công tạm thời. Thanh tẩy một quân có trạng thái đó, ưu tiên máu hiện tại thấp nhất.
+B016 Trận Kỳ
+3
+Điều kiện: trước một quân địch đánh thành mình, và sân mình có quân. Hủy riêng đòn đánh đó; cấp Hộ vệ cho quân mình có máu hiện tại cao nhất đến đầu lượt tiếp theo của mình.
+Sử thi
+Mã và tên
+Lương
+Hiệu ứng / điều kiện
+B005 Nghi Binh
+3
+Hủy toàn bộ hiệu ứng mưu kế địch vừa chơi; đối phương vẫn mất thẻ và quân lương.
+B008 Băng Tiễn
+3
+Trước quân mình bị đánh: Đóng băng quân tấn công và hủy riêng đòn đánh đó.
+B017 Lạc Thạch Trận
+4
+Điều kiện: đối thủ vừa chơi quân từ tay, giải quyết xong Vào sân và còn ít nhất 3 quân trên sân. Gây 2 sát thương cho mọi quân địch.
+B018 Cẩm Nang Hộ Mệnh
+4
+Điều kiện: trước một quân địch đánh quân mình đang có từ 3 máu trở xuống. Cấp Khiên và hồi 3 máu cho quân phòng thủ; đòn đánh vẫn tiếp tục.
+B019 Mai Phục Phá Kế
+4
+Điều kiện: trước khi một mưu kế địch có chọn ít nhất một quân mình làm mục tiêu giải quyết. Hủy toàn bộ mưu kế đó, rồi hồi 2 máu cho quân mình được chọn có máu thấp nhất. Không kích hoạt với mưu kế diện rộng không chọn mục tiêu.
+B020 Phản Gián
+4
+Điều kiện: đối thủ vừa chơi quân từ tay, xong Vào sân và quân đó còn sống với công hiện tại từ 4 trở lên. Giảm 3 công quân đó đến hết lượt hiện tại, rồi mình rút 1 lá.
+Huyền thoại
+Mã và tên
+Lương
+Hiệu ứng / điều kiện
+B021 Thập Diện Mai Phục
+6
+Điều kiện: trước một quân địch đánh thành mình, đối thủ có ít nhất 3 quân trên sân. Gây 3 sát thương cho mọi quân địch; nếu quân tấn công còn sống, Đóng băng nó đến hết lượt hiện tại. Hủy riêng đòn đánh đang diễn ra.
+B022 Di Hoa Tiếp Mộc
+5
+Điều kiện: trước khi đối thủ giải quyết một mưu kế chỉ chọn đúng một quân mình làm mục tiêu. Hủy toàn bộ mưu kế đó; gây 4 sát thương cho quân địch có công cao nhất nếu có. Không sao chép hay chuyển hướng hiệu ứng gốc.
+B023 Cửu Chuyển Hồi Sinh
+6
+Điều kiện: sau một giao chiến do đối thủ chủ động mà ít nhất một quân mình chết. Chọn quân mình có chi phí gốc cao nhất vừa chết trong giao chiến đó, đưa lá tương ứng từ chồng bài bỏ về tay với chi phí gốc, rồi hồi 3 máu thành mình. Không triệu hồi lại trên sân; nếu tay đủ 8 lá, quân giữ nguyên trong chồng bài bỏ nhưng vẫn hồi thành. Quân triệu hồi không có lá gốc không đủ điều kiện; hiệu ứng Tử trận đã xảy ra không bị đảo ngược.
+B024 Thiên La Địa Võng
+6
+Điều kiện: sau lệnh chơi quân từ tay của đối thủ, xong Vào sân và đối thủ còn ít nhất 3 quân trên sân. Gây 1 sát thương mọi quân địch, rồi Đóng băng những quân còn sống đến hết lượt hiện tại. Không ngăn Vào sân đã xảy ra.
+Chi tiết chung: hồi không vượt máu tối đa; trả quân về tay khi tay đầy thì quân vào chồng bỏ, không Tử trận; sát thương diện rộng đồng thời trong từng bước; không có mục tiêu hợp lệ thì bỏ bước đó. Thẻ yêu cầu chọn mục tiêu không được chơi khi không có mục tiêu hợp lệ. Tăng phí cho lần chơi sau tối đa 10, không cộng nhiều lần cùng loại.
+Cửu Chuyển Hồi Sinh lấy lá vừa chết về tay, không triệu hồi ngay và không đảo ngược Tử trận; quân token không có lá gốc không đủ điều kiện. Phá Trận và Di Hoa Tiếp Mộc không chuyển hướng hay sao chép hiệu ứng gốc ngoài điều ghi trên thẻ.
+Phụ lục C. Duyên phận, nguồn và lưu ý chuyển dữ liệu
+C.1. Duyên phận là phần đề xuất
+Đề xuất đủ 2–3 tướng sống cùng sân thì có thưởng, tối đa 2 duyên hoạt động. Chết, thu hồi, trả về tay hoặc Câm lặng thành viên thì mất điều kiện. Không tính tướng trong tay/bộ/chồng bỏ. Cơ chế chọn duyên khi có hơn hai bộ đủ điều kiện cần hoàn thiện trước code; chưa đưa vào tiêu chí bắt buộc của bản lõi.
+Duyên
+Thành viên
+Thưởng thử nghiệm
+Đào Viên
+Lưu Bị, Quan Vũ, Trương Phi
+Quan Vũ/Trương Phi +1 Công; cuối lượt hồi 1 cho thành viên thiếu nhiều máu nhất.
+Ngọa Long – Phượng Sồ
+Gia Cát Lượng, Bàng Thống
+Cuối lượt hồi 1 cho mỗi thành viên.
+Song Thương
+Triệu Vân, Mã Siêu
+Mỗi người +1 Công.
+Chủ Công – Quân Sư
+Tào Tháo, Tuân Úc
+Cuối lượt hồi 1 máu thành.
+Hổ Vệ
+Điển Vi, Hứa Chử
+Mỗi người +1 Công.
+Hạ Hầu
+Hạ Hầu Đôn, Hạ Hầu Uyên
+Mỗi người +1 Công.
+Quỷ Tài – Quỷ Mưu
+Quách Gia, Tư Mã Ý
+Cuối lượt hồi 1 cho mỗi thành viên.
+Giang Đông Song Bích
+Tôn Sách, Chu Du
+Mỗi người +1 Công.
+Đại Đô Đốc
+Chu Du, Lục Tốn
+Mỗi người +1 Công.
+Tôn Gia
+Tôn Quyền, Tôn Sách, Tôn Thượng Hương
+Mỗi người +1 Công.
+Nhị Kiều
+Đại Kiều, Tiểu Kiều
+Cuối lượt hồi 1 cho đồng minh thiếu nhiều máu nhất.
+Loạn Thế Giai Nhân
+Lữ Bố, Điêu Thuyền
+Lữ Bố +1 Công; cuối lượt hồi 1 cho Lữ Bố.
+Thái Bình Đạo
+Trương Giác, Trương Bảo, Trương Lương
+Mỗi người +1 Công.
+Thần Y
+Hoa Đà, Trương Trọng Cảnh
+Cuối lượt hồi 1 cho mỗi thành viên.
+Long Hổ
+Quan Vũ, Trương Liêu
+Mỗi người +1 Công.
+Đã bỏ cặp Hoàng Trung–Nghiêm Nhan khỏi danh sách triển khai vì Nghiêm Nhan chưa có trong catalog 106 tướng. Không tự thêm tên ngoài dữ liệu rồi coi là đã có thẻ. Duyên hồi phục phải cân bằng lại với Trị liệu; Công từ duyên tăng lượng chữa nhưng không tăng sát thương Vào sân cố định.
+C.2. Nguồn tham khảo
+Checklist_BTL_LTHDT_v2.pdf, trang 1: nguồn yêu cầu học phần, do người dùng cung cấp. Các luật và chỉ số game trong tài liệu do nhóm tự thiết kế, không phải yêu cầu giảng viên.
+VNG — danh mục tướng OMG 3Q
+VNG — dữ liệu tướng cơ sở, tư chất dùng để quy đổi bậc
+VNG — chủ đề kỹ năng Triệu Vân, Trương Liêu, Chu Du, Lữ Bố
+OMG3Q Hub — nguồn bổ sung tên, cần kiểm tra lại các tên tạm
+Nguồn OMG giải thích cảm hứng tên/vai trò/bậc, không chứng minh cân bằng số liệu game này. Không dùng mô tả trên để tuyên bố trọn bộ kỹ năng hiện hành của OMG đã được xác minh.
+C.3. Những phần phải đồng bộ khi bắt đầu code
+JSON v2.3 và năm deck mẫu cũ chưa tự đổi thành 30 lá; không nhập thẳng làm dữ liệu chính thức. B cập nhật schema, 32 thẻ mở rộng và năm bộ mẫu; A kiểm tra handler.
+Thêm role Combat/Healer, nguồn cấp Khiên, shieldStacks, loại lá úp và thời điểm thanh toán; sửa Hoa Đà/Đại Kiều theo mục 2.4.
+Sửa mọi text phá bẫy úp thành phá lá úp; bỏ luật bẫy chỉ có ô riêng nếu còn trong bản cũ; dùng hai ô chung.
+Tài liệu này thay phần luật xung đột trong các bản trước; phần được ghi đề xuất vẫn chưa phải cam kết người dùng đã chấp thuận từng con số.
+Trước nộp, cập nhật toàn bộ tên lớp/hàm/UML/test theo code thực, điền minh chứng thật; không báo đạt checklist chỉ dựa trên tài liệu thiết kế.
