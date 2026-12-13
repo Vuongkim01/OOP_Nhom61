@@ -1,0 +1,220 @@
+using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
+
+namespace TamQuoc.Core
+{
+    /// <summary>Catalog v3.0 transcribed from the supplied design. Templates are shared, never mutated by battles.</summary>
+    public sealed class CardCatalog
+    {
+        public const string Version = "3.0";
+        private readonly Dictionary<string, CardDefinition> _byId;
+        public IReadOnlyList<CardDefinition> Cards { get; }
+        public CardCatalog(IEnumerable<CardDefinition> cards)
+        {
+            if (cards == null) throw new ArgumentNullException(nameof(cards));
+            var snapshot = cards.ToArray();
+            if (snapshot.Any(c => c == null)) throw new ArgumentException("Catalog có thẻ rỗng.", nameof(cards));
+            _byId = new Dictionary<string, CardDefinition>(StringComparer.Ordinal);
+            foreach (var card in snapshot)
+            {
+                var validation = card.Validate();
+                if (!validation.IsValid) throw new ArgumentException(card.Id + ": " + validation.Message, nameof(cards));
+                if (_byId.ContainsKey(card.Id)) throw new ArgumentException("Trùng mã thẻ " + card.Id, nameof(cards));
+                _byId.Add(card.Id, card);
+            }
+            Cards = new ReadOnlyCollection<CardDefinition>(snapshot);
+        }
+        public CardDefinition this[string id] { get { return _byId[id]; } }
+        public bool TryGet(string id, out CardDefinition card)
+        {
+            card = null;
+            return id != null && _byId.TryGetValue(id, out card);
+        }
+
+        public static CardCatalog CreateDefault()
+        {
+            return new CardCatalog(new CardDefinition[]
+            {
+                new UnitDefinition("H001", "H001", "Triệu Vân", "Đột kích. Vào sân: gây 2 sát thương quân địch có công cao nhất. Sau đòn chủ động hạ quân địch, nếu còn sống, hồi 2 máu bản thân.", Faction.Shu, Rarity.Legendary, 7, 6, 5, UnitRole.Combat, new [] { "rush" }, new [] { new EffectSpec("enter","damage","enemy_highest_attack",2,0), new EffectSpec("kill","heal","self",2,0) }),
+                new UnitDefinition("H002", "H002", "Gia Cát Lượng", "Vào sân: cấp Khiên cho mọi quân mình, rồi Đóng băng quân địch có công cao nhất.", Faction.Shu, Rarity.Legendary, 7, 3, 6, UnitRole.Combat, null, new [] { new EffectSpec("enter","shield","ally_all",1,0), new EffectSpec("enter","freeze","enemy_highest_attack",1,1) }),
+                new UnitDefinition("H003", "H003", "Khương Duy", "Hộ vệ. Khiên.", Faction.Shu, Rarity.Epic, 5, 2, 6, UnitRole.Combat, new [] { "guard", "shield" }, null),
+                new UnitDefinition("H004", "H004", "Lưu Bị", "Vào sân: hồi 3 máu mọi quân mình và 3 máu thành mình, rồi cấp Khiên cho quân mình có máu thấp nhất.", Faction.Shu, Rarity.Legendary, 7, 3, 6, UnitRole.Combat, null, new [] { new EffectSpec("enter","heal","ally_all",3,0), new EffectSpec("enter","heal","own_fortress",3,0), new EffectSpec("enter","shield","ally_lowest_health",1,0) }),
+                new UnitDefinition("H005", "H005", "Quan Vũ", "Khiên. Vào sân: gây 5 sát thương cho quân địch có công cao nhất.", Faction.Shu, Rarity.Legendary, 8, 6, 6, UnitRole.Combat, new [] { "shield" }, new [] { new EffectSpec("enter","damage","enemy_highest_attack",5,0) }),
+                new UnitDefinition("H006", "H006", "Bàng Thống", "Vào sân: rút 1 lá. Tử trận: rút 1 lá.", Faction.Shu, Rarity.Epic, 5, 2, 4, UnitRole.Combat, null, new [] { new EffectSpec("enter","draw","own_deck",1,0), new EffectSpec("death","draw","own_deck",1,0) }),
+                new UnitDefinition("H007", "H007", "Mã Siêu", "Đột kích. Khiên.", Faction.Shu, Rarity.Epic, 6, 5, 4, UnitRole.Combat, new [] { "rush", "shield" }, null),
+                new UnitDefinition("H008", "H008", "Trương Phi", "Hộ vệ. Vào sân: gây 1 sát thương cho mọi quân địch.", Faction.Shu, Rarity.Epic, 6, 3, 6, UnitRole.Combat, new [] { "guard" }, new [] { new EffectSpec("enter","damage","enemy_all",1,0) }),
+                new UnitDefinition("H009", "H009", "Phí Y", "Vào sân: hồi 2 máu cho quân mình có máu thấp nhất.", Faction.Shu, Rarity.Rare, 3, 2, 3, UnitRole.Combat, null, new [] { new EffectSpec("enter","heal","ally_lowest_health",2,0) }),
+                new UnitDefinition("H010", "H010", "Mã Tắc", "Vào sân: Câm lặng quân địch có công cao nhất.", Faction.Shu, Rarity.Rare, 4, 2, 4, UnitRole.Combat, null, new [] { new EffectSpec("enter","silence","enemy_highest_attack",0,0) }),
+                new UnitDefinition("H011", "H011", "Mã Lương", "Vào sân: hồi 2 máu cho quân mình có máu thấp nhất.", Faction.Shu, Rarity.Rare, 3, 2, 3, UnitRole.Combat, null, new [] { new EffectSpec("enter","heal","ally_lowest_health",2,0) }),
+                new UnitDefinition("H012", "H012", "Chúc Dung", "Đột kích.", Faction.Shu, Rarity.Rare, 3, 2, 3, UnitRole.Combat, new [] { "rush" }, null),
+                new UnitDefinition("H013", "H013", "Mạnh Hoạch", "Hộ vệ.", Faction.Shu, Rarity.Rare, 4, 2, 5, UnitRole.Combat, new [] { "guard" }, null),
+                new UnitDefinition("H014", "H014", "Từ Thứ", "Vào sân: rút 1 lá.", Faction.Shu, Rarity.Rare, 3, 2, 3, UnitRole.Combat, null, new [] { new EffectSpec("enter","draw","own_deck",1,0) }),
+                new UnitDefinition("H015", "H015", "Pháp Chính", "Vào sân: hồi 2 máu cho quân mình có máu thấp nhất.", Faction.Shu, Rarity.Rare, 3, 2, 3, UnitRole.Combat, null, new [] { new EffectSpec("enter","heal","ally_lowest_health",2,0) }),
+                new UnitDefinition("H016", "H016", "Ngụy Diên", "Hút máu.", Faction.Shu, Rarity.Rare, 4, 3, 4, UnitRole.Combat, new [] { "lifesteal" }, null),
+                new UnitDefinition("H017", "H017", "Hoàng Trung", "Vào sân: gây 2 sát thương cho quân địch có máu thấp nhất.", Faction.Shu, Rarity.Rare, 3, 2, 2, UnitRole.Combat, null, new [] { new EffectSpec("enter","damage","enemy_lowest_health",2,0) }),
+                new UnitDefinition("H018", "H018", "Hoàng Nguyệt Anh", "Không kỹ năng.", Faction.Shu, Rarity.Common, 2, 2, 3, UnitRole.Combat, null, null),
+                new UnitDefinition("H019", "H019", "Chu Thương", "Không kỹ năng.", Faction.Shu, Rarity.Common, 3, 2, 4, UnitRole.Combat, null, null),
+                new UnitDefinition("H020", "H020", "Liêu Hóa", "Không kỹ năng.", Faction.Shu, Rarity.Common, 3, 2, 4, UnitRole.Combat, null, null),
+                new UnitDefinition("H021", "H021", "Quan Ngân Bình", "Không kỹ năng.", Faction.Shu, Rarity.Common, 3, 3, 3, UnitRole.Combat, null, null),
+                new UnitDefinition("H022", "H022", "Mi Phu Nhân", "Không kỹ năng.", Faction.Shu, Rarity.Common, 2, 2, 3, UnitRole.Combat, null, null),
+                new UnitDefinition("H023", "H023", "Quan Bình", "Không kỹ năng.", Faction.Shu, Rarity.Common, 3, 2, 4, UnitRole.Combat, null, null),
+                new UnitDefinition("H024", "H024", "Trương Tinh Thải", "Không kỹ năng.", Faction.Shu, Rarity.Common, 3, 2, 4, UnitRole.Combat, null, null),
+                new UnitDefinition("H025", "H025", "Quan Hưng [Tạm]", "Không kỹ năng.", Faction.Shu, Rarity.Common, 3, 3, 3, UnitRole.Combat, null, null),
+                new UnitDefinition("H026", "H026", "Quan Sách [Tạm]", "Không kỹ năng.", Faction.Shu, Rarity.Common, 3, 3, 3, UnitRole.Combat, null, null),
+                new UnitDefinition("H027", "H027", "Hoàng Thừa Ngạn [Tạm]", "Không kỹ năng.", Faction.Shu, Rarity.Common, 2, 2, 3, UnitRole.Combat, null, null),
+                new UnitDefinition("H028", "H028", "Lý Nghiêm [Tạm]", "Không kỹ năng.", Faction.Shu, Rarity.Common, 3, 2, 4, UnitRole.Combat, null, null),
+                new UnitDefinition("H029", "H029", "Tào Tháo", "Vào sân: gây 1 sát thương mọi quân địch; quân mình nhận +1 công đến cuối lượt hiện tại; rút 1 lá.", Faction.Wei, Rarity.Legendary, 7, 4, 6, UnitRole.Combat, null, new [] { new EffectSpec("enter","damage","enemy_all",1,0), new EffectSpec("enter","buff","ally_all",1,1), new EffectSpec("enter","draw","own_deck",1,0) }),
+                new UnitDefinition("H030", "H030", "Hạ Hầu Đôn", "Hút máu. Hộ vệ.", Faction.Wei, Rarity.Epic, 5, 3, 5, UnitRole.Combat, new [] { "guard", "lifesteal" }, null),
+                new UnitDefinition("H031", "H031", "Quách Gia", "Tử trận: rút 2 lá.", Faction.Wei, Rarity.Epic, 5, 2, 5, UnitRole.Combat, null, new [] { new EffectSpec("death","draw","own_deck",2,0) }),
+                new UnitDefinition("H032", "H032", "Hứa Chử", "Hộ vệ. Khiên.", Faction.Wei, Rarity.Epic, 6, 3, 7, UnitRole.Combat, new [] { "guard", "shield" }, null),
+                new UnitDefinition("H033", "H033", "Điển Vi", "Hộ vệ. Vào sân: gây 2 sát thương cho quân địch có công cao nhất.", Faction.Wei, Rarity.Epic, 5, 3, 5, UnitRole.Combat, new [] { "guard" }, new [] { new EffectSpec("enter","damage","enemy_highest_attack",2,0) }),
+                new UnitDefinition("H034", "H034", "Tư Mã Ý", "Vào sân: gây 2 sát thương mọi quân địch, rồi Câm lặng quân địch có công cao nhất còn sống.", Faction.Wei, Rarity.Legendary, 7, 4, 6, UnitRole.Combat, null, new [] { new EffectSpec("enter","damage","enemy_all",2,0), new EffectSpec("enter","silence","enemy_highest_attack",0,0) }),
+                new UnitDefinition("H035", "H035", "Tuân Úc", "Vào sân: rút 1 lá, rồi cấp Khiên cho quân mình có máu thấp nhất.", Faction.Wei, Rarity.Epic, 5, 2, 4, UnitRole.Combat, null, new [] { new EffectSpec("enter","draw","own_deck",1,0), new EffectSpec("enter","shield","ally_lowest_health",1,0) }),
+                new UnitDefinition("H036", "H036", "Trương Liêu", "Đột kích. Hút máu. Vào sân: gây 1 sát thương cho quân địch có công cao nhất.", Faction.Wei, Rarity.Legendary, 7, 5, 6, UnitRole.Combat, new [] { "rush", "lifesteal" }, new [] { new EffectSpec("enter","damage","enemy_highest_attack",1,0) }),
+                new UnitDefinition("H037", "H037", "Trương Cáp", "Đột kích.", Faction.Wei, Rarity.Rare, 3, 2, 3, UnitRole.Combat, new [] { "rush" }, null),
+                new UnitDefinition("H038", "H038", "Thái Văn Cơ", "Vào sân: hồi 2 máu cho quân mình có máu thấp nhất.", Faction.Wei, Rarity.Rare, 3, 2, 3, UnitRole.Combat, null, new [] { new EffectSpec("enter","heal","ally_lowest_health",2,0) }),
+                new UnitDefinition("H039", "H039", "Chân Cơ", "Vào sân: gây 2 sát thương cho quân địch có máu thấp nhất.", Faction.Wei, Rarity.Rare, 3, 2, 2, UnitRole.Combat, null, new [] { new EffectSpec("enter","damage","enemy_lowest_health",2,0) }),
+                new UnitDefinition("H040", "H040", "Vu Cấm", "Hộ vệ.", Faction.Wei, Rarity.Rare, 4, 2, 5, UnitRole.Combat, new [] { "guard" }, null),
+                new UnitDefinition("H041", "H041", "Lạc Tiến", "Đột kích.", Faction.Wei, Rarity.Rare, 3, 2, 3, UnitRole.Combat, new [] { "rush" }, null),
+                new UnitDefinition("H042", "H042", "Tuân Du", "Vào sân: rút 1 lá.", Faction.Wei, Rarity.Rare, 3, 2, 3, UnitRole.Combat, null, new [] { new EffectSpec("enter","draw","own_deck",1,0) }),
+                new UnitDefinition("H043", "H043", "Hạ Hầu Uyên", "Đột kích.", Faction.Wei, Rarity.Rare, 3, 2, 3, UnitRole.Combat, new [] { "rush" }, null),
+                new UnitDefinition("H044", "H044", "Từ Hoảng", "Hộ vệ.", Faction.Wei, Rarity.Rare, 4, 2, 5, UnitRole.Combat, new [] { "guard" }, null),
+                new UnitDefinition("H045", "H045", "Tào Nhân", "Khiên.", Faction.Wei, Rarity.Rare, 3, 2, 3, UnitRole.Combat, new [] { "shield" }, null),
+                new UnitDefinition("H046", "H046", "Trương Xuân Hoa", "Không kỹ năng.", Faction.Wei, Rarity.Common, 3, 3, 3, UnitRole.Combat, null, null),
+                new UnitDefinition("H047", "H047", "Văn Sính", "Không kỹ năng.", Faction.Wei, Rarity.Common, 3, 2, 4, UnitRole.Combat, null, null),
+                new UnitDefinition("H048", "H048", "Tư Mã Chiêu", "Không kỹ năng.", Faction.Wei, Rarity.Common, 3, 3, 3, UnitRole.Combat, null, null),
+                new UnitDefinition("H049", "H049", "Dương Tu", "Không kỹ năng.", Faction.Wei, Rarity.Common, 2, 2, 3, UnitRole.Combat, null, null),
+                new UnitDefinition("H050", "H050", "Biện Ngọc Nhi", "Không kỹ năng.", Faction.Wei, Rarity.Common, 2, 2, 3, UnitRole.Combat, null, null),
+                new UnitDefinition("H051", "H051", "Tào Thực", "Không kỹ năng.", Faction.Wei, Rarity.Common, 2, 2, 3, UnitRole.Combat, null, null),
+                new UnitDefinition("H052", "H052", "Bàng Đức", "Hộ vệ. Khiên. Tử trận: gây 3 sát thương cho quân địch có công cao nhất.", Faction.Wei, Rarity.Legendary, 7, 4, 7, UnitRole.Combat, new [] { "guard", "shield" }, new [] { new EffectSpec("death","damage","enemy_highest_attack",3,0) }),
+                new UnitDefinition("H053", "H053", "Chu Du", "Vào sân: gây 2 sát thương mọi quân địch, rồi Thiêu đốt các quân còn sống trong hai lần cuối lượt chủ.", Faction.Wu, Rarity.Legendary, 8, 4, 5, UnitRole.Combat, null, new [] { new EffectSpec("enter","damage","enemy_all",2,0), new EffectSpec("enter","burn","enemy_all",1,2) }),
+                new UnitDefinition("H054", "H054", "Tôn Sách", "Đột kích. Khiên. Vào sân: gây 2 sát thương cho quân địch có công cao nhất.", Faction.Wu, Rarity.Legendary, 7, 5, 5, UnitRole.Combat, new [] { "rush", "shield" }, new [] { new EffectSpec("enter","damage","enemy_highest_attack",2,0) }),
+                new UnitDefinition("H055", "H055", "Văn Ương", "Đột kích. Vào sân: gây 2 sát thương cho quân địch có máu thấp nhất.", Faction.Wu, Rarity.Epic, 5, 3, 4, UnitRole.Combat, new [] { "rush" }, new [] { new EffectSpec("enter","damage","enemy_lowest_health",2,0) }),
+                new UnitDefinition("H056", "H056", "Lục Tốn", "Vào sân: Thiêu đốt mọi quân địch trong hai lần cuối lượt chủ, rồi Câm lặng quân địch có công cao nhất.", Faction.Wu, Rarity.Legendary, 7, 3, 6, UnitRole.Combat, null, new [] { new EffectSpec("enter","burn","enemy_all",1,2), new EffectSpec("enter","silence","enemy_highest_attack",0,0) }),
+                new UnitDefinition("H057", "H057", "Thái Sử Từ", "Đột kích. Vào sân: gây 2 sát thương cho quân địch có máu thấp nhất.", Faction.Wu, Rarity.Epic, 5, 3, 4, UnitRole.Combat, new [] { "rush" }, new [] { new EffectSpec("enter","damage","enemy_lowest_health",2,0) }),
+                new UnitDefinition("H058", "H058", "Cam Ninh", "Đột kích. Vào sân: lật và phá lá úp địch được đặt sớm nhất.", Faction.Wu, Rarity.Epic, 5, 4, 4, UnitRole.Combat, new [] { "rush" }, new [] { new EffectSpec("enter","destroy_hidden","enemy_hidden",1,0) }),
+                new UnitDefinition("H059", "H059", "Lữ Mông", "Vào sân: Câm lặng quân địch có công cao nhất, rồi gây 2 sát thương cho quân địch có công cao nhất lúc giải quyết sát thương.", Faction.Wu, Rarity.Epic, 5, 3, 4, UnitRole.Combat, null, new [] { new EffectSpec("enter","silence","enemy_highest_attack",0,0), new EffectSpec("enter","damage","enemy_highest_attack",2,0) }),
+                new UnitDefinition("H060", "H060", "Tôn Quyền", "Vào sân: mọi quân mình nhận +1 công đến cuối lượt hiện tại; cấp Khiên cho quân mình có máu thấp nhất.", Faction.Wu, Rarity.Legendary, 7, 5, 6, UnitRole.Combat, null, new [] { new EffectSpec("enter","buff","ally_all",1,1), new EffectSpec("enter","shield","ally_lowest_health",1,0) }),
+                new UnitDefinition("H061", "H061", "Cố Ung", "Vào sân: rút 1 lá.", Faction.Wu, Rarity.Rare, 3, 2, 3, UnitRole.Combat, null, new [] { new EffectSpec("enter","draw","own_deck",1,0) }),
+                new UnitDefinition("H062", "H062", "Tôn Thượng Hương", "Đột kích.", Faction.Wu, Rarity.Rare, 3, 2, 3, UnitRole.Combat, new [] { "rush" }, null),
+                new UnitDefinition("H063", "H063", "Đại Kiều", "Trị liệu: thay đánh thường, mỗi lượt chữa một đồng minh khác bằng Công hiện tại.", Faction.Wu, Rarity.Rare, 3, 2, 3, UnitRole.Healer, null, null),
+                new UnitDefinition("H064", "H064", "Tiểu Kiều", "Vào sân: hồi 2 máu cho quân mình có máu thấp nhất.", Faction.Wu, Rarity.Rare, 3, 2, 3, UnitRole.Combat, null, new [] { new EffectSpec("enter","heal","ally_lowest_health",2,0) }),
+                new UnitDefinition("H065", "H065", "Tôn Kiên", "Đột kích.", Faction.Wu, Rarity.Rare, 3, 2, 3, UnitRole.Combat, new [] { "rush" }, null),
+                new UnitDefinition("H066", "H066", "Lỗ Túc", "Vào sân: rút 1 lá.", Faction.Wu, Rarity.Rare, 3, 2, 3, UnitRole.Combat, null, new [] { new EffectSpec("enter","draw","own_deck",1,0) }),
+                new UnitDefinition("H067", "H067", "Hoàng Cái", "Hộ vệ.", Faction.Wu, Rarity.Rare, 4, 2, 5, UnitRole.Combat, new [] { "guard" }, null),
+                new UnitDefinition("H068", "H068", "Chu Thái", "Hộ vệ.", Faction.Wu, Rarity.Rare, 4, 2, 5, UnitRole.Combat, new [] { "guard" }, null),
+                new UnitDefinition("H069", "H069", "Từ Thịnh", "Hộ vệ.", Faction.Wu, Rarity.Rare, 4, 2, 5, UnitRole.Combat, new [] { "guard" }, null),
+                new UnitDefinition("H070", "H070", "Phan Chương", "Không kỹ năng.", Faction.Wu, Rarity.Common, 3, 3, 3, UnitRole.Combat, null, null),
+                new UnitDefinition("H071", "H071", "Gia Cát Khác", "Không kỹ năng.", Faction.Wu, Rarity.Common, 2, 2, 3, UnitRole.Combat, null, null),
+                new UnitDefinition("H072", "H072", "Lăng Thống", "Không kỹ năng.", Faction.Wu, Rarity.Common, 3, 3, 3, UnitRole.Combat, null, null),
+                new UnitDefinition("H073", "H073", "Gia Cát Cẩn", "Không kỹ năng.", Faction.Wu, Rarity.Common, 2, 2, 3, UnitRole.Combat, null, null),
+                new UnitDefinition("H074", "H074", "Bộ Luyện Sư", "Không kỹ năng.", Faction.Wu, Rarity.Common, 2, 2, 3, UnitRole.Combat, null, null),
+                new UnitDefinition("H075", "H075", "Đinh Phụng", "Không kỹ năng.", Faction.Wu, Rarity.Common, 3, 3, 3, UnitRole.Combat, null, null),
+                new UnitDefinition("H076", "H076", "Chu Hoàn", "Không kỹ năng.", Faction.Wu, Rarity.Common, 3, 2, 4, UnitRole.Combat, null, null),
+                new UnitDefinition("H077", "H077", "Lữ Bố", "Vào sân: gây 2 sát thương mọi quân địch, rồi Đóng băng quân địch có công cao nhất còn sống.", Faction.Neutral, Rarity.Legendary, 8, 6, 7, UnitRole.Combat, null, new [] { new EffectSpec("enter","damage","enemy_all",2,0), new EffectSpec("enter","freeze","enemy_highest_attack",1,1) }),
+                new UnitDefinition("H078", "H078", "Tả Từ", "Vào sân: Trúng độc mọi quân địch trong hai lần cuối lượt chủ; hồi 2 máu cho mọi quân mình.", Faction.Neutral, Rarity.Legendary, 7, 3, 6, UnitRole.Combat, null, new [] { new EffectSpec("enter","poison","enemy_all",1,2), new EffectSpec("enter","heal","ally_all",2,0) }),
+                new UnitDefinition("H079", "H079", "Lô Trực", "Vào sân: mọi quân mình nhận +1 công đến cuối lượt hiện tại; rút 1 lá.", Faction.Neutral, Rarity.Epic, 5, 2, 5, UnitRole.Combat, null, new [] { new EffectSpec("enter","buff","ally_all",1,1), new EffectSpec("enter","draw","own_deck",1,0) }),
+                new UnitDefinition("H080", "H080", "Đổng Trác", "Hút máu. Hộ vệ.", Faction.Neutral, Rarity.Epic, 5, 3, 5, UnitRole.Combat, new [] { "guard", "lifesteal" }, null),
+                new UnitDefinition("H081", "H081", "Giả Hủ", "Vào sân: Trúng độc mọi quân địch (1 sát thương ở hai lần cuối lượt chủ).", Faction.Neutral, Rarity.Epic, 6, 2, 6, UnitRole.Combat, null, new [] { new EffectSpec("enter","poison","enemy_all",1,2) }),
+                new UnitDefinition("H082", "H082", "Điêu Thuyền", "Vào sân: Đóng băng quân địch có công cao nhất, rồi rút 1 lá.", Faction.Neutral, Rarity.Epic, 5, 2, 4, UnitRole.Combat, null, new [] { new EffectSpec("enter","freeze","enemy_highest_attack",1,1), new EffectSpec("enter","draw","own_deck",1,0) }),
+                new UnitDefinition("H083", "H083", "Nam Hoa", "Vào sân: Trúng độc mọi quân địch (1 sát thương ở hai lần cuối lượt chủ).", Faction.Neutral, Rarity.Epic, 6, 2, 6, UnitRole.Combat, null, new [] { new EffectSpec("enter","poison","enemy_all",1,2) }),
+                new UnitDefinition("H084", "H084", "Vu Cát", "Vào sân: Đóng băng quân địch có công cao nhất, rồi rút 1 lá.", Faction.Neutral, Rarity.Epic, 5, 2, 4, UnitRole.Combat, null, new [] { new EffectSpec("enter","freeze","enemy_highest_attack",1,1), new EffectSpec("enter","draw","own_deck",1,0) }),
+                new UnitDefinition("H085", "H085", "Công Tôn Toản", "Đột kích.", Faction.Neutral, Rarity.Rare, 3, 2, 3, UnitRole.Combat, new [] { "rush" }, null),
+                new UnitDefinition("H086", "H086", "Cao Thuận", "Hộ vệ.", Faction.Neutral, Rarity.Rare, 4, 2, 5, UnitRole.Combat, new [] { "guard" }, null),
+                new UnitDefinition("H087", "H087", "Viên Thiệu", "Vào sân: gây 2 sát thương cho quân địch có máu thấp nhất.", Faction.Neutral, Rarity.Rare, 3, 2, 2, UnitRole.Combat, null, new [] { new EffectSpec("enter","damage","enemy_lowest_health",2,0) }),
+                new UnitDefinition("H088", "H088", "Trương Giác", "Tử trận: gây 2 sát thương cho quân địch có máu thấp nhất.", Faction.Neutral, Rarity.Rare, 3, 2, 3, UnitRole.Combat, null, new [] { new EffectSpec("death","damage","enemy_lowest_health",2,0) }),
+                new UnitDefinition("H089", "H089", "Trần Đăng", "Vào sân: rút 1 lá.", Faction.Neutral, Rarity.Rare, 3, 2, 3, UnitRole.Combat, null, new [] { new EffectSpec("enter","draw","own_deck",1,0) }),
+                new UnitDefinition("H090", "H090", "Trần Cung", "Vào sân: rút 1 lá.", Faction.Neutral, Rarity.Rare, 3, 2, 3, UnitRole.Combat, null, new [] { new EffectSpec("enter","draw","own_deck",1,0) }),
+                new UnitDefinition("H091", "H091", "Nhan Lương", "Đột kích.", Faction.Neutral, Rarity.Rare, 3, 2, 3, UnitRole.Combat, new [] { "rush" }, null),
+                new UnitDefinition("H092", "H092", "Văn Xú", "Đột kích.", Faction.Neutral, Rarity.Rare, 3, 2, 3, UnitRole.Combat, new [] { "rush" }, null),
+                new UnitDefinition("H093", "H093", "Hoa Đà", "Trị liệu: thay đánh thường, mỗi lượt chữa một đồng minh khác bằng Công hiện tại.", Faction.Neutral, Rarity.Rare, 3, 2, 3, UnitRole.Healer, null, null),
+                new UnitDefinition("H094", "H094", "Hoa Hùng", "Không kỹ năng.", Faction.Neutral, Rarity.Common, 3, 3, 3, UnitRole.Combat, null, null),
+                new UnitDefinition("H095", "H095", "Trương Bảo", "Không kỹ năng.", Faction.Neutral, Rarity.Common, 3, 3, 3, UnitRole.Combat, null, null),
+                new UnitDefinition("H096", "H096", "Trương Tú", "Không kỹ năng.", Faction.Neutral, Rarity.Common, 3, 3, 3, UnitRole.Combat, null, null),
+                new UnitDefinition("H097", "H097", "Lý Nho", "Không kỹ năng.", Faction.Neutral, Rarity.Common, 2, 2, 3, UnitRole.Combat, null, null),
+                new UnitDefinition("H098", "H098", "Viên Thuật", "Không kỹ năng.", Faction.Neutral, Rarity.Common, 3, 3, 3, UnitRole.Combat, null, null),
+                new UnitDefinition("H099", "H099", "Lưu Biểu", "Không kỹ năng.", Faction.Neutral, Rarity.Common, 3, 2, 4, UnitRole.Combat, null, null),
+                new UnitDefinition("H100", "H100", "Tân Hiến Anh", "Không kỹ năng.", Faction.Neutral, Rarity.Common, 2, 2, 3, UnitRole.Combat, null, null),
+                new UnitDefinition("H101", "H101", "Thủy Kính", "Vào sân: rút 2 lá rồi cấp Khiên cho mọi quân mình.", Faction.Neutral, Rarity.Legendary, 8, 2, 6, UnitRole.Combat, null, new [] { new EffectSpec("enter","draw","own_deck",2,0), new EffectSpec("enter","shield","ally_all",1,0) }),
+                new UnitDefinition("H102", "H102", "Lữ Linh Khởi", "Đột kích. Hút máu. Vào sân: gây 2 sát thương cho quân địch có công cao nhất.", Faction.Neutral, Rarity.Legendary, 8, 6, 6, UnitRole.Combat, new [] { "rush", "lifesteal" }, new [] { new EffectSpec("enter","damage","enemy_highest_attack",2,0) }),
+                new UnitDefinition("H103", "H103", "Trương Trọng Cảnh [Tạm]", "Không kỹ năng.", Faction.Neutral, Rarity.Common, 2, 2, 3, UnitRole.Combat, null, null),
+                new UnitDefinition("H104", "H104", "Kỷ Linh [Tạm]", "Không kỹ năng.", Faction.Neutral, Rarity.Common, 3, 2, 4, UnitRole.Combat, null, null),
+                new UnitDefinition("H105", "H105", "Điền Phong [Tạm]", "Không kỹ năng.", Faction.Neutral, Rarity.Common, 2, 2, 3, UnitRole.Combat, null, null),
+                new UnitDefinition("H106", "H106", "Chung Tiến [Tạm]", "Không kỹ năng.", Faction.Neutral, Rarity.Common, 3, 2, 4, UnitRole.Combat, null, null),
+                new UnitDefinition("U001", "", "Nghĩa Binh Thục", "Không kỹ năng.", Faction.Shu, Rarity.Soldier, 1, 1, 2, UnitRole.Combat, null, null),
+                new UnitDefinition("U002", "", "Cung Thủ Thục", "Không kỹ năng.", Faction.Shu, Rarity.Soldier, 2, 2, 2, UnitRole.Combat, null, null),
+                new UnitDefinition("U003", "", "Cận Vệ Thục", "Không kỹ năng.", Faction.Shu, Rarity.Soldier, 2, 1, 3, UnitRole.Combat, null, null),
+                new UnitDefinition("U004", "", "Bộ Binh Ngụy", "Không kỹ năng.", Faction.Wei, Rarity.Soldier, 1, 1, 2, UnitRole.Combat, null, null),
+                new UnitDefinition("U005", "", "Thiết Vệ Ngụy", "Không kỹ năng.", Faction.Wei, Rarity.Soldier, 2, 1, 3, UnitRole.Combat, null, null),
+                new UnitDefinition("U006", "", "Tinh Binh Ngụy", "Không kỹ năng.", Faction.Wei, Rarity.Soldier, 2, 2, 2, UnitRole.Combat, null, null),
+                new UnitDefinition("U007", "", "Đao Binh Ngô", "Không kỹ năng.", Faction.Wu, Rarity.Soldier, 1, 1, 2, UnitRole.Combat, null, null),
+                new UnitDefinition("U008", "", "Cung Thủ Ngô", "Không kỹ năng.", Faction.Wu, Rarity.Soldier, 2, 2, 2, UnitRole.Combat, null, null),
+                new UnitDefinition("U009", "", "Thủy Quân Ngô", "Không kỹ năng.", Faction.Wu, Rarity.Soldier, 2, 2, 2, UnitRole.Combat, null, null),
+                new UnitDefinition("U010", "", "Dân Binh", "Không kỹ năng.", Faction.Neutral, Rarity.Soldier, 1, 1, 2, UnitRole.Combat, null, null),
+                new UnitDefinition("U011", "", "Khiên Binh", "Không kỹ năng.", Faction.Neutral, Rarity.Soldier, 2, 1, 3, UnitRole.Combat, null, null),
+                new UnitDefinition("U012", "", "Thương Binh", "Không kỹ năng.", Faction.Neutral, Rarity.Soldier, 2, 2, 2, UnitRole.Combat, null, null),
+                new UnitDefinition("U013", "", "Kỵ Binh", "Không kỹ năng.", Faction.Neutral, Rarity.Soldier, 2, 2, 2, UnitRole.Combat, null, null),
+                new UnitDefinition("U014", "", "Nỏ Thủ", "Không kỹ năng.", Faction.Neutral, Rarity.Soldier, 2, 2, 2, UnitRole.Combat, null, null),
+                new UnitDefinition("U015", "", "Cận Vệ Trung Lập", "Không kỹ năng.", Faction.Neutral, Rarity.Soldier, 2, 1, 3, UnitRole.Combat, null, null),
+                new TacticDefinition("M001", "Hỏa Công", "Gây 3 sát thương cho một quân địch.", Rarity.Common, 2, "enemy", new [] { new EffectSpec("cast","damage","chosen",3,0) }),
+                new TacticDefinition("M002", "Quân Y", "Hồi 4 máu cho quân hoặc thành mình đang thiếu máu.", Rarity.Common, 2, "ally_or_fortress", new [] { new EffectSpec("cast","heal","chosen",4,0) }),
+                new TacticDefinition("M003", "Cổ Vũ", "Thêm 2 công cho một quân mình đến cuối lượt hiện tại.", Rarity.Common, 1, "ally", new [] { new EffectSpec("cast","buff","chosen",2,1) }),
+                new TacticDefinition("M004", "Tiếp Vận", "Rút lần lượt 2 lá.", Rarity.Rare, 2, "none", new [] { new EffectSpec("cast","draw","own_deck",2,0) }),
+                new TacticDefinition("M005", "Liên Hoàn Hỏa Kế", "Gây 2 sát thương mọi quân địch, rồi Thiêu đốt các quân còn sống.", Rarity.Epic, 6, "none", new [] { new EffectSpec("cast","damage","enemy_all",2,0), new EffectSpec("cast","burn","enemy_all",1,2) }),
+                new TacticDefinition("M006", "Băng Phong", "Đóng băng một quân địch đến hết lượt gần nhất của chủ quân đó.", Rarity.Rare, 2, "enemy", new [] { new EffectSpec("cast","freeze","chosen",1,1) }),
+                new TacticDefinition("M007", "Phá Kế", "Câm lặng một quân địch.", Rarity.Rare, 3, "enemy", new [] { new EffectSpec("cast","silence","chosen",0,0) }),
+                new TacticDefinition("M008", "Kim Thiền", "Cấp một lớp Khiên cho quân mình chưa có Khiên; nếu đã có Khiên thì không tăng lớp.", Rarity.Rare, 3, "ally", new [] { new EffectSpec("cast","shield","chosen",1,0) }),
+                new TacticDefinition("M009", "Triệu Binh", "Triệu hồi tối đa 2 Dân Binh 1/1 vào chỗ trống; cần ít nhất 1 ô trống.", Rarity.Rare, 3, "none", new [] { new EffectSpec("cast","summon","ally_all",2,0) }),
+                new TacticDefinition("M010", "Tháo Trừ", "Lật và phá lá trong ô bài úp địch được đặt sớm nhất, kể cả bẫy hoặc mưu kế. Không xem trước để chọn.", Rarity.Rare, 2, "none", new [] { new EffectSpec("cast","destroy_hidden","enemy_hidden",1,0) }),
+                new TacticDefinition("M011", "Toàn Quân Hồi Phục", "Hồi 3 máu mọi quân mình và thành mình.", Rarity.Epic, 4, "none", new [] { new EffectSpec("cast","heal","ally_all",3,0), new EffectSpec("cast","heal","own_fortress",3,0) }),
+                new TacticDefinition("M012", "Huyết Chiến", "Cấp Hút máu cho một quân mình đến cuối lượt hiện tại.", Rarity.Rare, 2, "ally", new [] { new EffectSpec("cast","lifesteal","chosen",1,1) }),
+                new TacticDefinition("M013", "Loạn Tiễn", "Gây 2 sát thương cho một quân địch. Nếu sau đó sân địch trống, gây thêm 1 sát thương cho thành địch.", Rarity.Common, 2, "enemy", new [] { new EffectSpec("cast","damage","chosen",2,0), new EffectSpec("cast","damage","enemy_fortress",1,0) }),
+                new TacticDefinition("M014", "Kiên Thủ", "Chọn một quân mình: tăng vĩnh viễn 2 máu tối đa và 2 máu hiện tại.", Rarity.Common, 1, "ally", new [] { new EffectSpec("cast","health_buff","chosen",2,0) }),
+                new TacticDefinition("M015", "Chỉnh Đốn", "Chọn một quân mình đang có ít nhất một hiệu ứng có thể xóa: Thanh tẩy quân đó.", Rarity.Common, 1, "ally", new [] { new EffectSpec("cast","cleanse","chosen",0,0) }),
+                new TacticDefinition("M016", "Trinh Sát", "Xem trước tối đa 3 lá có thể rút miễn phí từ kho chung trong vòng này nếu kho bài không thay đổi. Không lấy lá khỏi kho.", Rarity.Common, 1, "none", new [] { new EffectSpec("cast","scout","own_deck",3,0) }),
+                new TacticDefinition("M017", "Giải Ách", "Chọn một quân mình: Thanh tẩy, rồi hồi 2 máu. Có thể chọn quân không có hiệu ứng bất lợi.", Rarity.Rare, 2, "ally", new [] { new EffectSpec("cast","cleanse","chosen",0,0), new EffectSpec("cast","heal","chosen",2,0) }),
+                new TacticDefinition("M018", "Độc Tiễn", "Chọn một quân địch: gây 2 sát thương, nếu còn sống thì gắn Độc trong 2 lần cuối lượt chủ quân.", Rarity.Rare, 3, "enemy", new [] { new EffectSpec("cast","damage","chosen",2,0), new EffectSpec("cast","poison","chosen",1,2) }),
+                new TacticDefinition("M019", "Đoạn Lương", "Chọn một quân địch: giảm 2 công đến hết lượt gần nhất tiếp theo của đối thủ. Không làm mất tài nguyên của đối thủ.", Rarity.Rare, 2, "enemy", new [] { new EffectSpec("cast","buff","chosen",-2,2) }),
+                new TacticDefinition("M020", "Dương Đông Kích Tây", "Chọn một quân địch: gây 2 sát thương; rồi chọn một quân mình khi chơi lá này, cấp Đột kích đến cuối lượt hiện tại. Đột kích không thêm lượt đánh và không cho quân vừa vào sân đánh thành.", Rarity.Rare, 3, "enemy_then_ally", new [] { new EffectSpec("cast","damage","chosen",2,0), new EffectSpec("cast","rush","chosen2",1,1) }),
+                new TacticDefinition("M021", "Thanh Phong Giải Nạn", "Thanh tẩy mọi quân mình, rồi hồi mỗi quân 2 máu. Cần ít nhất một quân mình có trạng thái xóa được hoặc đang thiếu máu.", Rarity.Epic, 5, "none", new [] { new EffectSpec("cast","cleanse","ally_all",0,0), new EffectSpec("cast","heal","ally_all",2,0) }),
+                new TacticDefinition("M022", "Phá Trận", "Phá toàn bộ lá đang úp của đối thủ, rồi gây 1 sát thương cho mọi quân địch. Có thể chơi nếu có ít nhất một lá úp hoặc một quân địch; bẫy phản mưu kế vẫn có thể hủy lá này trước khi hiệu ứng phá bẫy diễn ra.", Rarity.Epic, 5, "none", new [] { new EffectSpec("cast","destroy_hidden","enemy_hidden",2,0), new EffectSpec("cast","damage","enemy_all",1,0) }),
+                new TacticDefinition("M023", "Khích Tướng", "Chọn một quân mình: tăng 2 công đến cuối lượt hiện tại và cấp Khiên. Cấp Khiên khi đã có Khiên không tạo lớp thứ hai.", Rarity.Epic, 4, "ally", new [] { new EffectSpec("cast","buff","chosen",2,1), new EffectSpec("cast","shield","chosen",1,0) }),
+                new TacticDefinition("M024", "Tá Đao Sát Nhân", "Chọn hai quân địch khác nhau: quân thứ nhất gây sát thương bằng công hiện tại của nó lên quân thứ hai. Đây là sát thương kỹ năng, không phải đòn đánh: không nhận phản sát thương, không Hút máu, không kích hoạt Sau đòn kết liễu.", Rarity.Epic, 5, "two_enemies", new [] { new EffectSpec("cast","borrow_attack","chosen2",0,0) }),
+                new TacticDefinition("M025", "Hỏa Thiêu Xích Bích", "Gây 3 sát thương cho mọi quân địch, rồi gắn Thiêu đốt lên các quân còn sống trong 2 lần cuối lượt chủ quân. Cần ít nhất một quân địch.", Rarity.Legendary, 8, "none", new [] { new EffectSpec("cast","damage","enemy_all",3,0), new EffectSpec("cast","burn","enemy_all",1,2) }),
+                new TacticDefinition("M026", "Không Thành Kế", "Đến đầu lượt tiếp theo của mình, thành mình không thể là mục tiêu đánh thường. Sau đó rút lần lượt 2 lá. Không ngăn sát thương từ kỹ năng hoặc mưu kế.", Rarity.Legendary, 6, "none", new [] { new EffectSpec("cast","protect_fortress","own_fortress",1,1), new EffectSpec("cast","draw","own_deck",2,0) }),
+                new TacticDefinition("M027", "Thất Cầm Thất Thả", "Trả một quân địch về tay chủ sở hữu, rồi rút miễn phí 1 lá từ kho chung. Nếu tay chủ sở hữu đã đủ 8 lá, quân đó vào chồng bỏ và không tính là tử trận.", Rarity.Legendary, 7, "enemy", new [] { new EffectSpec("cast","bounce","chosen",0,0), new EffectSpec("cast","draw","own_deck",1,0) }),
+                new TacticDefinition("M028", "Bát Trận Đồ", "Đóng băng mọi quân địch đến hết lượt gần nhất tiếp theo của chủ quân; sau đó cấp Khiên cho mọi quân mình. Cần có ít nhất một quân địch hoặc một quân mình chưa có Khiên.", Rarity.Legendary, 8, "none", new [] { new EffectSpec("cast","freeze","enemy_all",1,1), new EffectSpec("cast","shield","ally_all",1,0) }),
+                new TrapDefinition("B001", "Phục Binh", "Trước đòn đánh thành: gây 2 sát thương quân tấn công; quân chết thì hủy đòn.", Rarity.Rare, 2, "before_fortress_attack", new [] { new EffectSpec("trap","damage","attacker",2,0) }),
+                new TrapDefinition("B002", "Khiên Thành", "Trước đòn đánh thành: giảm 3 sát thương đòn đó, thấp nhất 0.", Rarity.Rare, 2, "before_fortress_attack", new [] { new EffectSpec("trap","reduce_damage","attack",3,0) }),
+                new TrapDefinition("B003", "Lưới Sắt", "Trước giao chiến với quân mình: giảm 2 công quân tấn công trong riêng giao chiến này; xóa khi lệnh kết thúc kể cả bị hủy.", Rarity.Rare, 2, "before_unit_attack", new [] { new EffectSpec("trap","buff","attacker",-2,1) }),
+                new TrapDefinition("B004", "Hỏa Trận", "Sau quân địch được chơi từ tay và xong Vào sân: gây 2 sát thương quân đó nếu còn sống.", Rarity.Rare, 3, "after_unit_play", new [] { new EffectSpec("trap","damage","played_unit",2,0) }),
+                new TrapDefinition("B005", "Nghi Binh", "Hủy toàn bộ hiệu ứng mưu kế địch vừa chơi. Lá mưu kế vẫn vào chồng bỏ.", Rarity.Epic, 3, "before_tactic", new [] { new EffectSpec("trap","cancel_tactic","tactic",1,0) }),
+                new TrapDefinition("B006", "Cứu Viện", "Trước quân mình bị đánh: cấp Khiên cho quân phòng thủ chưa có Khiên.", Rarity.Rare, 2, "before_unit_attack", new [] { new EffectSpec("trap","shield","defender",1,0) }),
+                new TrapDefinition("B007", "Phản Công", "Sau giao chiến mà quân phòng thủ mình và quân tấn công đều còn sống: gây 2 sát thương quân tấn công.", Rarity.Rare, 3, "after_combat", new [] { new EffectSpec("trap","damage","attacker",2,0) }),
+                new TrapDefinition("B008", "Băng Tiễn", "Trước quân mình bị đánh: Đóng băng quân tấn công và hủy riêng đòn đánh đó.", Rarity.Epic, 3, "before_unit_attack", new [] { new EffectSpec("trap","freeze","attacker",1,1), new EffectSpec("trap","cancel_attack","attack",1,0) }),
+                new TrapDefinition("B009", "Chông Ngầm", "Điều kiện: trước một quân địch đánh quân mình. Gây 1 sát thương cho quân tấn công; nếu nó chết thì hủy đòn đánh.", Rarity.Common, 1, "before_unit_attack", new [] { new EffectSpec("trap","damage","attacker",1,0) }),
+                new TrapDefinition("B010", "Bao Cát", "Điều kiện: trước một quân địch đánh thành mình. Giảm 2 sát thương của riêng đòn đánh đó, thấp nhất 0.", Rarity.Common, 1, "before_fortress_attack", new [] { new EffectSpec("trap","reduce_damage","attack",2,0) }),
+                new TrapDefinition("B011", "Kho Lương Dự Phòng", "Điều kiện: sau đòn đánh thường của địch gây sát thương thành mình và thành vẫn còn sống. Hồi 2 máu thành; không cứu thành đã về 0 máu.", Rarity.Common, 1, "after_fortress_attack", new [] { new EffectSpec("trap","heal","own_fortress",2,0) }),
+                new TrapDefinition("B012", "Trạm Báo Động", "Điều kiện: đối thủ vừa chơi quân từ tay và giải quyết xong Vào sân. Rút 1 lá; vẫn tuân theo giới hạn tay và sát thương mệt mỏi.", Rarity.Common, 1, "after_unit_play", new [] { new EffectSpec("trap","draw","own_deck",1,0) }),
+                new TrapDefinition("B013", "Độc Châm", "Điều kiện: sau giao chiến mà quân địch tấn công vẫn sống. Gắn Độc lên quân đó trong 2 lần cuối lượt chủ quân.", Rarity.Rare, 2, "after_combat", new [] { new EffectSpec("trap","poison","attacker",1,2) }),
+                new TrapDefinition("B014", "Khói Lửa", "Điều kiện: sau giao chiến mà quân địch tấn công vẫn sống. Gắn Thiêu đốt lên quân đó trong 2 lần cuối lượt chủ quân.", Rarity.Rare, 2, "after_combat", new [] { new EffectSpec("trap","burn","attacker",1,2) }),
+                new TrapDefinition("B015", "Túi Thuốc Giải", "Điều kiện: sau toàn bộ mưu kế hoặc lệnh chơi quân từ tay của đối thủ, ít nhất một quân mình còn sống đang có Độc, Thiêu đốt, Đóng băng hoặc giảm công tạm thời. Thanh tẩy một quân có trạng thái đó, ưu tiên máu hiện tại thấp nhất.", Rarity.Rare, 2, "after_enemy_action", new [] { new EffectSpec("trap","cleanse","ally_lowest_health",0,0) }),
+                new TrapDefinition("B016", "Trận Kỳ", "Khi quân mình sắp bị đánh, hủy đòn đó và cấp Hộ vệ cho quân mình có máu hiện tại cao nhất đến đầu lượt tiếp theo của mình.", Rarity.Rare, 3, "before_unit_attack", new [] { new EffectSpec("trap","cancel_attack","attack",1,0), new EffectSpec("trap","guard","ally_highest_health",1,1) }),
+                new TrapDefinition("B017", "Lạc Thạch Trận", "Điều kiện: đối thủ vừa chơi quân từ tay, giải quyết xong Vào sân và còn ít nhất 3 quân trên sân. Gây 2 sát thương cho mọi quân địch.", Rarity.Epic, 4, "after_unit_play", new [] { new EffectSpec("trap","damage","enemy_all",2,0) }),
+                new TrapDefinition("B018", "Cẩm Nang Hộ Mệnh", "Điều kiện: trước một quân địch đánh quân mình đang có từ 3 máu trở xuống. Cấp Khiên và hồi 3 máu cho quân phòng thủ; đòn đánh vẫn tiếp tục.", Rarity.Epic, 4, "before_unit_attack", new [] { new EffectSpec("trap","shield","defender",1,0), new EffectSpec("trap","heal","defender",3,0) }),
+                new TrapDefinition("B019", "Mai Phục Phá Kế", "Điều kiện: trước khi một mưu kế địch có chọn ít nhất một quân mình làm mục tiêu giải quyết. Hủy toàn bộ mưu kế đó, rồi hồi 2 máu cho quân mình được chọn có máu thấp nhất. Không kích hoạt với mưu kế diện rộng không chọn mục tiêu.", Rarity.Epic, 4, "before_targeted_tactic", new [] { new EffectSpec("trap","cancel_tactic","tactic",1,0), new EffectSpec("trap","heal","targeted_ally_lowest_health",2,0) }),
+                new TrapDefinition("B020", "Phản Gián", "Điều kiện: đối thủ vừa chơi quân từ tay, xong Vào sân và quân đó còn sống với công hiện tại từ 4 trở lên. Giảm 3 công quân đó đến hết lượt hiện tại, rồi mình rút 1 lá.", Rarity.Epic, 4, "after_unit_play", new [] { new EffectSpec("trap","buff","played_unit",-3,1), new EffectSpec("trap","draw","own_deck",1,0) }),
+                new TrapDefinition("B021", "Thập Diện Mai Phục", "Điều kiện: trước một quân địch đánh thành mình, đối thủ có ít nhất 3 quân trên sân. Gây 3 sát thương cho mọi quân địch; nếu quân tấn công còn sống, Đóng băng nó đến hết lượt hiện tại. Hủy riêng đòn đánh đang diễn ra.", Rarity.Legendary, 6, "before_fortress_attack", new [] { new EffectSpec("trap","damage","enemy_all",3,0), new EffectSpec("trap","freeze","attacker",1,1), new EffectSpec("trap","cancel_attack","attack",1,0) }),
+                new TrapDefinition("B022", "Di Hoa Tiếp Mộc", "Điều kiện: trước khi đối thủ giải quyết một mưu kế chỉ chọn đúng một quân mình làm mục tiêu. Hủy toàn bộ mưu kế đó; gây 4 sát thương cho quân địch có công cao nhất nếu có. Không sao chép hay chuyển hướng hiệu ứng gốc.", Rarity.Legendary, 5, "before_single_target_tactic", new [] { new EffectSpec("trap","cancel_tactic","tactic",1,0), new EffectSpec("trap","damage","enemy_highest_attack",4,0) }),
+                new TrapDefinition("B023", "Cửu Chuyển Hồi Sinh", "Điều kiện: sau một giao chiến do đối thủ chủ động mà ít nhất một quân mình chết. Chọn quân mình có giá mua cao nhất trong số quân vừa chết trong giao chiến đó, đưa lá gốc về tay trước khi trả vào kho chung, rồi hồi 3 máu thành mình. Không triệu hồi lại trên sân; nếu tay đủ 8 lá, lá quay về kho chung nhưng vẫn hồi thành. Quân triệu hồi không có lá gốc không đủ điều kiện; hiệu ứng Tử trận đã xảy ra không bị đảo ngược.", Rarity.Legendary, 6, "after_combat_ally_died", new [] { new EffectSpec("trap","return_dead","dead_ally_highest_cost",1,0), new EffectSpec("trap","heal","own_fortress",3,0) }),
+                new TrapDefinition("B024", "Thiên La Địa Võng", "Điều kiện: sau lệnh chơi quân từ tay của đối thủ, xong Vào sân và đối thủ còn ít nhất 3 quân trên sân. Gây 1 sát thương mọi quân địch, rồi Đóng băng những quân còn sống đến hết lượt hiện tại. Không ngăn Vào sân đã xảy ra.", Rarity.Legendary, 6, "after_unit_play", new [] { new EffectSpec("trap","damage","enemy_all",1,0), new EffectSpec("trap","freeze","enemy_all",1,1) }),
+                new WeaponDefinition("W001", "Thanh Long Yển Nguyệt Đao", "Chỉ Quan Vũ. Đánh thường quân có ít nhất 4 Máu trước đòn: thêm 3 sát thương. Khi kết liễu, lan phần sát thương dư sau Khiên/giảm sát thương sang một quân địch khác ngẫu nhiên, ở bất kỳ hàng nào. Chỉ lan một lần.", Faction.Shu, "H005", WeaponAbility.Cleave),
+                new WeaponDefinition("W002", "Ỷ Thiên Kiếm", "Chỉ Tào Tháo. Mở màn mỗi vòng sau Vào sân: tối đa 2 đồng minh khác có Công cao nhất nhận +2 Công, +2 Máu tối đa và +2 Máu hiện tại đến hết vòng. Bằng Công ưu tiên thứ tự ô. Hết buff giới hạn Máu hiện tại theo Máu tối đa đã giảm.", Faction.Wei, "H029", WeaponAbility.Rally),
+                new WeaponDefinition("W003", "Xích Bích Hỏa Phiến", "Chỉ Chu Du. Mở màn mỗi vòng sau Vào sân: quân địch chưa cháy bị Thiêu đốt trong 2 lần cuối vòng; quân đã cháy trước khi quạt kích hoạt nhận ngay 2 sát thương, giữ nguyên thời hạn cháy. Khiên chặn sát thương này.", Faction.Wu, "H053", WeaponAbility.FireFan),
+                new WeaponDefinition("W004", "Phương Thiên Họa Kích", "Chỉ Lữ Bố. Khi đòn đánh thường hạ một quân địch: gây 3 sát thương kỹ năng lên một quân địch khác còn sống có Máu thấp nhất, kể cả hậu tuyến. Bằng Máu ưu tiên thứ tự ô.", Faction.Neutral, "H077", WeaponAbility.KillStrike),
+            });
+        }
+    }
+}
