@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "catalogVersion": "3.0",
+  "description": "Bảng tham chiếu. GameRules.GetShopPhase là nguồn tỷ lệ cửa hàng; roundPhases chỉ dùng cho quân lương và rút bài bằng hiệu ứng.",
+  "distinctCardIds": 177,
+  "sharedReserveCopies": 636,
+  "copiesPerCardIdByRarity": {
+    "Soldier": 5,
+    "Common": 4,
+    "Rare": 4,
+    "Epic": 3,
+    "Legendary": 2
+  },
+  "offerSlotsPerPlayer": 5,
+  "shopRollCost": 1,
+  "offerRowWeights": {
+    "allUnits": 60,
+    "oneSpecial": 40
+  },
+  "startingHealth": 30,
+  "startingHand": 0,
+  "cardsDrawnPerTurn": 0,
+  "maxHand": 8,
+  "maxUnits": 5,
+  "hiddenSlots": 2,
+  "startingSupply": 3,
+  "maxSupply": 20,
+  "grantSupplyOnFirstTurn": false,
+  "maxShieldStacks": 2,
+  "roundPhases": [
+    {
+      "firstRound": 1,
+      "supplyGain": 2,
+      "drawWeights": {
+        "Soldier": 60,
+        "Common": 40,
+        "Rare": 0,
+        "Epic": 0,
+        "Legendary": 0
+      }
+    },
+    {
+      "firstRound": 4,
+      "supplyGain": 4,
+      "drawWeights": {
+        "Soldier": 35,
+        "Common": 30,
+        "Rare": 35,
+        "Epic": 0,
+        "Legendary": 0
+      }
+    },
+    {
+      "firstRound": 7,
+      "supplyGain": 6,
+      "drawWeights": {
+        "Soldier": 15,
+        "Common": 25,
+        "Rare": 35,
+        "Epic": 25,
+        "Legendary": 0
+      }
+    },
+    {
+      "firstRound": 10,
+      "supplyGain": 8,
+      "drawWeights": {
+        "Soldier": 5,
+        "Common": 10,
+        "Rare": 30,
+        "Epic": 35,
+        "Legendary": 20
+      }
+    }
+  ],
+  "shopSoldiersOnlyThroughRound": 2,
+  "shopOddsAfterRound10": "Use round 10",
+  "shopOddsByRound": [
+    {
+      "round": 1,
+      "weights": {
+        "Soldier": 100,
+        "Common": 0,
+        "Rare": 0,
+        "Epic": 0,
+        "Legendary": 0
+      }
+    },
+    {
+      "round": 2,
+      "weights": {
+        "Soldier": 90,
+        "Common": 10,
+        "Rare": 0,
+        "Epic": 0,
+        "Legendary": 0
+      }
+    },
+    {
+      "round": 3,
+      "weights": {
+        "Soldier": 75,
+        "Common": 25,
+        "Rare": 0,
+        "Epic": 0,
+        "Legendary": 0
+      }
+    },
+    {
+      "round": 4,
+      "weights": {
+        "Soldier": 55,
+        "Common": 30,
+        "Rare": 15,
+        "Epic": 0,
+        "Legendary": 0
+      }
+    },
+    {
+      "round": 5,
+      "weights": {
+        "Soldier": 45,
+        "Common": 33,
+        "Rare": 20,
+        "Epic": 2,
+        "Legendary": 0
+      }
+    },
+    {
+      "round": 6,
+      "weights": {
+        "Soldier": 30,
+        "Common": 40,
+        "Rare": 25,
+        "Epic": 5,
+        "Legendary": 0
+      }
+    },
+    {
+      "round": 7,
+      "weights": {
+        "Soldier": 16,
+        "Common": 30,
+        "Rare": 43,
+        "Epic": 10,
+        "Legendary": 1
+      }
+    },
+    {
+      "round": 8,
+      "weights": {
+        "Soldier": 15,
+        "Common": 20,
+        "Rare": 32,
+        "Epic": 30,
+        "Legendary": 3
+      }
+    },
+    {
+      "round": 9,
+      "weights": {
+        "Soldier": 10,
+        "Common": 17,
+        "Rare": 25,
+        "Epic": 33,
+        "Legendary": 15
+      }
+    },
+    {
+      "round": 10,
+      "weights": {
+        "Soldier": 5,
+        "Common": 10,
+        "Rare": 20,
+        "Epic": 40,
+        "Legendary": 25
+      }
+    }
+  ],
+  "maxSpecialCardsPerOfferRow": 1,
+  "weapons": {
+    "codes": [
+      "W001",
+      "W002",
+      "W003",
+      "W004"
+    ],
+    "copiesPerCode": 2,
+    "rarity": "Legendary",
+    "purchaseCost": 5,
+    "shopFromRound": 10,
+    "weaponPercentWithinSpecial": 20,
+    "weaponPercentPerRowWhenStockAvailable": 8,
+    "maxPerHero": 1
+  }
+}
