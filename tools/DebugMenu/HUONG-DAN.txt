@@ -1,0 +1,20 @@
+MENU DEBUG TAM QUỐC
+
+1. Mở ../Windows/TamQuoc.exe (bản game thường), hoặc Play trong Unity Editor.
+2. Mở TamQuoc.DebugMenu.exe trong thư mục này. Menu tự tìm game và kết nối, không cần nhập cổng hay mã phiên.
+3. Chọn Người chơi/Máy PvE rồi bấm chức năng muốn thay đổi. Các lệnh áp dụng ngay lên trận đang chạy.
+4. Có thể đặt lương, tạo trận thử vòng 10 và tìm mã thẻ để chèn vào ô cửa hàng.
+5. Mua → chọn lá trên tay → đưa tướng lên sân; mua vũ khí → chọn vũ khí và đúng tướng → Gắn.
+
+Vòng 10 tạo trận mới, hai bên có 8 lương và AI tạm dừng. Có nút Đặt thành 20.
+H005/W001: Quan Vũ; H029/W002: Tào Tháo; H053/W003: Chu Du; H077/W004: Lữ Bố.
+Thẻ chèn lấy từ kho chung; dãy chỉ có tối đa một ô mưu kế/bẫy/vũ khí.
+Được mua và Roll bất cứ lúc nào trong trận. Gắn/đưa quân lên sân/chèn mã thẻ vào shop vẫn cần Chuẩn bị và chưa Sẵn sàng. Khóa dãy tự hết khi sang vòng mới.
+Nếu mở menu trước game, menu tự chờ. Khi game đóng/mở lại, menu tự kết nối lại.
+Nếu mở nhiều game, menu ưu tiên phiên khởi động mới nhất; nút Tìm lại game quét lại các phiên.
+Giữ các tệp DLL và JSON cạnh EXE.
+Menu dùng trực tiếp với bản thường ../Windows/TamQuoc.exe đã cập nhật, không cần bản Windows-Debug.
+
+Menu dùng .NET 8 Desktop Runtime x64 (đã cài trên máy hiện tại).
+Bản thường đã được cập nhật DLL hỗ trợ menu cục bộ. Menu tự kết nối với game đang chạy, không phải điền cổng/mã.
+Hướng dẫn và kết quả kiểm tra chi tiết: ../../docs/DEBUG-MENU.md
