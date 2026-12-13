@@ -1,0 +1,5 @@
+{
+  "aiActionDelay": 0.45,
+  "maxAiActionsPerTurn": 45,
+  "effectsVolume": 0.75
+}
