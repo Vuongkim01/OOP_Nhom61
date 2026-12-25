@@ -82,6 +82,25 @@ public static class IntegrationChecks
             Require(controller.Service.Execute(new EndTurnCommand(0)).IsValid, "command");
             Require(controller.Log.Count == before, "observer leaked after Dispose");
         });
+        add("Application: BattleStatsObserver tracks player actions and detaches cleanly", () =>
+        {
+            var catalog = CardCatalog.CreateDefault();
+            using (var controller = new BattleController(catalog, new BattleSetup(Difficulty.Easy, "hulao_01", "", 30, 101)))
+            {
+                var stats = new BattleStatsObserver(controller);
+                int slot = Enumerable.Range(0, GameRules.ShopSize)
+                    .First(i => controller.Service.State.Players[0].Shop[i] != null &&
+                                controller.Service.State.Players[0].Shop[i].Cost <= controller.Service.State.Players[0].Supply);
+                Require(controller.Execute(new BuyCardCommand(0, slot)).IsValid, "player buy");
+                Require(stats.PlayerCardsBought == 1, "expected 1 player buy");
+                stats.Dispose();
+                int aiSlot = Enumerable.Range(0, GameRules.ShopSize)
+                    .First(i => controller.Service.State.Players[1].Shop[i] != null &&
+                                controller.Service.State.Players[1].Shop[i].Cost <= controller.Service.State.Players[1].Supply);
+                Require(controller.Execute(new BuyCardCommand(1, aiSlot)).IsValid, "ai buy");
+                Require(stats.PlayerCardsBought == 1, "disposed stats observer changed");
+            }
+        });
     }
     private static void Require(bool condition, string message) { if (!condition) throw new Exception(message); }
     private sealed class MemoryRepository : IProfileRepository

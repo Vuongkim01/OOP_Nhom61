@@ -1,6 +1,6 @@
 {
   "name": "TamQuoc.EditModeTests",
-  "references": ["TamQuoc.Core"],
+  "references": ["TamQuoc.Core", "TamQuoc.Application"],
   "includePlatforms": ["Editor"],
   "optionalUnityReferences": ["TestAssemblies"],
   "defineConstraints": ["UNITY_INCLUDE_TESTS"],
