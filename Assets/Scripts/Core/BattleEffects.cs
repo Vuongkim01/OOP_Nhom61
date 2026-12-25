@@ -31,10 +31,24 @@ namespace TamQuoc.Core
         {
             foreach (var target in targets)
             {
-                if (target.Unit != null) DealUnitDamage(target.Unit, amount);
+                if (target.Unit != null)
+                {
+                    int actual = DealUnitDamage(target.Unit, amount);
+                    if (actual > 0)
+                        Emit(target.Unit.Definition.Name + " chịu " + actual + " sát thương kỹ năng.", "skill-damage",
+                            damage: actual, counterDamage: target.Player.Id, card: target.Unit.Definition,
+                            playerId: owner.Id, boardIndex: target.Unit.SlotIndex);
+                }
                 else if (target.Player.Id != owner.Id && GameRules.HasLivingDefenders(target.Player))
                     Emit("Quân phòng thủ chặn sát thương vào thành.");
-                else target.Player.FortressHealth -= Math.Max(0, amount);
+                else
+                {
+                    int actual = Math.Min(Math.Max(0, target.Player.FortressHealth), Math.Max(0, amount));
+                    target.Player.FortressHealth -= Math.Max(0, amount);
+                    if (actual > 0)
+                        Emit((target.Player.Id == 0 ? "Thành của bạn" : "Thành địch") + " chịu " + actual + " sát thương kỹ năng.",
+                            "skill-damage", damage: actual, counterDamage: target.Player.Id, playerId: owner.Id, boardIndex: -1);
+                }
             }
             CheckResult(); if (IsPlaying) ResolveDeaths();
         }
@@ -42,8 +56,24 @@ namespace TamQuoc.Core
         {
             foreach (var target in targets)
             {
-                if (target.Unit == null) HealFortress(target.Player, amount);
-                else if (target.Unit.Health > 0) target.Unit.Health = Math.Min(target.Unit.MaxHealth, target.Unit.Health + Math.Max(0, amount));
+                if (target.Unit == null)
+                {
+                    int before = target.Player.FortressHealth;
+                    HealFortress(target.Player, amount);
+                    int actual = Math.Max(0, target.Player.FortressHealth - before);
+                    if (actual > 0)
+                        Emit((target.Player.Id == 0 ? "Thành của bạn" : "Thành địch") + " hồi +" + actual + " máu.",
+                            "skill-heal", damage: actual, playerId: target.Player.Id, boardIndex: -1);
+                }
+                else if (target.Unit.Health > 0)
+                {
+                    int before = target.Unit.Health;
+                    target.Unit.Health = Math.Min(target.Unit.MaxHealth, target.Unit.Health + Math.Max(0, amount));
+                    int actual = Math.Max(0, target.Unit.Health - before);
+                    if (actual > 0)
+                        Emit(target.Unit.Definition.Name + " hồi +" + actual + " máu.",
+                            "skill-heal", damage: actual, card: target.Unit.Definition, playerId: target.Player.Id, boardIndex: target.Unit.SlotIndex);
+                }
             }
         }
         private void ResolveEffect(CardDefinition definition, EffectSpec effect, PlayerState owner, UnitInstance source, ActionContext context)

@@ -104,7 +104,7 @@ namespace TamQuoc.Core
             card.PurchasePrice = card.Cost;
             if (State.Phase != BattlePhase.Preparation || player.IsReady) card.UsableFromRound = State.RoundNumber + 1;
             player.AddToHand(card);
-            Emit(player.Id == 0 ? "Bạn mua " + card.Definition.Name + " với " + card.Cost + " quân lương." : "Địch mua một lá.", "buy");
+            Emit(player.Id == 0 ? "Bạn mua " + card.Definition.Name + " với " + card.Cost + " quân lương." : "Địch mua một lá.", "buy", card: card.Definition, playerId: player.Id);
         }
         void IBattleCommandReceiver.Receive(ToggleShopLockCommand command)
         {
@@ -124,7 +124,7 @@ namespace TamQuoc.Core
             var phase = GameRules.GetShopPhase(State.RoundNumber);
             int specialSlot = ChooseSpecialSlot();
             for (int slot = 0; slot < GameRules.ShopSize; slot++) DealShopSlot(player, slot, specialSlot, phase);
-            Emit((player.Id == 0 ? "Bạn" : "Địch") + " Roll dãy mua với " + GameRules.ShopRollCost + " quân lương.", "shop-roll");
+            Emit((player.Id == 0 ? "Bạn" : "Địch") + " Roll dãy mua với " + GameRules.ShopRollCost + " quân lương.", "shop-roll", playerId: player.Id);
         }
         void IBattleCommandReceiver.Receive(EquipWeaponCommand command)
         {
@@ -193,14 +193,14 @@ namespace TamQuoc.Core
             if (unit != null) { DiscardWeapon(own, unit); own.MutableBoard.Remove(unit); unit.SlotIndex = -1; }
             else { var waiting = own.WaitingUnit(card.InstanceId); if (waiting != null) DiscardWeapon(own, waiting); own.MutableHand.Remove(card); own.WaitingUnits.Remove(card.InstanceId); }
             card.HandSlot = -1; own.MutableDiscard.Add(card); own.Supply += proceeds;
-            Emit("Bán " + card.Definition.Name + ": nhận " + proceeds + " quân lương.", "sell");
+            Emit("Bán " + card.Definition.Name + ": nhận " + proceeds + " quân lương.", "sell", damage: proceeds, card: card.Definition, playerId: own.Id);
         }
         void IBattleCommandReceiver.Receive(HealCommand command)
         {
             EnsureDispatch(command); var own = State.Players[command.PlayerId];
             var healer = own.Board.First(u => u.InstanceId == command.SourceId); var patient = own.Board.First(u => u.InstanceId == command.TargetId);
             healer.HasActed = true; int healed = Math.Min(healer.Attack, patient.MaxHealth - patient.Health); patient.Health += healed;
-            Emit(healer.Definition.Name + " trị liệu " + patient.Definition.Name + " +" + healed + " máu.", "heal");
+            Emit(healer.Definition.Name + " trị liệu " + patient.Definition.Name + " +" + healed + " máu.", "heal", damage: healed, card: healer.Definition, playerId: own.Id, boardIndex: patient.SlotIndex);
         }
         void IBattleCommandReceiver.Receive(SetHiddenCardCommand command)
         {
@@ -249,7 +249,7 @@ namespace TamQuoc.Core
                 int actual = Math.Min(context.Defender.FortressHealth, outgoing); context.FortressDamage = actual;
                 context.Defender.FortressHealth -= outgoing;
                 if (attacker.HasLifesteal) HealFortress(context.Actor, actual);
-                Emit(attacker.Definition.Name + " đánh thành " + outgoing + " sát thương.", "attack", actual);
+                Emit(attacker.Definition.Name + " đánh thành " + outgoing + " sát thương.", "attack", actual, playerId: context.Actor.Id, boardIndex: -1);
                 CheckResult(); if (IsPlaying) TryTrap("after_fortress_attack", context);
             }
             else
@@ -258,7 +258,7 @@ namespace TamQuoc.Core
                 int actual = DealUnitDamage(defender, outgoing);
                 if (attacker.HasLifesteal) HealFortress(context.Actor, actual);
                 bool killed = defender.Health <= 0;
-                Emit(attacker.Definition.Name + " giao chiến " + defender.Definition.Name + " gây " + outgoing + " sát thương.", "attack", actual);
+                Emit(attacker.Definition.Name + " giao chiến " + defender.Definition.Name + " gây " + outgoing + " sát thương.", "attack", actual, playerId: context.Actor.Id, boardIndex: defender.SlotIndex);
                 if (killed) ResolveWeaponKill(context, attacker, shielded ? 0 : Math.Max(0, outgoing - healthBefore));
                 context.DeadAllies.AddRange(context.Defender.Board.Where(u => u.Health <= 0 && !u.IsToken));
                 ResolveDeaths(); CheckResult();
@@ -406,7 +406,13 @@ namespace TamQuoc.Core
         private int DealUnitDamage(UnitInstance unit, int amount)
         {
             if (unit == null || unit.Health <= 0 || amount <= 0) return 0;
-            if (unit.ShieldStacks > 0) { unit.ShieldStacks--; Emit(unit.Definition.Name + " mất một lớp Khiên.", "shield"); return 0; }
+            if (unit.ShieldStacks > 0)
+            {
+                unit.ShieldStacks--;
+                int ownerId = State.Players[0].Board.Contains(unit) ? 0 : 1;
+                Emit(unit.Definition.Name + " mất một lớp Khiên.", "shield", playerId: ownerId, boardIndex: unit.SlotIndex);
+                return 0;
+            }
             int actual = Math.Min(unit.Health, amount); unit.Health -= amount; return actual;
         }
         private void HealFortress(PlayerState player, int amount)
@@ -464,7 +470,14 @@ namespace TamQuoc.Core
         {
             if (!IsPlaying) return;
             bool a = State.Players[0].FortressHealth <= 0, b = State.Players[1].FortressHealth <= 0;
-            if (a || b) { State.Result = a && b ? BattleResult.Draw : b ? BattleResult.PlayerWin : BattleResult.AiWin; State.Phase = BattlePhase.Ended; Emit(State.Result == BattleResult.PlayerWin ? "Chiến thắng!" : State.Result == BattleResult.AiWin ? "Thất bại." : "Hòa trận.", "result"); return; }
+            if (a || b)
+            {
+                State.Result = a && b ? BattleResult.Draw : b ? BattleResult.PlayerWin : BattleResult.AiWin;
+                State.Phase = BattlePhase.Ended;
+                int winnerId = State.Result == BattleResult.PlayerWin ? 0 : State.Result == BattleResult.AiWin ? 1 : -1;
+                Emit(State.Result == BattleResult.PlayerWin ? "Chiến thắng!" : State.Result == BattleResult.AiWin ? "Thất bại." : "Hòa trận.", "result", playerId: winnerId);
+                return;
+            }
             CheckEnrage();
         }
 
