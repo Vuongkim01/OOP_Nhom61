@@ -14,6 +14,19 @@ namespace TamQuoc.Presentation
         private Vector2 _dragStart;
         private bool _dragging;
         private const float CombatAnimationDuration = .58f;
+        private float EffectiveCombatDuration => CombatAnimationDuration / _battleSpeed;
+
+        private sealed class FloatingText
+        {
+            public string Text;
+            public Vector2 Origin;
+            public Color Color;
+            public float StartedAt;
+            public float Duration;
+            public int FontSize;
+        }
+
+        private readonly List<FloatingText> _floatingTexts = new List<FloatingText>();
 
         private sealed class CombatAnimation
         {
@@ -22,6 +35,7 @@ namespace TamQuoc.Presentation
             public Rect Target;
             public BattleEvent Hit;
             public float StartedAt;
+            public float Duration;
         }
 
         private CombatAnimation _combatAnimation;
@@ -30,7 +44,7 @@ namespace TamQuoc.Presentation
         private float _visualStartedAt;
         private bool BattleVisualsPlaying => _activeVisual != null || _battleVisuals.Count > 0;
         private bool CombatAnimating => _combatAnimation != null
-            && Time.unscaledTime - _combatAnimation.StartedAt < CombatAnimationDuration;
+            && Time.unscaledTime - _combatAnimation.StartedAt < _combatAnimation.Duration;
 
         private sealed class BattleVisual
         {
@@ -42,14 +56,18 @@ namespace TamQuoc.Presentation
         private void Update()
         {
             PumpDebug();
-            if (_activeVisual != null && Time.unscaledTime - _visualStartedAt >= _activeVisual.Duration)
+            float now = Time.unscaledTime;
+            for (int i = _floatingTexts.Count - 1; i >= 0; i--)
+                if (now - _floatingTexts[i].StartedAt >= _floatingTexts[i].Duration)
+                    _floatingTexts.RemoveAt(i);
+            if (_activeVisual != null && now - _visualStartedAt >= _activeVisual.Duration)
             {
                 _activeVisual = null;
                 _combatAnimation = null;
             }
             if (_activeVisual != null || _battleVisuals.Count == 0) return;
             _activeVisual = _battleVisuals.Dequeue();
-            _visualStartedAt = Time.unscaledTime;
+            _visualStartedAt = now;
             _combatAnimation = _activeVisual.Combat;
             if (_combatAnimation != null) _combatAnimation.StartedAt = _visualStartedAt;
         }
@@ -57,8 +75,94 @@ namespace TamQuoc.Presentation
         private void ResetBattleVisuals()
         {
             _battleVisuals.Clear();
+            _floatingTexts.Clear();
             _activeVisual = null;
             _combatAnimation = null;
+        }
+
+        private void SpawnFloatingText(string text, Vector2 origin, Color color, int fontSize = 24, float duration = 1.05f)
+        {
+            if (string.IsNullOrEmpty(text)) return;
+            float offset = (_floatingTexts.Count % 3) * 16f - 16f;
+            _floatingTexts.Add(new FloatingText
+            {
+                Text = text,
+                Origin = new Vector2(origin.x + offset, origin.y),
+                Color = color,
+                StartedAt = Time.unscaledTime,
+                Duration = duration / Mathf.Max(1f, _battleSpeed * 0.85f),
+                FontSize = fontSize
+            });
+        }
+
+        private static Vector2 TargetCenterFor(int playerId, int boardIndex)
+        {
+            bool enemy = playerId == 1;
+            if (boardIndex >= 0 && boardIndex < GameRules.BoardLimit)
+                return BattleUnitRect(boardIndex, enemy ? 251 : 489).center;
+            return new Rect(53, enemy ? 277 : 503, 190, 158).center;
+        }
+
+        private void QueueFloatingText(BattleEvent e)
+        {
+            if (e == null) return;
+            switch (e.Kind)
+            {
+                case "skill-damage":
+                    if (e.Damage > 0)
+                        SpawnFloatingText("−" + e.Damage, TargetCenterFor(e.CounterDamage, e.BoardIndex), GameTheme.Red, 28, 1.1f);
+                    break;
+                case "weapon":
+                    if (e.Damage > 0)
+                        SpawnFloatingText("−" + e.Damage, TargetCenterFor(1 - e.PlayerId, e.BoardIndex), GameTheme.Gold, 26, 1.1f);
+                    break;
+                case "heal":
+                case "skill-heal":
+                    if (e.Damage > 0)
+                        SpawnFloatingText("+" + e.Damage, TargetCenterFor(e.PlayerId, e.BoardIndex), GameTheme.Jade, 28, 1.1f);
+                    break;
+                case "shield":
+                    SpawnFloatingText("KHIÊN!", TargetCenterFor(e.PlayerId, e.BoardIndex), GameTheme.Gold, 22, 1.0f);
+                    break;
+                case "trap":
+                    SpawnFloatingText("BẪY!", new Vector2(1110, e.PlayerId == 1 ? 196 : 692), GameTheme.Gold, 24, 1.2f);
+                    break;
+                case "boss":
+                    SpawnFloatingText("BOSS!", new Vector2(148, 350), GameTheme.Red, 26, 1.25f);
+                    break;
+                case "fatigue":
+                    SpawnFloatingText("MỆT MỎI!", new Vector2(148, 565), GameTheme.Red, 22, 1.15f);
+                    break;
+                case "buy":
+                    if (e.PlayerId == 0 && e.Card != null)
+                        SpawnFloatingText("−" + e.Card.Cost + " LƯƠNG", new Vector2(215, 694), GameTheme.Gold, 19, 0.9f);
+                    break;
+                case "sell":
+                    if (e.PlayerId == 0 && e.Damage > 0)
+                        SpawnFloatingText("+" + e.Damage + " LƯƠNG", new Vector2(215, 694), GameTheme.Jade, 20, 0.95f);
+                    break;
+                case "equip":
+                    if (e.PlayerId == 0)
+                        SpawnFloatingText("VŨ KHÍ!", new Vector2(745, 560), GameTheme.Gold, 24, 1.1f);
+                    break;
+            }
+        }
+
+        private void DrawFloatingTexts()
+        {
+            if (_floatingTexts.Count == 0) return;
+            float now = Time.unscaledTime;
+            for (int i = 0; i < _floatingTexts.Count; i++)
+            {
+                FloatingText item = _floatingTexts[i];
+                float progress = Mathf.Clamp01((now - item.StartedAt) / item.Duration);
+                float alpha = 1f - progress * progress;
+                float y = item.Origin.y - 22f - progress * 54f;
+                Rect shadow = new Rect(item.Origin.x - 118, y + 2, 240, 42);
+                Rect label = new Rect(item.Origin.x - 120, y, 240, 42);
+                GameTheme.Label(shadow, item.Text, item.FontSize, new Color(0, 0, 0, alpha * 0.85f), true, TextAnchor.MiddleCenter);
+                GameTheme.Label(label, item.Text, item.FontSize, new Color(item.Color.r, item.Color.g, item.Color.b, alpha), true, TextAnchor.MiddleCenter);
+            }
         }
 
         private void QueuePublicBattleVisual(BattleEvent battleEvent)
@@ -66,11 +170,11 @@ namespace TamQuoc.Presentation
             CardDefinition card = battleEvent.Card;
             if (card == null) return;
             if (battleEvent.Kind == "death")
-                _battleVisuals.Enqueue(new BattleVisual { Event = battleEvent, Duration = .55f });
+                _battleVisuals.Enqueue(new BattleVisual { Event = battleEvent, Duration = .55f / _battleSpeed });
             else if (battleEvent.Kind == "trap" || (battleEvent.Kind == "play" && card.Type == CardType.Tactic))
                 _battleVisuals.Enqueue(new BattleVisual
                 {
-                    Event = battleEvent, Duration = 1.8f + Mathf.Min(card.Description.Length * .004f, 1.5f)
+                    Event = battleEvent, Duration = (1.8f + Mathf.Min(card.Description.Length * .004f, 1.5f)) / _battleSpeed
                 });
         }
         private void DrawBattle()
@@ -109,12 +213,17 @@ namespace TamQuoc.Presentation
             DrawUnitRow(you, 489, false);
             string turnStatus = state.Result != BattleResult.InProgress ? "TRẬN ĐẤU KẾT THÚC"
                 : _aiBusy ? "ĐỐI PHƯƠNG ĐANG TÍNH KẾ…" : yourTurn ? "ĐẾN LƯỢT BẠN" : "LƯỢT ĐỐI PHƯƠNG";
-            Rect turnBanner = new Rect(53, 122, 1177, 33);
+            Rect turnBanner = new Rect(53, 122, 1068, 33);
             GameTheme.Fill(turnBanner, GameTheme.Ink);
             GameTheme.Border(turnBanner, yourTurn ? GameTheme.Jade : GameTheme.Gold);
             GameTheme.Label(turnBanner, BattleRoundText(state.RoundNumber) + "  /  " + (state.Phase == BattlePhase.Preparation ? "CHUẨN BỊ · " : "GIAO CHIẾN · ") + turnStatus
                 + (state.FirstPlayerId == 0 ? "  ·  BẠN ĐI TRƯỚC / ĐỊCH ĐI SAU" : "  ·  BẠN ĐI SAU / ĐỊCH ĐI TRƯỚC"),
                 15, yourTurn ? GameTheme.Jade : GameTheme.Gold, true, TextAnchor.MiddleCenter);
+            bool prevBannerGui = GUI.enabled;
+            GUI.enabled = !_settings && !_confirmLeave;
+            if (GameTheme.Button(new Rect(1128, 122, 102, 33), _battleSpeed > 1.5f ? "TỐC ĐỘ 2x" : "TỐC ĐỘ 1x", _battleSpeed > 1.5f, true, 13))
+                ToggleBattleSpeed();
+            GUI.enabled = prevBannerGui;
             GameTheme.Label(new Rect(53, 684, 550, 28), "BẠN   " + you.Supply + "/" + GameRules.SupplyLimit + " QUÂN LƯƠNG     KHO CHUNG " + state.ReserveCount + " LÁ", 17, GameTheme.Jade, true);
             for (int i = 0; i < 2; i++)
             {
@@ -142,6 +251,7 @@ namespace TamQuoc.Presentation
             DrawHand(you);
             DrawBattleSidebar(you, yourTurn);
             DrawCombatAnimation();
+            DrawFloatingTexts();
             DrawPublicBattleVisual();
             DrawFormationDrag(you);
             GUI.enabled = !_settings && !_confirmLeave;
@@ -238,12 +348,13 @@ namespace TamQuoc.Presentation
             void CaptureHit(BattleEvent battleEvent)
             {
                 if (battleEvent.Kind != "attack") return;
+                float duration = EffectiveCombatDuration;
                 _battleVisuals.Enqueue(new BattleVisual
                 {
-                    Duration = CombatAnimationDuration,
+                    Duration = duration,
                     Combat = new CombatAnimation
                     {
-                        Attacker = attacking[sourceIndex], Origin = origin, Target = target, Hit = battleEvent
+                        Attacker = attacking[sourceIndex], Origin = origin, Target = target, Hit = battleEvent, Duration = duration
                     }
                 });
             }
@@ -300,7 +411,7 @@ namespace TamQuoc.Presentation
         {
             if (!CombatAnimating) return;
             CombatAnimation effect = _combatAnimation;
-            float progress = (Time.unscaledTime - effect.StartedAt) / CombatAnimationDuration;
+            float progress = (Time.unscaledTime - effect.StartedAt) / Mathf.Max(0.05f, effect.Duration);
             float lunge = Mathf.Sin(Mathf.PI * Mathf.Clamp01(progress / .64f)) * .55f;
             Rect moving = new Rect(
                 effect.Origin.x + (effect.Target.center.x - effect.Origin.center.x) * lunge,
@@ -599,13 +710,47 @@ namespace TamQuoc.Presentation
         private void DrawBattleResult(BattleState state)
         {
             bool won = state.Result == BattleResult.PlayerWin;
-            GameTheme.Fill(new Rect(0, 92, Width, 908), new Color(0, 0, 0, .8f));
-            GameTheme.Panel(new Rect(430, 290, 740, 420), true);
-            GameTheme.Label(new Rect(470, 330, 660, 40), _stage.MapName.ToUpperInvariant(), 18, GameTheme.Muted, true, TextAnchor.MiddleCenter);
-            GameTheme.Label(new Rect(470, 395, 660, 85), won ? "CHIẾN THẮNG" : state.Result == BattleResult.Draw ? "BẤT PHÂN THẮNG BẠI" : "BẠI TRẬN", 46, won ? GameTheme.Gold : GameTheme.Red, true, TextAnchor.MiddleCenter, true);
-            GameTheme.Label(new Rect(490, 505, 620, 72), won ? "Ải đã hoàn thành. Tiến độ chiến dịch được ghi nhận." : "Bạn sẽ có kho bài đầy đủ khi đánh lại.\nCác ải đã hoàn thành vẫn được lưu.", 22, GameTheme.Muted, false, TextAnchor.MiddleCenter);
-            if (GameTheme.Button(new Rect(490, 609, 290, 58), "VỀ CHIẾN DỊCH", true, true, 18)) LeaveBattle();
-            if (GameTheme.Button(new Rect(810, 609, 290, 58), "ĐÁNH LẠI", false, true, 18)) StartBattle(_stage);
+            GameTheme.Fill(new Rect(0, 92, Width, 908), new Color(0, 0, 0, .82f));
+            GameTheme.Panel(new Rect(370, 200, 860, 595), true);
+            GameTheme.Label(new Rect(410, 232, 780, 34), _stage.MapName.ToUpperInvariant() + "  ·  " + _stage.Name.ToUpperInvariant(), 17, GameTheme.Muted, true, TextAnchor.MiddleCenter);
+            GameTheme.Label(new Rect(410, 272, 780, 74), won ? "CHIẾN THẮNG" : state.Result == BattleResult.Draw ? "BẤT PHÂN THẮNG BẠI" : "BẠI TRẬN", 46, won ? GameTheme.Gold : GameTheme.Red, true, TextAnchor.MiddleCenter, true);
+            GameTheme.Label(new Rect(430, 352, 740, 56), won ? "Ải đã hoàn thành. Tiến độ chiến dịch được ghi nhận." : "Bạn sẽ có kho bài đầy đủ khi đánh lại. Các ải đã hoàn thành vẫn được lưu.", 19, GameTheme.Muted, false, TextAnchor.MiddleCenter);
+
+            if (_stats != null)
+            {
+                string[] titles =
+                {
+                    "SỐ VÒNG ĐẤU",
+                    "SÁT THƯƠNG GÂY RA",
+                    "HỒI PHỤC",
+                    "QUÂN ĐỊCH HẠ GỤC",
+                    "MUA BÀI / ROLL",
+                    "BẪY / KHIÊN PHÁ"
+                };
+                string[] values =
+                {
+                    _stats.RoundsPlayed.ToString(),
+                    _stats.PlayerDamageDealt.ToString(),
+                    _stats.PlayerHealingDone.ToString(),
+                    _stats.EnemyUnitsDefeated.ToString(),
+                    _stats.PlayerCardsBought + " / " + _stats.PlayerRolls,
+                    _stats.TrapsTriggered + " / " + _stats.ShieldsBroken
+                };
+                Color[] colors = { GameTheme.Gold, GameTheme.Red, GameTheme.Jade, GameTheme.Gold, GameTheme.TextColor, GameTheme.Gold };
+                for (int i = 0; i < 6; i++)
+                {
+                    int col = i % 3;
+                    int row = i / 3;
+                    Rect cell = new Rect(425 + col * 255, 428 + row * 110, 240, 94);
+                    GameTheme.Fill(cell, GameTheme.Ink);
+                    GameTheme.Border(cell, GameTheme.Line);
+                    GameTheme.Label(new Rect(cell.x + 10, cell.y + 12, cell.width - 20, 22), titles[i], 12, GameTheme.Muted, true, TextAnchor.MiddleCenter);
+                    GameTheme.Label(new Rect(cell.x + 10, cell.y + 38, cell.width - 20, 44), values[i], 30, colors[i], true, TextAnchor.MiddleCenter);
+                }
+            }
+
+            if (GameTheme.Button(new Rect(470, 695, 305, 58), "VỀ CHIẾN DỊCH", true, true, 18)) LeaveBattle();
+            if (GameTheme.Button(new Rect(825, 695, 305, 58), "ĐÁNH LẠI", false, true, 18)) StartBattle(_stage);
         }
 
         private void DrawScoutOverlay()

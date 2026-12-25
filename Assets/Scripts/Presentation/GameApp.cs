@@ -18,6 +18,8 @@ namespace TamQuoc.Presentation
         private ProfileService _profile;
         private CampaignController _campaign;
         private BattleController _battle;
+        private BattleStatsObserver _stats;
+        private BattleAudioObserver _audioObserver;
         private StageDefinition _stage;
         private AIController _ai;
         private IReadOnlyList<IGameCommand> _legal = Array.Empty<IGameCommand>();
@@ -26,6 +28,8 @@ namespace TamQuoc.Presentation
         private float _toastUntil;
         private AudioSource _audio;
         private AudioClip _clickTone;
+        private float _sfxVolume = 0.7f;
+        private float _battleSpeed = 1f;
         private string _selectedSource = "", _firstTarget = "";
         private CardDefinition _selectedDefinition;
         private List<IGameCommand> _pending = new List<IGameCommand>();
@@ -55,17 +59,14 @@ namespace TamQuoc.Presentation
             if (FindObjectOfType<AudioListener>() == null)
                 cameraObject.AddComponent<AudioListener>();
             _audio = gameObject.AddComponent<AudioSource>();
-            _clickTone = AudioClip.Create("Tiếng chọn", 2646, 1, 44100, false);
-            var samples = new float[2646];
-            for (int i = 0; i < samples.Length; i++)
-                samples[i] = Mathf.Sin(i * 880f * 2 * Mathf.PI / 44100) * .065f * (1 - i / (float)samples.Length);
-            _clickTone.SetData(samples, 0);
+            _audio.volume = 1f;
+            _clickTone = GameSoundBank.Click;
             try
             {
                 string settingsWarning;
                 RuntimeSettings settings = RuntimeSettings.Load(UnityEngine.Application.streamingAssetsPath, out settingsWarning);
                 _aiDelay = settings.aiActionDelay; _maxAiActions = settings.maxAiActionsPerTurn;
-                _audio.volume = settings.effectsVolume;
+                _sfxVolume = Mathf.Clamp01(settings.effectsVolume);
                 if (!string.IsNullOrEmpty(settingsWarning)) Debug.LogWarning(settingsWarning);
                 string warning;
                 _catalog = CatalogLoader.Load(UnityEngine.Application.streamingAssetsPath, out warning);
@@ -89,7 +90,13 @@ namespace TamQuoc.Presentation
         partial void PumpDebug();
         partial void DrawDebug();
         partial void ShutdownDebug();
-        private void OnDestroy() { ShutdownDebug(); _battle?.Dispose(); }
+        private void OnDestroy()
+        {
+            ShutdownDebug();
+            _stats?.Dispose(); _stats = null;
+            _audioObserver?.Dispose(); _audioObserver = null;
+            _battle?.Dispose();
+        }
         private bool DebugAiPaused
         {
             get
@@ -203,7 +210,17 @@ namespace TamQuoc.Presentation
         private void Toast(string text) { _toast = text ?? ""; _toastUntil = Time.unscaledTime + 6; }
         private void Report(ValidationResult result)
         { if (!result.IsValid || !string.IsNullOrEmpty(result.Message)) Toast(result.Message); }
-        private void Click() { if (_profile != null && _profile.SoundEnabled && _audio != null) _audio.PlayOneShot(_clickTone); }
+        private void Click()
+        {
+            if (_profile != null && _profile.SoundEnabled && _audio != null && _sfxVolume > 0.001f)
+                _audio.PlayOneShot(_clickTone ?? GameSoundBank.Click, _sfxVolume);
+        }
+
+        private void ToggleBattleSpeed()
+        {
+            _battleSpeed = _battleSpeed > 1.5f ? 1f : 2f;
+            Click();
+        }
 
         private void StartBattle(StageDefinition stage)
         {
@@ -211,10 +228,16 @@ namespace TamQuoc.Presentation
             ValidationResult result = _campaign.StartStage(stage.Id, Environment.TickCount, out next);
             if (!result.IsValid) { Report(result); return; }
             StopAllCoroutines();
+            _stats?.Dispose(); _stats = null;
+            _audioObserver?.Dispose(); _audioObserver = null;
             _battle?.Dispose();
             _battle = next; _stage = stage; _resultApplied = false; _aiBusy = false;
             ResetBattleVisuals();
+            _stats = new BattleStatsObserver(_battle);
+            _audioObserver = new BattleAudioObserver(_battle, _audio,
+                () => _profile != null && _profile.SoundEnabled, () => _sfxVolume);
             _battle.EventReceived += QueuePublicBattleVisual;
+            _battle.EventReceived += QueueFloatingText;
             _ai = new AIController(_catalog, _profile.Difficulty, Environment.TickCount);
             ClearSelection(); _page = Page.Battle;
             RefreshBattle(); Click();
@@ -253,7 +276,7 @@ namespace TamQuoc.Presentation
         {
             _aiBusy = true;
             BattleController active = _battle;
-            yield return new WaitForSeconds(_aiDelay);
+            yield return new WaitForSeconds(_aiDelay / _battleSpeed);
             while (BattleVisualsPlaying) yield return null;
             for (int count = 0; count < _maxAiActions && active == _battle; count++)
             {
@@ -264,7 +287,7 @@ namespace TamQuoc.Presentation
                 if (!result.IsValid) { Report(result); break; }
                 if (active.Service.State.Result != BattleResult.InProgress)
                 { RefreshBattle(); break; }
-                yield return new WaitForSeconds(_aiDelay);
+                yield return new WaitForSeconds(_aiDelay / _battleSpeed);
                 while (BattleVisualsPlaying) yield return null;
             }
             if (active != _battle) yield break;
@@ -278,7 +301,10 @@ namespace TamQuoc.Presentation
         {
             if (_battle != null && _battle.Service.State.Result != BattleResult.InProgress && !_resultApplied)
             { _resultApplied = true; Report(_campaign.ApplyResult(_battle.Service.State)); }
-            StopAllCoroutines(); _battle?.Dispose(); _battle = null;
+            StopAllCoroutines();
+            _stats?.Dispose(); _stats = null;
+            _audioObserver?.Dispose(); _audioObserver = null;
+            _battle?.Dispose(); _battle = null;
             ResetBattleVisuals();
             _aiBusy = false; _confirmLeave = false; ClearSelection(); Navigate(Page.Campaign);
         }
@@ -286,16 +312,33 @@ namespace TamQuoc.Presentation
         private void DrawSettings()
         {
             GameTheme.Fill(new Rect(0, 0, Width, Height), new Color(0, 0, 0, .77f));
-            GameTheme.Panel(new Rect(480, 240, 640, 490), true);
-            GameTheme.Label(new Rect(520, 275, 560, 55), "Tùy chỉnh", 34, GameTheme.Gold, title: true);
-            GameTheme.Label(new Rect(520, 355, 340, 36), "Âm thanh thao tác", 20);
-            if (GameTheme.Button(new Rect(890, 350, 180, 44), _profile.SoundEnabled ? "ĐANG BẬT" : "ĐANG TẮT"))
-                Report(_profile.SetSound(!_profile.SoundEnabled));
-            GameTheme.Label(new Rect(520, 418, 340, 36), "Toàn màn hình", 20);
-            if (GameTheme.Button(new Rect(890, 413, 180, 44), Screen.fullScreen ? "ĐANG BẬT" : "ĐANG TẮT")) Screen.fullScreen = !Screen.fullScreen;
-            GameTheme.Label(new Rect(520, 482, 560, 90), "Game tự lưu độ khó và các ải đã thắng. Mỗi trận mới tạo lại kho bài chung.", 17, GameTheme.Muted);
-            if (GameTheme.Button(new Rect(520, 610, 260, 54), "ĐÓNG", true)) _settings = false;
-            if (GameTheme.Button(new Rect(800, 610, 270, 54), "THOÁT GAME")) UnityEngine.Application.Quit();
+            GameTheme.Panel(new Rect(460, 195, 680, 585), true);
+            GameTheme.Label(new Rect(500, 228, 600, 55), "Tùy chỉnh", 34, GameTheme.Gold, title: true);
+
+            GameTheme.Label(new Rect(500, 304, 340, 36), "Âm thanh hiệu ứng", 20);
+            if (GameTheme.Button(new Rect(890, 299, 210, 44), _profile.SoundEnabled ? "ĐANG BẬT" : "ĐANG TẮT"))
+            { Report(_profile.SetSound(!_profile.SoundEnabled)); Click(); }
+
+            GameTheme.Label(new Rect(500, 368, 340, 36), "Âm lượng (" + Mathf.RoundToInt(_sfxVolume * 100f) + "%)", 20);
+            if (GameTheme.Button(new Rect(890, 363, 44, 42), "−"))
+            { _sfxVolume = Mathf.Clamp01(Mathf.Round((_sfxVolume - 0.1f) * 10f) / 10f); Click(); }
+            Rect volTrack = new Rect(942, 377, 106, 14);
+            GameTheme.Fill(volTrack, GameTheme.Line);
+            GameTheme.Fill(new Rect(volTrack.x, volTrack.y, volTrack.width * _sfxVolume, volTrack.height), GameTheme.Gold);
+            GameTheme.Border(volTrack, GameTheme.Gold * .7f);
+            if (GameTheme.Button(new Rect(1056, 363, 44, 42), "+"))
+            { _sfxVolume = Mathf.Clamp01(Mathf.Round((_sfxVolume + 0.1f) * 10f) / 10f); Click(); }
+
+            GameTheme.Label(new Rect(500, 432, 340, 36), "Tốc độ trận đấu", 20);
+            if (GameTheme.Button(new Rect(890, 427, 210, 44), _battleSpeed > 1.5f ? "2x · NHANH" : "1x · BÌNH THƯỜNG", _battleSpeed > 1.5f))
+                ToggleBattleSpeed();
+
+            GameTheme.Label(new Rect(500, 496, 340, 36), "Toàn màn hình", 20);
+            if (GameTheme.Button(new Rect(890, 491, 210, 44), Screen.fullScreen ? "ĐANG BẬT" : "ĐANG TẮT")) Screen.fullScreen = !Screen.fullScreen;
+
+            GameTheme.Label(new Rect(500, 560, 600, 74), "Game tự lưu độ khó và các ải đã thắng. Mỗi trận mới tạo lại kho bài chung.", 17, GameTheme.Muted);
+            if (GameTheme.Button(new Rect(500, 678, 285, 54), "ĐÓNG", true)) _settings = false;
+            if (GameTheme.Button(new Rect(815, 678, 285, 54), "THOÁT GAME")) UnityEngine.Application.Quit();
         }
 
         private void DrawLeaveConfirmation()
